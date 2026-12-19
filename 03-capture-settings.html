@@ -1,0 +1,772 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>3 · 캡처 설정</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 교육 과정 3번 — 시작(Preset·지도·엔진) → 노출(다이얼·HDR) → 속도(Sampling·ROI) → 다듬기(필터·재질·색상·시간) */
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
+  --day2:#6a52c7; --day2-soft:#ece8fb;
+  --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,5vw,46px)} h2{font-size:clamp(21px,3.2vw,28px)} h3{font-size:17px}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:18px}
+.lead b{color:var(--fg)}
+header{display:flex;flex-direction:column;gap:8px}
+section{display:flex;flex-direction:column;gap:14px}
+.part{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--line);padding-bottom:6px}
+.step{display:flex;align-items:center;gap:12px}
+.step .n{font-family:var(--f-display);font-weight:700;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.step.ins .n{background:var(--warm)}
+.say{font-size:17px}
+.say b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:640px;width:100%;height:auto}
+svg text{font-family:var(--f-body)}
+.f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
+.f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
+.f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.card b{color:var(--fg)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.w{background:var(--warm-soft);color:var(--warm)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ex div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.ex b{font-family:var(--f-display)}
+.ex span{color:var(--muted)}
+.ex dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}
+.ex dt{color:var(--muted)} .ex dd{margin:0;font-variant-numeric:tabular-nums}
+.name{display:grid;grid-template-columns:1.3fr .8fr .8fr 1fr;gap:10px}
+.name .tok{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.name .big{font-family:var(--f-display);font-size:34px;font-weight:700;line-height:1}
+.name .tok:nth-child(2) .big{color:var(--accent)} .name .tok:nth-child(3) .big{color:var(--day2)} .name .tok:nth-child(4) .big{color:var(--warm)}
+.name .what{font-weight:700;font-size:15px}
+.name p{color:var(--muted);font-size:14px}
+.name p b{color:var(--fg)}
+.tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.tag.ok{background:var(--accent-soft);color:var(--accent)} .tag.inf{background:var(--warm-soft);color:var(--warm)}
+@media (max-width:700px){.name{grid-template-columns:1fr 1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--accent-soft);font-family:var(--f-display)}
+.tbl tbody th{white-space:nowrap}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl td{color:var(--muted)} .tbl td b{color:var(--fg)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tier h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tier h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:500}
+.tier span{color:var(--muted)}
+.tier.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+h3.sub{font-size:19px;margin-top:8px}
+.quiz{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+details p{margin-top:10px;color:var(--muted)}
+.pages{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.pages a{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg)}
+.pages a:hover,.pages a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.note{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--warm);border-color:var(--warm);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabpanel{display:flex;flex-direction:column;gap:12px}
+.tabpanel[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.big-card{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.big-card .pill{font-size:14px;padding:4px 12px}
+.big-card .tbl{border:0}
+.big-card .tbl table{min-width:0}
+details.more p{margin-top:10px;color:var(--muted);font-size:14px}
+details.more .tbl{margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+/* 3번 추가: 단계 목록 · 다이얼 · 필터 카드 · 시간 카드 */
+.f-day2{fill:var(--day2)} .f-day2s{fill:var(--day2-soft)}
+.ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.ol li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px}
+.ol li::before{content:counter(s);font-family:var(--f-display);font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-top:1px}
+.ol li span{color:var(--muted)}
+.ol li b{color:var(--fg)}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.dial h3{font-size:15.5px}
+.dial p{font-size:13.5px;line-height:1.5}
+.dial .up{color:var(--fg)}
+.dial .cost{color:var(--warm)}
+.dial .val{color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:auto;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.dials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.dials{grid-template-columns:1fr}}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.flt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.flt svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px;padding:6px;box-sizing:border-box}
+.flt h3{font-size:15px}
+.flt p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.flt p b{color:var(--fg)}
+.tm{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.tm img{width:180px;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.tm ul{flex:1;min-width:180px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.models{font-family:var(--f-display);font-weight:700;color:var(--muted);font-size:14px}
+.eg{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;margin-left:2px}
+.eg.ph{background:var(--line);color:var(--fg)}
+.eg.st{background:var(--accent-soft);color:var(--accent)}
+.eg.om{background:var(--warm-soft);color:var(--warm)}
+.eg.sg{background:var(--day2-soft);color:var(--day2)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times span{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.times b{color:var(--fg);font-weight:700}
+.tbl.eng td{text-align:center;font-size:15px}
+.tbl.eng td:last-child{text-align:left;font-size:14px}
+.tbl.eng thead th{text-align:center}
+.tbl.eng thead th:first-child,.tbl.eng thead th:last-child{text-align:left}
+.tbl.eng th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tbl.eng td.y{color:var(--accent)}
+.tbl.eng td.n{color:var(--line)}
+.toback{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}.toback:hover{text-decoration:underline}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.filters{align-items:start}
+.flt dl{margin:8px 0 0;display:flex;flex-direction:column;gap:8px}
+.flt dl div{display:flex;flex-direction:column;gap:2px}
+.flt dt{font-size:12.5px;font-weight:700;color:var(--fg);font-family:var(--f-mono)}
+.flt dd{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.flt dd b{color:var(--fg)}
+.flt[role="tab"]{cursor:pointer;transition:border-color .15s}
+.flt[role="tab"]:hover{border-color:var(--accent)}
+.flt[aria-selected="true"]{border:2px solid var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.flt[role="tab"]:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.pick{font-size:13px;color:var(--muted);margin:0}
+.fpanel{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.fpanel[hidden]{display:none}
+.fpanel h3{font-size:16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fpanel h3 .pill{font-size:13px}
+.ftbl{border:0}
+.ftbl table{min-width:520px;font-size:14px}
+.ftbl tbody th{font-family:var(--f-mono);font-size:13px;white-space:normal;width:32%;background:var(--bg)}
+.ftbl tbody th small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+.ftbl td.v{font-weight:700;color:var(--fg);white-space:nowrap;width:18%;font-variant-numeric:tabular-nums}
+.ftbl td b{color:var(--accent)}
+.filters{align-items:stretch}
+.fdiag svg{display:block;width:100%;min-width:560px;height:auto}
+.s-day2{stroke:var(--day2)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <a class="toback" href="index.html">← 교육 과정 전체 보기</a>
+  <span class="eyebrow">교육 과정 · 기초 3번 · 직접 해 보기</span>
+  <h1>캡처 설정</h1>
+  <p class="lead"><b>Preset에서 시작</b>하고, 부족한 곳이 보이면 <b>한 번에 한 가지씩</b> 바꿉니다.</p>
+  <p class="lead">반짝이는 것, 어두운 것, 빨리 캡처해야 하는 것. 각각 손댈 곳이 다릅니다.</p>
+</header>
+
+<span class="part">시작</span>
+
+<!-- 1. Preset -->
+<section aria-labelledby="s1">
+  <div class="step"><span class="n">1</span><h2 id="s1">Preset부터 고르기</h2></div>
+  <p class="say">KB도 <b>"보통은 Preset을 권장"</b>합니다. 내 카메라 탭을 열고, 내 물체에 가까운 범주를 고릅니다.</p>
+  <div class="tabs" role="tablist" aria-label="카메라 모델 선택">
+    <button role="tab" id="t-z3" aria-selected="true" aria-controls="p-z3">Zivid 3</button>
+    <button role="tab" id="t-z2pr" aria-selected="false" aria-controls="p-z2pr" tabindex="-1">Zivid 2+ R</button>
+    <button role="tab" id="t-z2p" aria-selected="false" aria-controls="p-z2p" tabindex="-1">Zivid 2+ Classic</button>
+    <button role="tab" id="t-z2" aria-selected="false" aria-controls="p-z2" tabindex="-1">Zivid 2</button>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-z3" aria-labelledby="t-z3">
+    <p class="models">XL250</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">범주</th><th scope="col">Preset · 엔진</th><th scope="col">모델</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Parcels</th><td><b>Fast</b> <i class="eg st">Stripe</i></td><td>XL250</td></tr>
+        <tr><th scope="row">Manufacturing</th><td><b>Diffuse</b> · <b>Specular</b> · <b>Small Features</b> <i class="eg st">모두 Stripe</i></td><td>XL250</td></tr>
+        <tr><th scope="row">Depalletization</th><td><b>Fast</b> <i class="eg st">Stripe</i> · <b>Quality</b> <i class="eg st">Stripe</i></td><td>XL250 · Zivid 3 전용&nbsp;범주</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-z2pr" aria-labelledby="t-z2pr" hidden>
+    <p class="models">MR60 · MR130 · LR110</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">범주</th><th scope="col">Preset · 엔진</th><th scope="col">모델</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Consumer Goods</th><td><b>Fast</b> <i class="eg om">Omni</i> · <b>Quality</b> <i class="eg om">Omni</i></td><td>MR60 · MR130 · LR110</td></tr>
+        <tr><th scope="row">Parcels</th><td><b>Fast</b> <i class="eg ph">Phase</i> · <b>Quality</b> <i class="eg om">Omni</i></td><td>MR130 · LR110</td></tr>
+        <tr><th scope="row">Manufacturing</th><td><b>Diffuse</b> <i class="eg st">Stripe</i> · <b>Semi-Specular</b> <i class="eg st">Stripe</i> · <b>Specular</b> <i class="eg sg">Sage</i> · <b>Small Features</b> <i class="eg st">Stripe</i></td><td>Semi-Specular는 MR130 · LR110만</td></tr>
+        <tr><th scope="row">Inspection</th><td><b>Default</b> <i class="eg sg">Sage</i> · <b>Small Features</b> <i class="eg sg">Sage</i></td><td>MR60</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-z2p" aria-labelledby="t-z2p" hidden>
+    <p class="models">M60 · M130 · L110</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">범주</th><th scope="col">Preset · 엔진</th><th scope="col">모델</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Consumer Goods</th><td><b>Fast</b> <i class="eg om">Omni</i> · <b>Quality</b> <i class="eg om">Omni</i></td><td>M60 · M130 · L110</td></tr>
+        <tr><th scope="row">Parcels</th><td><b>Fast</b> <i class="eg ph">Phase</i> · <b>Quality</b> <i class="eg om">Omni</i></td><td>M130 · L110</td></tr>
+        <tr><th scope="row">Manufacturing</th><td><b>Diffuse</b> · <b>Semi-Specular</b> · <b>Specular</b> · <b>Small Features</b> <i class="eg st">모두 Stripe</i></td><td>Semi-Specular는 M130 · L110만</td></tr>
+        <tr><th scope="row">Inspection</th><td><b>Default</b> <i class="eg st">Stripe</i> · <b>Small Features</b> <i class="eg st">Stripe</i></td><td>M60</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-z2" aria-labelledby="t-z2" hidden>
+    <p class="models">M70 · L100</p>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">범주</th><th scope="col">Preset · 엔진</th><th scope="col">모델</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Consumer Goods</th><td><b>Fast</b> <i class="eg ph">Phase</i> · <b>Quality</b> <i class="eg st">Stripe</i></td><td>M70 · L100</td></tr>
+        <tr><th scope="row">Parcels</th><td><b>Matte</b> <i class="eg ph">Phase</i> · <b>Reflective</b> <i class="eg ph">Phase</i></td><td>M70 · L100</td></tr>
+        <tr><th scope="row">Manufacturing</th><td><b>Diffuse</b> <i class="eg ph">Phase</i> · <b>Semi-Specular</b> <i class="eg st">Stripe</i> · <b>Specular</b> <i class="eg st">Stripe</i></td><td>M70 · L100</td></tr>
+        <tr><th scope="row">Inspection</th><td><b>Close</b> <i class="eg ph">Phase</i> · <b>Far</b> <i class="eg ph">Phase</i></td><td>M70</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="times" aria-label="범주별 캡처 시간 참고">
+    <span><b>Consumer Goods</b> 400–1000 ms</span><span><b>Parcels</b> 200–400 ms</span><span><b>Manufacturing</b> 400–1500 ms</span><span><b>Inspection</b> 1000–3000 ms</span><span><b>Depalletization</b> 500–2000 ms</span>
+  </div>
+  <p class="note">캡처 시간은 KB가 "고성능 하드웨어 기준"으로 적은 범위입니다. 엔진은 KB에서 내려받은 Preset .yml(SDK 2.18, Normal)에서 확인했습니다. 색상 이미지만 필요하면 2D Preset(High Resolution · Low Resolution)도 있습니다.</p>
+  <div class="cards">
+    <div class="card"><span class="pill">Fast와 Quality</span><p><b>Quality</b>는 밝기 범위가 넓고, <b>Fast</b>는 훨씬 빠르지만 표면이 덜 채워집니다.</p></div>
+    <div class="card"><span class="pill">조명 깜빡임</span><p>같은 Preset에 <b>50Hz · 60Hz</b> 버전이 있습니다. 강한 주변광(형광등 등) 아래에서만 고릅니다. 한국 전원은 60 Hz입니다.</p></div>
+    <div class="card"><span class="pill w">.yml로 저장</span><p>Preset 내용은 SDK 버전에 따라 바뀔 수 있습니다. 마음에 드는 설정은 <b>.yml로 저장</b>해 두고 불러 씁니다.</p></div>
+  </div>
+</section>
+
+<!-- 2. 설정 지도 -->
+<section aria-labelledby="s2">
+  <div class="step"><span class="n">2</span><h2 id="s2">카메라 세팅의 구성</h2></div>
+  <p class="say">설정은 <b>카메라가 물리적으로 찍는 단계(Acquisition)</b>와 <b>찍은 뒤 소프트웨어로 처리하는 단계(Processing)</b>로 나뉩니다. 그리고 <b>3D 세팅</b>과 <b>2D 세팅</b>으로 나뉩니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 300" role="img" aria-label="설정 지도. 카메라가 찍는 단계(Acquisition)와 소프트웨어 처리 단계(Processing). 3D Acquisition에 Vision Engine, Sampling, Acquisition(노출), Region of Interest, Diagnostics. 3D Processing에 Filters, Resampling. 2D Acquisition에 Sampling, Acquisition. 2D Processing에 Color Balance, Gamma, Color Mode.">
+    <defs><marker id="arD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-mu"/></marker></defs>
+    <text x="20" y="24" class="f-ac" font-size="14" font-weight="700">3D 세팅 · 포인트 클라우드</text>
+    <text x="480" y="24" class="f-wm" font-size="14" font-weight="700">2D 세팅 · 색상(RGB) 이미지</text>
+    <rect x="20" y="36" width="440" height="120" rx="10" class="f-acs"/>
+    <text x="36" y="60" class="f-fg" font-size="13" font-weight="700">Acquisition · 카메라가 찍기</text>
+    <g font-size="12" class="f-fg">
+      <rect x="36" y="72" width="128" height="30" rx="6" class="f-sf s-ac"/><text x="100" y="92" text-anchor="middle">Vision Engine</text>
+      <rect x="174" y="72" width="100" height="30" rx="6" class="f-sf s-ac"/><text x="224" y="92" text-anchor="middle">Sampling</text>
+      <rect x="284" y="72" width="160" height="30" rx="6" class="f-sf s-ac"/><text x="364" y="92" text-anchor="middle">Acquisition (노출)</text>
+      <path d="M364 102 V110" class="s-ac" stroke-width="1.5"/>
+      <rect x="288" y="110" width="152" height="38" rx="6" fill="none" class="s-ac" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <text x="364" y="125" text-anchor="middle" class="f-mu" font-size="10.5">Exposure Time · Aperture</text>
+      <text x="364" y="141" text-anchor="middle" class="f-mu" font-size="10.5">Projector Brightness · Gain</text>
+      <rect x="36" y="112" width="140" height="30" rx="6" class="f-sf s-ac"/><text x="106" y="132" text-anchor="middle">Region of Interest</text>
+      <rect x="184" y="112" width="92" height="30" rx="6" class="f-sf s-ln"/><text x="230" y="132" text-anchor="middle" class="f-mu">Diagnostics</text>
+    </g>
+    <path d="M240 156 V176" class="s-mu" stroke-width="2" marker-end="url(#arD)"/>
+    <rect x="20" y="180" width="440" height="100" rx="10" class="f-acs"/>
+    <text x="36" y="204" class="f-fg" font-size="13" font-weight="700">Processing · 소프트웨어 처리</text>
+    <g font-size="12" class="f-fg">
+      <rect x="36" y="216" width="100" height="30" rx="6" class="f-sf s-ac"/><text x="86" y="236" text-anchor="middle">Filters</text>
+      <rect x="146" y="216" width="110" height="30" rx="6" class="f-sf s-ln"/><text x="201" y="236" text-anchor="middle" class="f-mu">Resampling</text>
+    </g>
+    <rect x="480" y="36" width="220" height="120" rx="10" class="f-wms"/>
+    <text x="496" y="60" class="f-fg" font-size="13" font-weight="700">Acquisition · 카메라가 찍기</text>
+    <g font-size="12" class="f-fg">
+      <rect x="496" y="72" width="90" height="30" rx="6" class="f-sf s-wm"/><text x="541" y="92" text-anchor="middle">Sampling</text>
+      <rect x="596" y="72" width="94" height="30" rx="6" class="f-sf s-wm"/><text x="643" y="92" text-anchor="middle">Acquisition</text>
+    </g>
+    <path d="M643 102 V110" class="s-wm" stroke-width="1.5"/>
+    <rect x="538" y="110" width="152" height="38" rx="6" fill="none" class="s-wm" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <text x="614" y="125" text-anchor="middle" class="f-mu" font-size="10.5">Exposure Time · Aperture</text>
+    <text x="614" y="141" text-anchor="middle" class="f-mu" font-size="10.5">Projector Brightness · Gain</text>
+    <path d="M590 156 V176" class="s-mu" stroke-width="2" marker-end="url(#arD)"/>
+    <rect x="480" y="180" width="220" height="100" rx="10" class="f-wms"/>
+    <text x="496" y="204" class="f-fg" font-size="13" font-weight="700">Processing · 소프트웨어 처리</text>
+    <g font-size="12" class="f-fg">
+      <rect x="496" y="216" width="110" height="30" rx="6" class="f-sf s-wm"/><text x="551" y="236" text-anchor="middle">Color Balance</text>
+      <rect x="616" y="216" width="74" height="30" rx="6" class="f-sf s-wm"/><text x="653" y="236" text-anchor="middle">Gamma</text>
+      <rect x="496" y="252" width="110" height="24" rx="6" class="f-sf s-wm"/><text x="551" y="269" text-anchor="middle">Color Mode</text>
+    </g>
+  </svg>
+  </div>
+  <p class="note">회색 칸(Diagnostics · Resampling)은 이 과정에서 다루지 않습니다.</p>
+  <div class="card"><span class="pill w">2D 처리 · 색상(RGB) 이미지</span><ul>
+      <li><b>Color Balance</b> · R · G · B 각각 1.0–8.0 배</li>
+      <li><b>Gamma</b> · 낮추면 밝게, 올리면 어둡게</li>
+      <li><b>Color Mode</b> · Automatic(기본) · ToneMapping(HDR을 8-bit로 맞춤)</li>
+      <li><b>HighlightSuppression</b> · 실험 기능(SDK&nbsp;2.19). 프로젝터 빛이 그대로 반사된 하이라이트를 줄여 구조 · 디테일을 살림(색 정보는 줄어듦) · 2+ R · Zivid 3만 · 기본 꺼짐 · 그레이스케일 샘플링과 함께 못 씀</li>
+    </ul></div>
+</section>
+
+<!-- 3. Vision Engine -->
+<section aria-labelledby="s3">
+  <div class="step"><span class="n">3</span><h2 id="s3">Vision Engine 고르기</h2></div>
+  <p class="say">엔진은 <b>캡처 시간과 품질을 맞바꾸는</b> 선택입니다. 오른쪽으로 갈수록 오래 걸리지만 어려운 표면에 강합니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 170" role="img" aria-label="Vision Engine을 캡처 시간 순으로 배치. Phase 가장 빠름, Stripe 속도와 품질 균형, Omni 밝기 범위와 커버리지 최고, Sage 가장 오래 걸리지만 날카로운 모서리와 세밀함, 반사 아티팩트 최소.">
+    <defs><marker id="arE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-mu"/></marker></defs>
+    <path d="M40 124 H690" class="s-mu" stroke-width="2" marker-end="url(#arE)"/>
+    <text x="40" y="152" class="f-mu" font-size="12">캡처 시간 짧음</text>
+    <text x="690" y="152" text-anchor="end" class="f-mu" font-size="12">김</text>
+    <g class="f-ac"><circle cx="130" cy="124" r="9"/><circle cx="290" cy="124" r="9"/><circle cx="450" cy="124" r="9"/><circle cx="600" cy="124" r="9"/></g>
+    <g text-anchor="middle">
+      <text x="130" y="40" class="f-fg" font-size="17" font-weight="700">Phase</text>
+      <text x="130" y="64" class="f-mu" font-size="12">가장 빠름</text>
+      <text x="130" y="84" class="f-mu" font-size="12">무광 · 상자 · 물류</text>
+      <text x="290" y="40" class="f-fg" font-size="17" font-weight="700">Stripe</text>
+      <text x="290" y="64" class="f-mu" font-size="12">속도 · 품질 균형</text>
+      <text x="290" y="84" class="f-mu" font-size="12">반사 아티팩트 적음</text>
+      <text x="450" y="40" class="f-fg" font-size="17" font-weight="700">Omni</text>
+      <text x="450" y="64" class="f-mu" font-size="12">밝기 범위 · 커버리지 최고</text>
+      <text x="450" y="84" class="f-mu" font-size="12">투명 · 아주 반짝</text>
+      <text x="600" y="40" class="f-fg" font-size="17" font-weight="700">Sage</text>
+      <text x="600" y="64" class="f-mu" font-size="12">날카로운 모서리 · 세밀</text>
+      <text x="600" y="84" class="f-mu" font-size="12">반사 아티팩트 최소</text>
+    </g>
+  </svg>
+  </div>
+  <div class="tbl eng"><table>
+    <thead><tr><th scope="col">카메라</th><th scope="col">Phase</th><th scope="col">Stripe</th><th scope="col">Omni</th><th scope="col">Sage</th><th scope="col">기본 엔진</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Zivid 3<small>XL250</small></th><td class="y">●</td><td class="y">●</td><td class="n">—</td><td class="n">—</td><td>KB에 명시 없음</td></tr>
+      <tr><th scope="row">Zivid 2+ R<small>MR60 · MR130 · LR110</small></th><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="y">●</td><td>Stripe</td></tr>
+      <tr><th scope="row">Zivid 2+ Classic<small>M60 · M130 · L110</small></th><td class="y">●</td><td class="y">●</td><td class="y">●</td><td class="n">—</td><td>Stripe</td></tr>
+      <tr><th scope="row">Zivid 2<small>M70 · L100</small></th><td class="y">●</td><td class="y">●</td><td class="n">—</td><td class="n">—</td><td>Phase</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">KB Vision Engine 표: Phase · Stripe "2, 2+, 3", Omni "2+", Sage "2+ MR130, MR60, LR110". Omni가 R 모델에서도 되는 것은 R 모델 Preset이 Omni를 쓰는 것으로 확인했습니다. Zivid 3의 Stripe · Phase 지원은 SDK 2.17부터입니다.</p>
+</section>
+
+<span class="part">노출 맞추기</span>
+
+<!-- 4. 노출 -->
+<section aria-labelledby="s4">
+  <div class="step"><span class="n">4</span><h2 id="s4">패턴을 정하는 다이얼 4개</h2></div>
+  <p class="say">카메라 한 몸 안에서 <b>프로젝터가 패턴을 투사</b>하고, <b>센서가 물체 위에 맺힌 패턴을 찍습니다</b>. 다이얼은 이 두 쪽에 나뉘어 있습니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 -34 720 354" role="img" aria-label="카메라 한 몸 안의 프로젝터가 줄무늬 패턴을 물체에 투사하고, 센서가 물체 위에서 휘어진 패턴을 찍는다. 프로젝터 쪽 다이얼은 Projector Brightness, 센서 쪽 다이얼은 Exposure Time, Aperture, Gain.">
+    <defs><symbol id="zkbtop3" viewBox="0 0 515 379"><path d="M498 24 L490 21 L466 17 L433 17 L432 14 L428 12 L430 3 L425 1 L407 2 L406 6 L402 8 L415 7 L415 12 L390 12 L388 17 L339 17 L296 12 L206 12 L178 14 L163 17 L105 17 L104 9 L97 7 L95 3 L85 2 L82 4 L81 2 L71 3 L72 6 L81 8 L79 13 L62 14 L60 17 L35 17 L10 22 L1 114 L1 352 L32 363 L78 375 L302 377 L316 375 L423 375 L470 363 L505 351 L508 348 L513 287 L513 195 L508 110 Z" fill="#3a434a" stroke="#66737b" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M4 342 L140 336 M356 338 L436 341 L508 346" fill="none" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M99 53 L91 64 L87 78 L81 134 L79 195 L93 291 L116 321 L206 364 L285 364 L384 321 L410 297 L417 278 L421 246 L421 167 L416 100 L409 63 L386 41 L363 34 L295 28 L215 28 L150 34 L123 41 Z" fill="#30383e" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M220 34 L221 292 L222 316 L230 358 M231 34 L232 292 L234 328 L238 358 M243 34 L244 322 L246 358 M255 34 L256 316 L253 358 M266 34 L268 64 L268 286 L266 328 L261 358 M277 34 L279 52 L280 118 L279 316 L269 358 M289 34 L291 64 L291 310 L287 328 L277 358 M151 40 L151 76 L149 88 L148 118 L148 250 L151 298 L150 304 L153 316 L159 328 M163 40 L160 160 L161 250 L163 280 L162 298 L165 316 L171 328 M175 40 L175 70 L173 94 L173 232 L175 268 L174 292 L177 316 L185 334 M186 40 L187 64 L185 88 L185 238 L187 310 L192 328 L207 358 M198 40 L198 304 L201 322 L215 358 M209 40 L210 70 L208 118 L208 208 L210 310 L213 328 L222 358 M301 40 L303 88 L302 304 L301 316 L295 334 L284 358 M313 40 L315 106 L314 298 L312 316 L308 328 L299 346 M324 40 L327 112 L326 280 L323 316 L315 334 M335 40 L339 112 L339 238 L337 304 L333 322 M347 40 L351 100 L352 220 L350 298 L347 316 L341 328 M362 40 L359 46 L362 76 L364 124 L364 262 L362 304 L357 322 M127 46 L122 154 L122 244 L125 304 L129 316 M139 46 L136 106 L135 232 L137 298 L143 322 M370 46 L374 76 L377 136 L377 262 L376 292 L371 316 M383 46 L390 136 L391 226 L389 286 L386 304 L381 316 M115 52 L109 148 L109 250 L112 298 L119 316 M102 58 L96 154 L96 256 L100 292 M395 58 L401 112 L404 178 L404 238 L402 280 L396 304 M98 64 L94 76 L89 118 L85 190 M402 64 L405 70 L410 106 L415 178 L415 238 L413 262 L406 292" fill="none" stroke="#6a767e" stroke-width=".8" vector-effect="non-scaling-stroke"/></symbol>
+      <clipPath id="cone"><polygon points="262,8 150,262 430,262"/></clipPath>
+      <clipPath id="thumb"><rect x="540" y="150" width="160" height="112" rx="6"/></clipPath>
+    </defs>
+    <!-- 바닥과 물체 -->
+    <rect x="130" y="250" width="330" height="16" rx="3" class="f-ln"/>
+    <polygon points="232,196 262,178 372,178 342,196" fill="#c9ced3"/>
+    <rect x="232" y="196" width="110" height="56" fill="#9aa3ab"/>
+    <polygon points="342,196 372,178 372,234 342,252" fill="#7d868f"/>
+    <!-- 투사된 줄무늬 -->
+    <g clip-path="url(#cone)" fill="#f2a54d" opacity=".5">
+      <polygon points="262,8 150,262 168,262"/><polygon points="262,8 185,262 203,262"/><polygon points="262,8 220,262 238,262"/><polygon points="262,8 255,262 273,262"/><polygon points="262,8 290,262 308,262"/><polygon points="262,8 325,262 343,262"/><polygon points="262,8 360,262 378,262"/><polygon points="262,8 395,262 413,262"/>
+    </g>
+    <polygon points="262,8 150,262 430,262" fill="none" class="s-wm" stroke-width="1" stroke-dasharray="3 4"/>
+    <!-- 센서 시야 -->
+    <path d="M301.38 7.65 L150 262 L452 262 Z" class="f-ac" fill-opacity=".10"/><path d="M301.38 7.65 L150 262 M301.38 7.65 L452 262" class="s-ac" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+    <!-- 카메라: Zivid 2+ 위에서 본 윤곽(KB Camera Coordinate System 그림에서 추출), 점선 원 = 광학 중심 -->
+    <use href="#zkbtop3" x="252.91" y="-24.85" width="60" height="44.16"/>
+    <g stroke-width="1.1" stroke-dasharray="1.8 1.44"><circle cx="262" cy="8" r="3.96" class="f-wm s-wm" fill-opacity=".35"/><circle cx="301.38" cy="7.65" r="3.6" class="f-ac s-ac" fill-opacity=".35"/></g>
+    
+    <text x="246.91" y="18" text-anchor="end" class="f-wm" font-size="11" font-weight="700">프로젝터</text>
+    <text x="318.91" y="18" class="f-ac" font-size="11" font-weight="700">센서</text>
+    <!-- 다이얼 라벨 -->
+    <text x="200" y="46" text-anchor="end" class="f-fg" font-size="13" font-weight="700">Projector Brightness</text>
+    <text x="200" y="64" text-anchor="end" class="f-mu" font-size="12">패턴 밝기</text>
+    <g font-size="12">
+      <text x="514" y="36"><tspan class="f-fg" font-weight="700">Exposure Time</tspan><tspan class="f-mu"> · 찍는 시간</tspan></text>
+      <text x="514" y="58"><tspan class="f-fg" font-weight="700">Aperture</tspan><tspan class="f-mu"> · 렌즈 구멍</tspan></text>
+      <text x="514" y="80"><tspan class="f-fg" font-weight="700">Gain</tspan><tspan class="f-mu"> · 신호 증폭</tspan></text>
+    </g>
+    <!-- 센서가 찍은 이미지 -->
+    <text x="620" y="140" text-anchor="middle" class="f-ac" font-size="12" font-weight="700">센서가 찍은 이미지</text>
+    <g clip-path="url(#thumb)">
+      <rect x="540" y="150" width="160" height="112" fill="#5b6268"/>
+      <g fill="#f7c48a"><rect x="546" y="150" width="9" height="112"/><rect x="566" y="150" width="9" height="112"/><rect x="586" y="150" width="9" height="112"/><rect x="606" y="150" width="9" height="112"/><rect x="626" y="150" width="9" height="112"/><rect x="646" y="150" width="9" height="112"/><rect x="666" y="150" width="9" height="112"/><rect x="686" y="150" width="9" height="112"/></g>
+      <rect x="578" y="186" width="80" height="50" fill="#5b6268"/>
+      <g fill="#f7c48a"><rect x="580" y="186" width="9" height="50"/><rect x="600" y="186" width="9" height="50"/><rect x="620" y="186" width="9" height="50"/><rect x="640" y="186" width="9" height="50"/></g>
+    </g>
+    <rect x="540" y="150" width="160" height="112" rx="6" fill="none" class="s-ac" stroke-width="2"/>
+    <path d="M575 186 H661 V236 H575 Z" fill="none" stroke="#3cc4ef" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="620" y="280" text-anchor="middle" class="f-mu" font-size="11">물체 위에서 줄무늬가 밀림</text>
+    <!-- 설명 -->
+    <text x="300" y="300" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">패턴 투사 → 물체 위 패턴 촬영 → 패턴이 밀린 만큼 깊이 계산</text>
+  </svg>
+  </div>
+  <div class="card"><span class="pill">KB가 권하는 순서</span><p><b>Projector Brightness는 최대, Gain은 최소</b>로 둡니다. 그다음 <b>Exposure Time</b>과 <b>Aperture</b>로 밝기를 맞춥니다.</p></div>
+  <div class="dials">
+    <div class="dial"><h3>Projector Brightness</h3><p class="up">올리면: 패턴이 밝아져 신호가 강해짐(SNR을 올리는 가장 효율적인 방법)</p><p class="cost">대가: 오래 쓰면 열 보호를 위해 쉬는 시간(throttling)이 생길 수 있음</p><p class="val">상대값 · 1.0 기준, 2.0이면 +1 stop, 0이면 프로젝터 꺼짐</p></div>
+    <div class="dial"><h3>Exposure Time</h3><p class="up">늘리면: 패턴이 더 밝게 찍혀 어두운 물체가 채워짐</p><p class="cost">대가: 캡처 시간이 늘어남</p><p class="val">µs 단위 · 예: Zivid 2+ R 800–100 000, Zivid 3 200–20 000</p></div>
+    <div class="dial"><h3>Aperture</h3><p class="up">f 숫자를 줄이면: 빛이 더 들어옴</p><p class="cost">대가: DoF가 좁아져 앞뒤가 흐려짐(1번 DoF)</p><p class="val">f/1.4–f/32 · Zivid 3는 f/3 고정</p></div>
+    <div class="dial"><h3>Gain</h3><p class="up">올리면: 어두운 곳이 밝아짐, 시간 부담은 거의 없음</p><p class="cost">대가: 노이즈도 같이 커짐 → 마지막 수단</p><p class="val">1x · 2x · 4x · 8x · 16x</p></div>
+  </div>
+</section>
+
+<!-- 5. SNR + HDR -->
+<section aria-labelledby="s5">
+  <div class="step"><span class="n">5</span><h2 id="s5">SNR 맵으로 확인하고 HDR로 합치기</h2></div>
+  <p class="say">흰 것과 검은 것을 <b>한 번의 노출로 다 잡기 어려우면</b>, 노출이 다른 Acquisition 두 개를 합칩니다(HDR).</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 745 440" role="img" aria-label="흰 제품과 검은 제품. 짧은 노출의 2D 이미지는 흰 제품은 잘 보이지만 검은 제품은 너무 어둡고, SNR 맵은 흰 제품만 높다. 긴 노출은 흰 제품이 하얗게 날아가 SNR이 낮고 검은 제품은 잘 보여 SNR이 높다. HDR로 합치면 두 제품 모두 잘 보이고 SNR도 둘 다 높다.">
+    <defs>
+      <linearGradient id="snrbar" x1="0" x2="1"><stop offset="0" stop-color="#d63c2a"/><stop offset=".25" stop-color="#ec8a3a"/><stop offset=".45" stop-color="#f1d9a2"/><stop offset=".7" stop-color="#3f9c97"/><stop offset="1" stop-color="#0c5c6c"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g text-anchor="middle" font-weight="700" font-size="14" class="f-fg">
+      <text x="200" y="18">짧은 노출</text><text x="420" y="18">긴 노출</text><text x="640" y="18" class="f-ac">HDR · 둘 다 켜기</text>
+    </g>
+    <g text-anchor="middle" class="f-mu" font-size="11"><text x="200" y="40">1 677 µs</text><text x="420" y="40">30 000 µs</text><text x="640" y="40">Acquisition 2개</text></g>
+    <g font-size="13" font-weight="700" class="f-fg" text-anchor="end"><text x="94" y="125">2D 이미지</text><text x="94" y="295">SNR 맵</text></g>
+    <g font-size="24" font-weight="700" class="f-mu" text-anchor="middle"><text x="310" y="210">+</text><text x="530" y="210">=</text></g>
+
+    <!-- 2D: 짧은 노출 -->
+    <rect x="110" y="50" width="180" height="150" rx="8" fill="#2a2e32"/>
+    <rect x="128" y="85" width="62" height="80" rx="6" fill="#e9eaeb"/>
+    <rect x="210" y="85" width="62" height="80" rx="6" fill="#0b0c0d"/>
+    <text x="241" y="130" text-anchor="middle" fill="#6d747a" font-size="11">어두움</text>
+    <!-- 2D: 긴 노출 -->
+    <rect x="330" y="50" width="180" height="150" rx="8" fill="#a7adb2"/>
+    <rect x="340" y="75" width="82" height="100" rx="14" fill="url(#glow)"/>
+    <rect x="348" y="85" width="62" height="80" rx="6" fill="#ffffff"/>
+    <text x="379" y="130" text-anchor="middle" fill="#b7bcc0" font-size="11">날아감</text>
+    <rect x="430" y="85" width="62" height="80" rx="6" fill="#3d4247"/>
+    <path d="M440 100 H482 M440 112 H470" stroke="#5f666c" stroke-width="3"/>
+    <!-- 2D: HDR -->
+    <rect x="550" y="50" width="180" height="150" rx="8" fill="#6f757a"/>
+    <rect x="568" y="85" width="62" height="80" rx="6" fill="#e9eaeb"/>
+    <path d="M576 100 H620 M576 112 H606" stroke="#c4c8cb" stroke-width="3"/>
+    <rect x="650" y="85" width="62" height="80" rx="6" fill="#2c3035"/>
+    <path d="M660 100 H702 M660 112 H690" stroke="#50575d" stroke-width="3"/>
+
+    <!-- SNR: 짧은 노출 -->
+    <rect x="110" y="220" width="180" height="150" rx="8" fill="#3f9c97"/>
+    <rect x="128" y="255" width="62" height="80" rx="6" fill="#0c5c6c"/>
+    <rect x="210" y="255" width="62" height="80" rx="6" fill="#d63c2a"/>
+    <text x="241" y="300" text-anchor="middle" fill="#ffe7df" font-size="11">낮음</text>
+    <!-- SNR: 긴 노출 -->
+    <rect x="330" y="220" width="180" height="150" rx="8" fill="#0c5c6c"/>
+    <rect x="348" y="255" width="62" height="80" rx="6" fill="#d63c2a"/>
+    <text x="379" y="300" text-anchor="middle" fill="#ffe7df" font-size="11">포화</text>
+    <rect x="430" y="255" width="62" height="80" rx="6" fill="#12687a" stroke="#0a4652" stroke-width="1.5"/>
+    <!-- SNR: HDR -->
+    <rect x="550" y="220" width="180" height="150" rx="8" fill="#0c5c6c"/>
+    <rect x="568" y="255" width="62" height="80" rx="6" fill="#12687a" stroke="#0a4652" stroke-width="1.5"/>
+    <rect x="650" y="255" width="62" height="80" rx="6" fill="#1a7380" stroke="#0a4652" stroke-width="1.5"/>
+
+    <g text-anchor="middle" font-size="12">
+      <text x="200" y="392" class="f-fg">흰 ○ · 검은 ✕</text>
+      <text x="420" y="392" class="f-fg">흰 ✕ · 검은 ○</text>
+      <text x="640" y="392" class="f-ac" font-weight="700">흰 ○ · 검은 ○</text>
+    </g>
+    <rect x="110" y="412" width="160" height="12" rx="3" fill="url(#snrbar)"/>
+    <text x="104" y="422" text-anchor="end" class="f-mu" font-size="11">SNR 0</text>
+    <text x="276" y="422" class="f-mu" font-size="11">높음</text>
+    <text x="730" y="422" text-anchor="end" class="f-mu" font-size="11">각 칸 왼쪽: 흰 제품 · 오른쪽: 검은 제품</text>
+  </svg>
+  </div>
+  <p class="note">개념도입니다. SNR 색은 Zivid Studio와 같은 방식(0 빨강 → 높을수록 청록·파랑)으로 칠했습니다. 노출 값은 KB 예시(Zivid 2+ M130, f/2.83, Brightness 2.5, Gain 1)입니다.</p>
+  <ol class="ol">
+    <li><div><b>엔진 고르기</b> <span>· Stripe · Omni가 Phase보다 밝기 범위가 넓음</span></div></li>
+    <li><div><b>기본 설정으로 캡처하고 SNR 맵 보기</b> <span>· Studio 화면 4번(SNR). Noise Repair 필터는 잠시 끄기</span></div></li>
+    <li><div><b>밝은 곳 맞추기</b> <span>· Exposure Time 줄이기, 필요하면 f 숫자 키우기</span></div></li>
+    <li><div><b>어두운 곳 맞추기</b> <span>· Acquisition을 하나 더 추가하고 Exposure Time 늘리기</span></div></li>
+    <li><div><b>두 Acquisition을 모두 켜기</b> <span>· HDR 완성. SNR이 낮은 곳을 포인트 클라우드에서 다시&nbsp;확인</span></div></li>
+  </ol>
+  <div class="card"><span class="pill">Omni 엔진이라면</span><p>KB: Omni는 밝기 범위가 넓어 <b>Acquisition 하나로 충분한 경우가 많습니다.</b></p></div>
+  <div class="card"><span class="pill w">형광등 깜빡임이 보이면</span><p>Exposure Time을 전원 주파수의 배수로 맞춥니다. <b>60 Hz → 8 333 µs의 배수</b>(8 333 · 16 667 · 33 333 …), 50 Hz → 10 000 µs의 배수. 강한 주변광이 있을 때만 필요합니다.</p></div>
+</section>
+
+<span class="part">속도 줄이기</span>
+
+<!-- 6. Sampling + ROI -->
+<section aria-labelledby="s6">
+  <div class="step"><span class="n">6</span><h2 id="s6">포인트 줄이기와 영역 자르기</h2></div>
+  <p class="say">필요한 만큼만 캡처하면 빨라집니다. <b>Sampling</b>은 포인트 개수를, <b>Region of Interest</b>는 범위를 줄입니다.</p>
+  <h3 class="sub">Sampling · 2x2로 포인트 1/4</h3>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 200" role="img" aria-label="전체 해상도는 8x8 포인트, 2x2 서브샘플링은 같은 넓이에 4x4 포인트. 포인트 간격이 두 배가 되고 깊이 분해능은 그대로, 캡처 시간은 짧아진다.">
+    <defs>
+      <pattern id="g1" x="60" y="26" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="3.2" class="f-ac"/></pattern>
+      <pattern id="g2" x="270" y="26" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="3.2" class="f-ac"/></pattern>
+    </defs>
+    <rect x="60" y="26" width="144" height="144" rx="6" fill="url(#g1)" class="s-ln"/>
+    <rect x="270" y="26" width="144" height="144" rx="6" fill="url(#g2)" class="s-ln"/>
+    <text x="132" y="192" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">all · 전체</text>
+    <text x="342" y="192" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">2x2 · 포인트 1/4</text>
+    <g font-size="13">
+      <text x="456" y="52" class="f-fg" font-weight="700">포인트 간격 2배</text>
+      <text x="456" y="72" class="f-mu" font-size="12">Zivid 2+ M130, 1300 mm: 0.32 → 0.64 mm</text>
+      <text x="456" y="108" class="f-fg" font-weight="700">깊이 분해능은 그대로</text>
+      <text x="456" y="144" class="f-fg" font-weight="700">캡처 시간 짧아짐</text>
+    </g>
+  </svg>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">모델</th><th scope="col">전체 (all)</th><th scope="col">2x2</th><th scope="col">4x4</th><th scope="col">2x2 옵션 이름</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Zivid 3</th><td>2816 × 2816</td><td>1408 × 1408</td><td>704 × 704</td><td>by2x2</td></tr>
+      <tr><th scope="row">Zivid 2+ R</th><td>2448 × 2048</td><td>1224 × 1024</td><td>612 × 512</td><td>by2x2</td></tr>
+      <tr><th scope="row">Zivid 2+ Classic</th><td>2448 × 2048</td><td>1224 × 1024</td><td>612 × 512</td><td>blueSubsample2x2</td></tr>
+      <tr><th scope="row">Zivid 2</th><td>1944 × 1200</td><td>972 × 600</td><td>없음</td><td>blueSubsample2x2</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">red · blue 옵션이 있는 모델은 보통 blue가 더 좋은 데이터를 줍니다. 2D와 3D를 같이 쓸 때 KB 권장은 <b>2D는 전체 해상도, 3D는 서브샘플</b>입니다.</p>
+
+  <h3 class="sub">Region of Interest · 필요한 곳만</h3>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 240" role="img" aria-label="왼쪽은 바닥까지 포함한 전체 장면에 ROI Box를 점선으로 표시. 오른쪽은 ROI 안쪽 빈만 남은 결과. 예시로 캡처 시간 2.1초가 1.0초로 줄었다.">
+    <defs>
+      <pattern id="dM" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.8" class="f-mu"/></pattern>
+      <pattern id="dB" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.2" class="f-ac"/></pattern>
+      <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-mu"/></marker>
+    </defs>
+    <text x="175" y="22" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">전체 장면</text>
+    <text x="545" y="22" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">ROI 안쪽만</text>
+    <rect x="20" y="34" width="310" height="170" rx="8" fill="url(#dM)" class="s-ln"/>
+    <rect x="90" y="64" width="170" height="110" rx="8" fill="url(#dB)" class="s-ac" stroke-width="2"/>
+    <rect x="78" y="52" width="194" height="134" rx="6" fill="none" class="s-wm" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <text x="268" y="48" class="f-wm" font-size="12" font-weight="700" stroke="var(--surface)" stroke-width="5" paint-order="stroke" text-anchor="end">ROI Box</text>
+    <path d="M340 119 H380" class="s-mu" stroke-width="2.5" marker-end="url(#arR)"/>
+    <rect x="390" y="34" width="310" height="170" rx="8" class="f-bg s-ln"/>
+    <rect x="460" y="64" width="170" height="110" rx="8" fill="url(#dB)" class="s-ac" stroke-width="2"/>
+    <text x="360" y="230" text-anchor="middle" class="f-mu" font-size="12">KB 예: Zivid 2 · Manufacturing Specular, 캡처 시간 2.1 s → 1.0 s</text>
+  </svg>
+  </div>
+  <div class="two">
+    <div class="card"><span class="pill">Box</span><p>포인트 3개(O · A · B)로 바닥면을 정하고 높이(Extents)만큼 상자로 세웁니다. 카메라 좌표 기준. <b>캡처 시간을 크게 줄일 수 있습니다.</b></p></div>
+    <div class="card"><span class="pill">Depth</span><p>카메라에서의 거리(z) 최소 · 최대로 자릅니다. 데이터는 줄지만 <b>캡처 시간은 줄지 않습니다</b>(오히려 수 ms 늘어남).</p></div>
+  </div>
+</section>
+
+<span class="part">다듬기</span>
+
+<!-- 7. Filters -->
+<section aria-labelledby="s7">
+  <div class="step"><span class="n">7</span><h2 id="s7">필터: 문제를 보고 고르기</h2></div>
+  <p class="say">필터는 <b>캡처 후에 포인트를 지우거나 고칩니다</b>. 보이는 문제에 맞는 필터를 켭니다. 카드를 누르면 아래에 <b>파라미터 설명</b>이 나옵니다.</p>
+  <div class="filters" role="tablist" aria-label="필터 선택">
+    <div class="flt" role="tab" id="ft-noise" aria-selected="true" aria-controls="fp-noise" tabindex="0">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><g class="f-ac"><circle cx="10" cy="40" r="3"/><circle cx="24" cy="40" r="3"/><circle cx="38" cy="40" r="3"/><circle cx="52" cy="40" r="3"/><circle cx="66" cy="40" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="94" cy="40" r="3"/><circle cx="108" cy="40" r="3"/><circle cx="122" cy="40" r="3"/><circle cx="136" cy="40" r="3"/><circle cx="150" cy="40" r="3"/></g><g class="f-wm" font-size="15" font-weight="700" text-anchor="middle"><text x="20" y="22">×</text><text x="62" y="64">×</text><text x="102" y="20">×</text><text x="140" y="64">×</text></g></svg>
+      <h3>Noise</h3><p><b>지글지글한 노이즈</b>. SNR이 낮은 포인트를 지웁니다. Threshold <b>3</b>이 무난(KB). Repair · Suppression도 있음.</p>
+    </div>
+    <div class="flt" role="tab" id="ft-outlier" aria-selected="false" aria-controls="fp-outlier" tabindex="-1">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><g class="f-ac"><circle cx="10" cy="48" r="3"/><circle cx="24" cy="48" r="3"/><circle cx="38" cy="48" r="3"/><circle cx="52" cy="48" r="3"/><circle cx="66" cy="48" r="3"/><circle cx="80" cy="48" r="3"/><circle cx="94" cy="48" r="3"/><circle cx="108" cy="48" r="3"/><circle cx="122" cy="48" r="3"/><circle cx="136" cy="48" r="3"/><circle cx="150" cy="48" r="3"/></g><circle cx="44" cy="14" r="3" class="f-mu"/><circle cx="118" cy="18" r="3" class="f-mu"/><g fill="none" class="s-wm" stroke-width="1.5" stroke-dasharray="3 3"><circle cx="44" cy="14" r="9"/><circle cx="118" cy="18" r="9"/></g></svg>
+      <h3>Outlier</h3><p><b>혼자 떨어진 포인트</b>. 반지름 r 안에 이웃이 없으면 지웁니다. 시간 부담 거의 없음.</p>
+    </div>
+    <div class="flt" role="tab" id="ft-cluster" aria-selected="false" aria-controls="fp-cluster" tabindex="-1">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><g class="f-ac"><circle cx="10" cy="52" r="3"/><circle cx="24" cy="52" r="3"/><circle cx="38" cy="52" r="3"/><circle cx="52" cy="52" r="3"/><circle cx="66" cy="52" r="3"/><circle cx="80" cy="52" r="3"/><circle cx="94" cy="52" r="3"/><circle cx="108" cy="52" r="3"/><circle cx="122" cy="52" r="3"/><circle cx="136" cy="52" r="3"/><circle cx="150" cy="52" r="3"/></g><g class="f-mu"><circle cx="96" cy="14" r="3"/><circle cx="105" cy="10" r="3"/><circle cx="112" cy="17" r="3"/><circle cx="102" cy="22" r="3"/><circle cx="114" cy="26" r="3"/></g><ellipse cx="105" cy="18" rx="17" ry="14" fill="none" class="s-wm" stroke-width="1.5" stroke-dasharray="3 3"/></svg>
+      <h3>Cluster</h3><p><b>공중에 뜬 작은 덩어리</b>. 로봇이 장애물로 착각할 수 있는 포인트 무리를 지웁니다.</p>
+    </div>
+    <div class="flt" role="tab" id="ft-reflection" aria-selected="false" aria-controls="fp-reflection" tabindex="-1">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><g class="f-ac"><circle cx="10" cy="56" r="3"/><circle cx="24" cy="56" r="3"/><circle cx="38" cy="56" r="3"/><circle cx="52" cy="56" r="3"/><circle cx="66" cy="56" r="3"/><circle cx="80" cy="56" r="3"/><circle cx="94" cy="56" r="3"/><circle cx="108" cy="56" r="3"/><circle cx="122" cy="56" r="3"/><circle cx="136" cy="56" r="3"/><circle cx="150" cy="56" r="3"/></g><g class="f-mu"><circle cx="34" cy="34" r="3"/><circle cx="48" cy="30" r="3"/><circle cx="62" cy="26" r="3"/><circle cx="76" cy="22" r="3"/><circle cx="90" cy="18" r="3"/><circle cx="104" cy="14" r="3"/><circle cx="118" cy="10" r="3"/></g><path d="M26 40 L126 4" class="s-wm" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/></svg>
+      <h3>Reflection</h3><p><b>반사로 틀리게 잡힌 포인트</b>(가짜 면 등). 반짝이는 부품 · 빈에서 켭니다. Mode: Global(기본) · Local.</p>
+    </div>
+    <div class="flt" role="tab" id="ft-hole" aria-selected="false" aria-controls="fp-hole" tabindex="-1">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><g class="f-ac"><circle cx="10" cy="40" r="3"/><circle cx="24" cy="40" r="3"/><circle cx="38" cy="40" r="3"/><circle cx="52" cy="40" r="3"/><circle cx="108" cy="40" r="3"/><circle cx="122" cy="40" r="3"/><circle cx="136" cy="40" r="3"/><circle cx="150" cy="40" r="3"/></g><g fill="none" class="s-wm" stroke-width="2"><circle cx="66" cy="40" r="3"/><circle cx="80" cy="40" r="3"/><circle cx="94" cy="40" r="3"/></g><text x="80" y="22" text-anchor="middle" class="f-wm" font-size="11" font-weight="700">채움</text></svg>
+      <h3>Hole Repair</h3><p><b>작은 구멍</b>. 주변 포인트로 메웁니다. 새 정보를 더하는 건 아닙니다. 제거 필터를 먼저 적용.</p>
+    </div>
+    <div class="flt" role="tab" id="ft-gauss" aria-selected="false" aria-controls="fp-gauss" tabindex="-1">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><path d="M8 38 L20 30 L32 44 L44 28 L56 42 L68 32 L80 46 L92 30 L104 42 L116 28 L128 44 L140 32 L152 40" fill="none" class="s-mu" stroke-width="1.5"/><path d="M8 38 C50 36 110 38 152 37" fill="none" class="s-ac" stroke-width="3"/></svg>
+      <h3>Gaussian Smoothing</h3><p><b>울퉁불퉁한 표면</b>. 매끄럽게 폅니다. Sigma가 클수록 강하고, 작은 디테일은 줄어듭니다.</p>
+    </div>
+    <div class="flt" role="tab" id="ft-contrast" aria-selected="false" aria-controls="fp-contrast" tabindex="-1">
+      <svg viewBox="0 0 160 70" aria-hidden="true"><rect x="8" y="48" width="72" height="16" class="f-fg"/><rect x="80" y="48" width="72" height="16" class="f-sf s-ln"/><path d="M8 36 H150" class="s-ac" stroke-width="2" stroke-dasharray="4 3" fill="none"/><path d="M8 36 H66 L76 22 L86 44 L96 36 H150" class="s-wm" stroke-width="2.5" fill="none"/></svg>
+      <h3>Contrast Distortion</h3><p><b>검정 · 흰색 경계의 표면 왜곡</b>. Correction(고치기) 또는 Removal(지우기). Zivid 2 + Stripe에서는 켜야 합니다.</p>
+    </div>
+  </div>
+    <p class="pick">카드를 누르면 아래에 그림과 파라미터 설명이 바뀝니다.</p>
+  <div class="fpanel" role="tabpanel" id="fp-noise" aria-labelledby="ft-noise">
+    <h3><span class="pill">Noise</span> SNR이 낮은(노이즈가 많은) 포인트를 지우거나 메웁니다. 처리 시간이 짧습니다.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 200" role="img" aria-label="Noise 필터. 포인트마다 SNR을 막대로 나타내고, Threshold 선보다 낮은 포인트를 지운다."><rect x="0" y="0" width="680" height="200" rx="10" class="f-bg"/><text x="16" y="24" class="f-fg" font-size="13" font-weight="700">포인트마다 SNR(신호 대 노이즈 비)을 막대로 그리면</text><rect x="49" y="70" width="22" height="70" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="60" cy="150" r="4" class="f-ac"/><rect x="97" y="55" width="22" height="85" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="108" cy="150" r="4" class="f-ac"/><rect x="145" y="110" width="22" height="30" rx="3" class="f-wms s-wm" stroke-width="1"/><circle cx="156" cy="150" r="4" class="f-wm"/><text x="156" y="168" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">✕</text><rect x="193" y="45" width="22" height="95" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="204" cy="150" r="4" class="f-ac"/><rect x="241" y="80" width="22" height="60" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="252" cy="150" r="4" class="f-ac"/><rect x="289" y="120" width="22" height="20" rx="3" class="f-wms s-wm" stroke-width="1"/><circle cx="300" cy="150" r="4" class="f-wm"/><text x="300" y="168" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">✕</text><rect x="337" y="60" width="22" height="80" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="348" cy="150" r="4" class="f-ac"/><rect x="385" y="95" width="22" height="45" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="396" cy="150" r="4" class="f-ac"/><rect x="433" y="115" width="22" height="25" rx="3" class="f-wms s-wm" stroke-width="1"/><circle cx="444" cy="150" r="4" class="f-wm"/><text x="444" y="168" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">✕</text><rect x="481" y="50" width="22" height="90" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="492" cy="150" r="4" class="f-ac"/><rect x="529" y="65" width="22" height="75" rx="3" class="f-acs s-ac" stroke-width="1"/><circle cx="540" cy="150" r="4" class="f-ac"/><rect x="577" y="105" width="22" height="35" rx="3" class="f-wms s-wm" stroke-width="1"/><circle cx="588" cy="150" r="4" class="f-wm"/><text x="588" y="168" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">✕</text><path d="M30 100 H604" class="s-fg" stroke-width="2" stroke-dasharray="6 4"/><text x="610" y="104" class="f-fg" font-size="11" font-weight="700">Threshold</text><text x="340" y="192" text-anchor="middle" class="f-mu" font-size="11.5">선보다 낮은 포인트를 지움 · Threshold를 올리면 더 많이 지움</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="5">Removal · Threshold<small>SNR이 이 값보다 낮으면&nbsp;지움</small></th><td class="v">1</td><td>최대한 많이 남김 · Parcels</td></tr><tr><td class="v">2–6</td><td>일반 용도 · 빈 피킹 · 피스 피킹</td></tr><tr><td class="v">2–3</td><td>어두운 부품 · 강한 주변광 · 먼 거리</td></tr><tr><td class="v"><b>3</b></td><td><b>KB 권장 절충값</b></td></tr><tr><td class="v">7 이상</td><td>믿을 만한 포인트만 · 검사</td></tr><tr><th scope="rowgroup" rowspan="1">Repair</th><td class="v">켜기</td><td>노이즈로 지워진 곳을 주변으로 채움 · Removal 뒤에 · 처리 시간 늘어남</td></tr><tr><th scope="rowgroup" rowspan="1">Suppression</th><td class="v">켜기</td><td>노이즈 · 튀는 포인트 · 반사 물결 무늬를 줄임 · 세밀한 디테일이 중요하면&nbsp;끄기</td></tr></tbody></table></div>
+    <p class="note">기본 Threshold: Zivid 3 = 1 · 2+ R · 2+ Classic = 2 · Zivid 2 = 5. Repair와 Suppression을 함께 켜도 처리 시간은 하나만 켠 것과 같습니다.</p>
+    <p class="note">SDK&nbsp;2.19에서는 Zivid 3의 평평한 면에 생기던 물결 무늬를 SDK 처리 단계에서 줄였습니다(디테일은 유지). 필터 설정이 아닙니다. (SDK 2.19 Changelog)</p>
+  </div>
+  <div class="fpanel" role="tabpanel" id="fp-outlier" aria-labelledby="ft-outlier" hidden>
+    <h3><span class="pill">Outlier</span> 반지름 r(Threshold) 안에 이웃이 하나도 없는 포인트를 지웁니다.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 196" role="img" aria-label="Outlier 필터. 원본에는 혼자 떨어진 포인트 3개와 작은 덩어리 1개가 있다. 각 포인트 주변 반지름 r 안에 이웃이 없으면 지우므로, 혼자인 포인트만 사라지고 작은 덩어리는 남아 Cluster 필터로 지운다."><rect x="0" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="14" y="24" class="f-fg" font-size="12" font-weight="700">원본</text><rect x="235" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="249" y="24" class="f-fg" font-size="12" font-weight="700">반지름 r로 이웃 확인</text><rect x="470" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="484" y="24" class="f-fg" font-size="12" font-weight="700">Outlier 후</text><text x="222" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><text x="457" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><circle cx="16" cy="132" r="3" class="f-ac"/><circle cx="28" cy="132" r="3" class="f-ac"/><circle cx="40" cy="132" r="3" class="f-ac"/><circle cx="52" cy="132" r="3" class="f-ac"/><circle cx="64" cy="132" r="3" class="f-ac"/><circle cx="76" cy="132" r="3" class="f-ac"/><circle cx="88" cy="132" r="3" class="f-ac"/><circle cx="100" cy="132" r="3" class="f-ac"/><circle cx="112" cy="132" r="3" class="f-ac"/><circle cx="124" cy="132" r="3" class="f-ac"/><circle cx="136" cy="132" r="3" class="f-ac"/><circle cx="148" cy="132" r="3" class="f-ac"/><circle cx="160" cy="132" r="3" class="f-ac"/><circle cx="172" cy="132" r="3" class="f-ac"/><circle cx="184" cy="132" r="3" class="f-ac"/><circle cx="196" cy="132" r="3" class="f-ac"/><circle cx="34" cy="52" r="3" class="f-wm"/><circle cx="160" cy="60" r="3" class="f-wm"/><circle cx="120" cy="96" r="3" class="f-wm"/><circle cx="66" cy="74" r="3" class="f-wm"/><circle cx="74" cy="68" r="3" class="f-wm"/><circle cx="80" cy="76" r="3" class="f-wm"/><circle cx="72" cy="82" r="3" class="f-wm"/><text x="14" y="168" class="f-fg" font-size="11.5" font-weight="600">혼자 떨어진 포인트 3개</text><text x="14" y="186" class="f-mu" font-size="11">작은 덩어리 1개</text><circle cx="251" cy="132" r="3" class="f-ac"/><circle cx="263" cy="132" r="3" class="f-ac"/><circle cx="275" cy="132" r="3" class="f-ac"/><circle cx="287" cy="132" r="3" class="f-ac"/><circle cx="299" cy="132" r="3" class="f-ac"/><circle cx="311" cy="132" r="3" class="f-ac"/><circle cx="323" cy="132" r="3" class="f-ac"/><circle cx="335" cy="132" r="3" class="f-ac"/><circle cx="347" cy="132" r="3" class="f-ac"/><circle cx="359" cy="132" r="3" class="f-ac"/><circle cx="371" cy="132" r="3" class="f-ac"/><circle cx="383" cy="132" r="3" class="f-ac"/><circle cx="395" cy="132" r="3" class="f-ac"/><circle cx="407" cy="132" r="3" class="f-ac"/><circle cx="419" cy="132" r="3" class="f-ac"/><circle cx="431" cy="132" r="3" class="f-ac"/><circle cx="269" cy="52" r="3" class="f-wm"/><circle cx="395" cy="60" r="3" class="f-wm"/><circle cx="355" cy="96" r="3" class="f-wm"/><circle cx="301" cy="74" r="3" class="f-wm"/><circle cx="309" cy="68" r="3" class="f-wm"/><circle cx="315" cy="76" r="3" class="f-wm"/><circle cx="307" cy="82" r="3" class="f-wm"/><circle cx="269" cy="52" r="16" fill="none" class="s-wm" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="395" cy="60" r="16" fill="none" class="s-wm" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="355" cy="96" r="16" fill="none" class="s-wm" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="309" cy="68" r="16" fill="none" class="s-ac" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="347" cy="132" r="16" fill="none" class="s-ac" stroke-width="1.4" stroke-dasharray="3 3"/><text x="249" y="168" class="f-fg" font-size="11.5" font-weight="600">r 안에 이웃 없음 → 지움 (주황 원)</text><text x="249" y="186" class="f-mu" font-size="11">이웃 있음 → 남김 (파랑 원)</text><circle cx="486" cy="132" r="3" class="f-ac"/><circle cx="498" cy="132" r="3" class="f-ac"/><circle cx="510" cy="132" r="3" class="f-ac"/><circle cx="522" cy="132" r="3" class="f-ac"/><circle cx="534" cy="132" r="3" class="f-ac"/><circle cx="546" cy="132" r="3" class="f-ac"/><circle cx="558" cy="132" r="3" class="f-ac"/><circle cx="570" cy="132" r="3" class="f-ac"/><circle cx="582" cy="132" r="3" class="f-ac"/><circle cx="594" cy="132" r="3" class="f-ac"/><circle cx="606" cy="132" r="3" class="f-ac"/><circle cx="618" cy="132" r="3" class="f-ac"/><circle cx="630" cy="132" r="3" class="f-ac"/><circle cx="642" cy="132" r="3" class="f-ac"/><circle cx="654" cy="132" r="3" class="f-ac"/><circle cx="666" cy="132" r="3" class="f-ac"/><circle cx="504" cy="52" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="630" cy="60" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="590" cy="96" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="536" cy="74" r="3" class="f-wm"/><circle cx="544" cy="68" r="3" class="f-wm"/><circle cx="550" cy="76" r="3" class="f-wm"/><circle cx="542" cy="82" r="3" class="f-wm"/><text x="484" y="168" class="f-fg" font-size="11.5" font-weight="600">혼자인 포인트만 사라짐</text><text x="484" y="186" class="f-mu" font-size="11">덩어리는 남음 → Cluster의 몫</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">Removal · Threshold<small>반지름 r · 단위 mm</small></th><td class="v">5–20 mm</td><td>일반 · 기본 5 mm, 약 2 m 거리면 ~20 mm</td></tr><tr><td class="v">50–100 mm</td><td>먼 거리(3 m 이상) · 디팔레타이징 · 예 75 mm</td></tr><tr><td class="v">OFF</td><td>예외적으로 모든 포인트가 필요할 때 · 대신 값을 키우고 Noise · Gaussian으로 보완</td></tr></tbody></table></div>
+    <p class="note">약하게(큰 값)에서 시작해 조금씩 강하게 합니다. 처리 시간은 거의 없습니다. 여러 포인트가 뭉친 덩어리는 Cluster로 지웁니다.</p>
+  </div>
+  <div class="fpanel" role="tabpanel" id="fp-cluster" aria-labelledby="ft-cluster" hidden>
+    <h3><span class="pill">Cluster</span> 공중에 뜬 작은 포인트 덩어리를 지웁니다. Outlier와 Reflection Local이 놓친 것을 정리합니다.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 196" role="img" aria-label="Cluster 필터. 원본에는 표면과 떠 있는 덩어리 3개가 있다. MaxNeighborDistance 안의 포인트를 한 덩어리로 묶고, 넓이가 MinArea보다 작은 덩어리 2개만 지운다. 넓은 가짜 면은 MinArea를 키워야 지워진다."><rect x="0" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="14" y="24" class="f-fg" font-size="12" font-weight="700">원본</text><rect x="235" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="249" y="24" class="f-fg" font-size="12" font-weight="700">① 덩어리로 묶기</text><rect x="470" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="484" y="24" class="f-fg" font-size="12" font-weight="700">② 작은 덩어리 지우기</text><text x="222" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><text x="457" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><circle cx="16" cy="140" r="3" class="f-ac"/><circle cx="28" cy="140" r="3" class="f-ac"/><circle cx="40" cy="140" r="3" class="f-ac"/><circle cx="52" cy="140" r="3" class="f-ac"/><circle cx="64" cy="140" r="3" class="f-ac"/><circle cx="76" cy="140" r="3" class="f-ac"/><circle cx="88" cy="140" r="3" class="f-ac"/><circle cx="100" cy="140" r="3" class="f-ac"/><circle cx="112" cy="140" r="3" class="f-ac"/><circle cx="124" cy="140" r="3" class="f-ac"/><circle cx="136" cy="140" r="3" class="f-ac"/><circle cx="148" cy="140" r="3" class="f-ac"/><circle cx="160" cy="140" r="3" class="f-ac"/><circle cx="172" cy="140" r="3" class="f-ac"/><circle cx="184" cy="140" r="3" class="f-ac"/><circle cx="196" cy="140" r="3" class="f-ac"/><circle cx="34" cy="70" r="3" class="f-wm"/><circle cx="42" cy="64" r="3" class="f-wm"/><circle cx="48" cy="72" r="3" class="f-wm"/><circle cx="40" cy="78" r="3" class="f-wm"/><circle cx="150" cy="48" r="3" class="f-wm"/><circle cx="158" cy="52" r="3" class="f-wm"/><circle cx="84" cy="104" r="3" class="f-wm"/><circle cx="94" cy="101" r="3" class="f-wm"/><circle cx="104" cy="98" r="3" class="f-wm"/><circle cx="114" cy="95" r="3" class="f-wm"/><circle cx="124" cy="92" r="3" class="f-wm"/><circle cx="134" cy="89" r="3" class="f-wm"/><circle cx="144" cy="86" r="3" class="f-wm"/><circle cx="154" cy="83" r="3" class="f-wm"/><circle cx="164" cy="80" r="3" class="f-wm"/><circle cx="174" cy="77" r="3" class="f-wm"/><text x="14" y="168" class="f-fg" font-size="11.5" font-weight="600">표면 + 떠 있는 덩어리 3개</text><text x="14" y="186" class="f-mu" font-size="11">작은 것 2 · 넓은 것 1(가짜 면)</text><circle cx="251" cy="140" r="3" class="f-ac"/><circle cx="263" cy="140" r="3" class="f-ac"/><circle cx="275" cy="140" r="3" class="f-ac"/><circle cx="287" cy="140" r="3" class="f-ac"/><circle cx="299" cy="140" r="3" class="f-ac"/><circle cx="311" cy="140" r="3" class="f-ac"/><circle cx="323" cy="140" r="3" class="f-ac"/><circle cx="335" cy="140" r="3" class="f-ac"/><circle cx="347" cy="140" r="3" class="f-ac"/><circle cx="359" cy="140" r="3" class="f-ac"/><circle cx="371" cy="140" r="3" class="f-ac"/><circle cx="383" cy="140" r="3" class="f-ac"/><circle cx="395" cy="140" r="3" class="f-ac"/><circle cx="407" cy="140" r="3" class="f-ac"/><circle cx="419" cy="140" r="3" class="f-ac"/><circle cx="431" cy="140" r="3" class="f-ac"/><rect x="245" y="130" width="190" height="20" rx="8" fill="none" class="s-ac" stroke-width="1.4" stroke-dasharray="4 3"/><ellipse cx="276" cy="71" rx="16" ry="14" fill="none" class="s-wm" stroke-width="1.4" stroke-dasharray="3 3"/><ellipse cx="389" cy="50" rx="12" ry="9" fill="none" class="s-wm" stroke-width="1.4" stroke-dasharray="3 3"/><polygon points="313,110 415,80 419,70 315,98" fill="none" class="s-day2" stroke-width="1.4" stroke-dasharray="3 3"/><circle cx="269" cy="70" r="3" class="f-wm"/><circle cx="277" cy="64" r="3" class="f-wm"/><circle cx="283" cy="72" r="3" class="f-wm"/><circle cx="275" cy="78" r="3" class="f-wm"/><circle cx="385" cy="48" r="3" class="f-wm"/><circle cx="393" cy="52" r="3" class="f-wm"/><circle cx="319" cy="104" r="3" class="f-day2"/><circle cx="329" cy="101" r="3" class="f-day2"/><circle cx="339" cy="98" r="3" class="f-day2"/><circle cx="349" cy="95" r="3" class="f-day2"/><circle cx="359" cy="92" r="3" class="f-day2"/><circle cx="369" cy="89" r="3" class="f-day2"/><circle cx="379" cy="86" r="3" class="f-day2"/><circle cx="389" cy="83" r="3" class="f-day2"/><circle cx="399" cy="80" r="3" class="f-day2"/><circle cx="409" cy="77" r="3" class="f-day2"/><text x="249" y="168" class="f-fg" font-size="11.5" font-weight="600">가까운 포인트끼리 한 덩어리</text><text x="249" y="186" class="f-mu" font-size="11">거리 기준 MaxNeighborDistance</text><circle cx="486" cy="140" r="3" class="f-ac"/><circle cx="498" cy="140" r="3" class="f-ac"/><circle cx="510" cy="140" r="3" class="f-ac"/><circle cx="522" cy="140" r="3" class="f-ac"/><circle cx="534" cy="140" r="3" class="f-ac"/><circle cx="546" cy="140" r="3" class="f-ac"/><circle cx="558" cy="140" r="3" class="f-ac"/><circle cx="570" cy="140" r="3" class="f-ac"/><circle cx="582" cy="140" r="3" class="f-ac"/><circle cx="594" cy="140" r="3" class="f-ac"/><circle cx="606" cy="140" r="3" class="f-ac"/><circle cx="618" cy="140" r="3" class="f-ac"/><circle cx="630" cy="140" r="3" class="f-ac"/><circle cx="642" cy="140" r="3" class="f-ac"/><circle cx="654" cy="140" r="3" class="f-ac"/><circle cx="666" cy="140" r="3" class="f-ac"/><circle cx="504" cy="70" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="512" cy="64" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="518" cy="72" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="510" cy="78" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="620" cy="48" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="628" cy="52" r="3" fill="none" class="s-ln" stroke-width="1"/><circle cx="554" cy="104" r="3" class="f-day2"/><circle cx="564" cy="101" r="3" class="f-day2"/><circle cx="574" cy="98" r="3" class="f-day2"/><circle cx="584" cy="95" r="3" class="f-day2"/><circle cx="594" cy="92" r="3" class="f-day2"/><circle cx="604" cy="89" r="3" class="f-day2"/><circle cx="614" cy="86" r="3" class="f-day2"/><circle cx="624" cy="83" r="3" class="f-day2"/><circle cx="634" cy="80" r="3" class="f-day2"/><circle cx="644" cy="77" r="3" class="f-day2"/><text x="484" y="168" class="f-fg" font-size="11.5" font-weight="600">MinArea보다 작은 덩어리만 지움</text><text x="484" y="186" class="f-mu" font-size="11">넓은 가짜 면은 MinArea를 키워야</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">MaxNeighborDistance<small>낮을수록 강하게 지움</small></th><td class="v">10–8.5</td><td>듬성한 덩어리</td></tr><tr><td class="v">8.5–5.5</td><td>촘촘한 덩어리까지</td></tr><tr><td class="v">5.5–2</td><td>아주 촘촘한 덩어리 · 반사로 생긴 가짜 면까지</td></tr><tr><th scope="rowgroup" rowspan="3">MinArea<small>이 넓이(mm²)보다 작은 덩어리를 지움</small></th><td class="v">50 미만</td><td>Outlier가 놓친 작은 것</td></tr><tr><td class="v">50–400</td><td>일반적인 범위</td></tr><tr><td class="v">400 초과</td><td>가짜 면까지 · KB 예 MaxNeighborDistance 5 / MinArea 1400</td></tr></tbody></table></div>
+    <p class="note">처리 시간은 고성능 NVIDIA GPU 약 10 ms, Intel GPU 75–225 ms입니다. 너무 세게 하면 진짜 물체 일부도 지워집니다.</p>
+  </div>
+  <div class="fpanel" role="tabpanel" id="fp-reflection" aria-labelledby="ft-reflection" hidden>
+    <h3><span class="pill">Reflection</span> 반사 때문에 틀리게 잡힌 포인트, 특히 공중에 뜬 가짜 면(ghost plane)을 지웁니다.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 350" role="img" aria-label="Reflection 필터 Global과 Local 비교. 둘 다 반사로 생긴 가짜 면을 지운다. Global은 떠 있는 포인트를 지우고 옆면과 모서리를 잘 남기며 밝기 범위가 넓다. Local은 얇은 케이블, 허공에 걸린 물체, 뾰족한 물체, 그림자와 신호가 약한 곳을 남기고 더 빠르지만, 떠 있는 포인트가 남을 수 있어 Cluster와 함께 쓰고 밝기 범위가 좁아 노출을 늘린다."><rect x="0" y="0" width="680" height="350" rx="10" class="f-bg"/><rect x="336" y="10" width="168" height="304" rx="8" class="f-acs" opacity=".55"/><rect x="508" y="10" width="164" height="304" rx="8" class="f-wms" opacity=".55"/><text x="420" y="36" text-anchor="middle" class="f-ac" font-size="14" font-weight="700">Global (기본)</text><text x="590" y="36" text-anchor="middle" class="f-wm" font-size="14" font-weight="700">Local</text><polygon points="18,72 52,62 58,76 24,86" fill="none" class="s-wm" stroke-width="1.5" stroke-dasharray="3 3"/><text x="72" y="76" class="f-fg" font-size="12.5" font-weight="600">반사로 생긴 가짜 면 (ghost plane)</text><text x="420" y="74" text-anchor="middle" class="f-ac" font-size="16" font-weight="700">✓</text><text x="420" y="90" text-anchor="middle" class="f-mu" font-size="11">지움</text><text x="590" y="74" text-anchor="middle" class="f-ac" font-size="16" font-weight="700">✓</text><text x="590" y="90" text-anchor="middle" class="f-mu" font-size="11">지움</text><path d="M14 98 H330" class="s-ln" stroke-width="1"/><circle cx="26" cy="110" r="2.5" class="f-mu"/><circle cx="36" cy="104" r="2.5" class="f-mu"/><circle cx="46" cy="114" r="2.5" class="f-mu"/><circle cx="34" cy="120" r="2.5" class="f-mu"/><text x="72" y="120" class="f-fg" font-size="12.5" font-weight="600">떠 있는 포인트 · 작은 덩어리</text><text x="420" y="118" text-anchor="middle" class="f-ac" font-size="16" font-weight="700">✓</text><text x="420" y="134" text-anchor="middle" class="f-mu" font-size="11">지움</text><text x="590" y="118" text-anchor="middle" class="f-wm" font-size="16" font-weight="700">△</text><text x="590" y="134" text-anchor="middle" class="f-wm" font-size="11">남을 수 있음 → Cluster</text><path d="M14 142 H330" class="s-ln" stroke-width="1"/><rect x="22" y="148" width="30" height="24" rx="2" class="f-acs s-ac" stroke-width="1.5"/><text x="72" y="164" class="f-fg" font-size="12.5" font-weight="600">물체 옆면 · 모서리</text><text x="420" y="162" text-anchor="middle" class="f-ac" font-size="16" font-weight="700">✓</text><text x="420" y="178" text-anchor="middle" class="f-mu" font-size="11">잘 남김</text><text x="590" y="166" text-anchor="middle" class="f-mu" font-size="13">—</text><path d="M14 186 H330" class="s-ln" stroke-width="1"/><path d="M22 190 C34 212 44 212 56 190" fill="none" class="s-ac" stroke-width="3"/><text x="72" y="208" class="f-fg" font-size="12.5" font-weight="600">얇은 케이블 · 허공에 걸린 물체</text><text x="420" y="206" text-anchor="middle" class="f-wm" font-size="16" font-weight="700">△</text><text x="420" y="222" text-anchor="middle" class="f-wm" font-size="11">지워질 수 있음</text><text x="590" y="206" text-anchor="middle" class="f-ac" font-size="16" font-weight="700">✓</text><text x="590" y="222" text-anchor="middle" class="f-mu" font-size="11">남김</text><path d="M14 230 H330" class="s-ln" stroke-width="1"/><polygon points="26,260 50,260 38,232" class="f-acs s-ac" stroke-width="1.5"/><text x="72" y="252" class="f-fg" font-size="12.5" font-weight="600">뾰족한 물체 (핀 끝 등)</text><text x="420" y="250" text-anchor="middle" class="f-wm" font-size="16" font-weight="700">△</text><text x="420" y="266" text-anchor="middle" class="f-wm" font-size="11">지워질 수 있음</text><text x="590" y="250" text-anchor="middle" class="f-ac" font-size="16" font-weight="700">✓</text><text x="590" y="266" text-anchor="middle" class="f-mu" font-size="11">남김</text><path d="M14 274 H330" class="s-ln" stroke-width="1"/><circle cx="38" cy="292" r="12" fill="none" class="s-mu" stroke-width="1.5"/><path d="M38 292 V285 M38 292 H44" class="s-mu" stroke-width="1.5"/><text x="72" y="296" class="f-fg" font-size="12.5" font-weight="600">처리 시간</text><text x="420" y="300" text-anchor="middle" class="f-fg" font-size="12.5" font-weight="700">기본</text><text x="590" y="300" text-anchor="middle" class="f-fg" font-size="12.5" font-weight="700">최대 3배 빠름*</text><text x="18" y="338" class="f-mu" font-size="11">* Phase · Stripe 엔진 기준. Omni 엔진은 두 모드 모두 처리 시간이 늘지 않습니다 (KB).</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="2">Removal</th><td class="v">켜기</td><td>반사가 심한 부품 · 반짝이는 빈 안의 부품이 잘 안 잡힐 때</td></tr><tr><td class="v">끄기</td><td>반사가 없는 장면 · 캡처 시간 줄이기</td></tr><tr><th scope="rowgroup" rowspan="2">Mode</th><td class="v"><b>Global</b> (기본)</td><td>가짜 면 · 떠 있는 포인트를 지우고, 물체 옆면 · 모서리를 잘 남김</td></tr><tr><td class="v">Local</td><td>얇은 케이블 · 뾰족한 물체를 남김 · Phase · Stripe에서 더 빠름 · 남는 포인트는 Cluster로</td></tr></tbody></table></div>
+    <p class="note">반사 말고도 장면이 크게 움직이거나 다른 광원(예: 같은 장면을 비추는 다른 Zivid 카메라)이 섞인 포인트도 지웁니다.</p>
+  </div>
+  <div class="fpanel" role="tabpanel" id="fp-hole" aria-labelledby="ft-hole" hidden>
+    <h3><span class="pill">Hole Repair</span> 빠진 포인트(구멍)를 주변 포인트로 채웁니다. 새 정보를 더하는 것은 아닙니다.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 196" role="img" aria-label="Hole Repair HoleSize. 같은 표면에 작은 구멍과 큰 구멍이 있다. HoleSize 0.1은 작은 구멍만 채우고, 0.7은 큰 구멍까지 채우지만 느리다."><rect x="0" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="14" y="24" class="f-fg" font-size="12" font-weight="700">① HoleSize 비교 · 원본</text><rect x="235" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="249" y="24" class="f-fg" font-size="12" font-weight="700">HoleSize 0.1 · Strictness 4</text><rect x="470" y="0" width="210" height="196" rx="10" class="f-bg"/><text x="484" y="24" class="f-fg" font-size="12" font-weight="700">HoleSize 0.7 · Strictness 4</text><text x="222" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><text x="457" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><circle cx="18.0" cy="42" r="2.6" class="f-ac"/><circle cx="31.5" cy="42" r="2.6" class="f-ac"/><circle cx="45.0" cy="42" r="2.6" class="f-ac"/><circle cx="58.5" cy="42" r="2.6" class="f-ac"/><circle cx="72.0" cy="42" r="2.6" class="f-ac"/><circle cx="85.5" cy="42" r="2.6" class="f-ac"/><circle cx="99.0" cy="42" r="2.6" class="f-ac"/><circle cx="112.5" cy="42" r="2.6" class="f-ac"/><circle cx="126.0" cy="42" r="2.6" class="f-ac"/><circle cx="139.5" cy="42" r="2.6" class="f-ac"/><circle cx="153.0" cy="42" r="2.6" class="f-ac"/><circle cx="166.5" cy="42" r="2.6" class="f-ac"/><circle cx="180.0" cy="42" r="2.6" class="f-ac"/><circle cx="18.0" cy="55" r="2.6" class="f-ac"/><circle cx="31.5" cy="55" r="2.6" class="f-ac"/><circle cx="45.0" cy="55" r="2.6" class="f-ac"/><circle cx="58.5" cy="55" r="2.6" class="f-ac"/><circle cx="72.0" cy="55" r="2.6" class="f-ac"/><circle cx="85.5" cy="55" r="2.6" class="f-ac"/><circle cx="166.5" cy="55" r="2.6" class="f-ac"/><circle cx="180.0" cy="55" r="2.6" class="f-ac"/><circle cx="18.0" cy="68" r="2.6" class="f-ac"/><circle cx="31.5" cy="68" r="2.6" class="f-ac"/><circle cx="45.0" cy="68" r="2.6" class="f-ac"/><circle cx="58.5" cy="68" r="2.6" class="f-ac"/><circle cx="72.0" cy="68" r="2.6" class="f-ac"/><circle cx="85.5" cy="68" r="2.6" class="f-ac"/><circle cx="166.5" cy="68" r="2.6" class="f-ac"/><circle cx="180.0" cy="68" r="2.6" class="f-ac"/><circle cx="18.0" cy="81" r="2.6" class="f-ac"/><circle cx="31.5" cy="81" r="2.6" class="f-ac"/><circle cx="58.5" cy="81" r="2.6" class="f-ac"/><circle cx="72.0" cy="81" r="2.6" class="f-ac"/><circle cx="85.5" cy="81" r="2.6" class="f-ac"/><circle cx="166.5" cy="81" r="2.6" class="f-ac"/><circle cx="180.0" cy="81" r="2.6" class="f-ac"/><circle cx="18.0" cy="94" r="2.6" class="f-ac"/><circle cx="31.5" cy="94" r="2.6" class="f-ac"/><circle cx="45.0" cy="94" r="2.6" class="f-ac"/><circle cx="58.5" cy="94" r="2.6" class="f-ac"/><circle cx="72.0" cy="94" r="2.6" class="f-ac"/><circle cx="85.5" cy="94" r="2.6" class="f-ac"/><circle cx="166.5" cy="94" r="2.6" class="f-ac"/><circle cx="180.0" cy="94" r="2.6" class="f-ac"/><circle cx="18.0" cy="107" r="2.6" class="f-ac"/><circle cx="31.5" cy="107" r="2.6" class="f-ac"/><circle cx="45.0" cy="107" r="2.6" class="f-ac"/><circle cx="58.5" cy="107" r="2.6" class="f-ac"/><circle cx="72.0" cy="107" r="2.6" class="f-ac"/><circle cx="85.5" cy="107" r="2.6" class="f-ac"/><circle cx="166.5" cy="107" r="2.6" class="f-ac"/><circle cx="180.0" cy="107" r="2.6" class="f-ac"/><circle cx="18.0" cy="120" r="2.6" class="f-ac"/><circle cx="31.5" cy="120" r="2.6" class="f-ac"/><circle cx="45.0" cy="120" r="2.6" class="f-ac"/><circle cx="58.5" cy="120" r="2.6" class="f-ac"/><circle cx="72.0" cy="120" r="2.6" class="f-ac"/><circle cx="85.5" cy="120" r="2.6" class="f-ac"/><circle cx="99.0" cy="120" r="2.6" class="f-ac"/><circle cx="112.5" cy="120" r="2.6" class="f-ac"/><circle cx="126.0" cy="120" r="2.6" class="f-ac"/><circle cx="139.5" cy="120" r="2.6" class="f-ac"/><circle cx="153.0" cy="120" r="2.6" class="f-ac"/><circle cx="166.5" cy="120" r="2.6" class="f-ac"/><circle cx="180.0" cy="120" r="2.6" class="f-ac"/><circle cx="45.0" cy="81" r="4" fill="none" class="s-wm" stroke-width="1.6"/><rect x="93" y="47" width="70" height="62" rx="4" fill="none" class="s-mu" stroke-width="1.2" stroke-dasharray="3 3"/><text x="14" y="168" class="f-fg" font-size="11.5" font-weight="600">작은 구멍(주황) · 큰 구멍(점선)</text><text x="14" y="186" class="f-mu" font-size="11">예: 노이즈 자국 / 반사로 빈 곳</text><circle cx="253.0" cy="42" r="2.6" class="f-ac"/><circle cx="266.5" cy="42" r="2.6" class="f-ac"/><circle cx="280.0" cy="42" r="2.6" class="f-ac"/><circle cx="293.5" cy="42" r="2.6" class="f-ac"/><circle cx="307.0" cy="42" r="2.6" class="f-ac"/><circle cx="320.5" cy="42" r="2.6" class="f-ac"/><circle cx="334.0" cy="42" r="2.6" class="f-ac"/><circle cx="347.5" cy="42" r="2.6" class="f-ac"/><circle cx="361.0" cy="42" r="2.6" class="f-ac"/><circle cx="374.5" cy="42" r="2.6" class="f-ac"/><circle cx="388.0" cy="42" r="2.6" class="f-ac"/><circle cx="401.5" cy="42" r="2.6" class="f-ac"/><circle cx="415.0" cy="42" r="2.6" class="f-ac"/><circle cx="253.0" cy="55" r="2.6" class="f-ac"/><circle cx="266.5" cy="55" r="2.6" class="f-ac"/><circle cx="280.0" cy="55" r="2.6" class="f-ac"/><circle cx="293.5" cy="55" r="2.6" class="f-ac"/><circle cx="307.0" cy="55" r="2.6" class="f-ac"/><circle cx="320.5" cy="55" r="2.6" class="f-ac"/><circle cx="401.5" cy="55" r="2.6" class="f-ac"/><circle cx="415.0" cy="55" r="2.6" class="f-ac"/><circle cx="253.0" cy="68" r="2.6" class="f-ac"/><circle cx="266.5" cy="68" r="2.6" class="f-ac"/><circle cx="280.0" cy="68" r="2.6" class="f-ac"/><circle cx="293.5" cy="68" r="2.6" class="f-ac"/><circle cx="307.0" cy="68" r="2.6" class="f-ac"/><circle cx="320.5" cy="68" r="2.6" class="f-ac"/><circle cx="401.5" cy="68" r="2.6" class="f-ac"/><circle cx="415.0" cy="68" r="2.6" class="f-ac"/><circle cx="253.0" cy="81" r="2.6" class="f-ac"/><circle cx="266.5" cy="81" r="2.6" class="f-ac"/><circle cx="293.5" cy="81" r="2.6" class="f-ac"/><circle cx="307.0" cy="81" r="2.6" class="f-ac"/><circle cx="320.5" cy="81" r="2.6" class="f-ac"/><circle cx="401.5" cy="81" r="2.6" class="f-ac"/><circle cx="415.0" cy="81" r="2.6" class="f-ac"/><circle cx="253.0" cy="94" r="2.6" class="f-ac"/><circle cx="266.5" cy="94" r="2.6" class="f-ac"/><circle cx="280.0" cy="94" r="2.6" class="f-ac"/><circle cx="293.5" cy="94" r="2.6" class="f-ac"/><circle cx="307.0" cy="94" r="2.6" class="f-ac"/><circle cx="320.5" cy="94" r="2.6" class="f-ac"/><circle cx="401.5" cy="94" r="2.6" class="f-ac"/><circle cx="415.0" cy="94" r="2.6" class="f-ac"/><circle cx="253.0" cy="107" r="2.6" class="f-ac"/><circle cx="266.5" cy="107" r="2.6" class="f-ac"/><circle cx="280.0" cy="107" r="2.6" class="f-ac"/><circle cx="293.5" cy="107" r="2.6" class="f-ac"/><circle cx="307.0" cy="107" r="2.6" class="f-ac"/><circle cx="320.5" cy="107" r="2.6" class="f-ac"/><circle cx="401.5" cy="107" r="2.6" class="f-ac"/><circle cx="415.0" cy="107" r="2.6" class="f-ac"/><circle cx="253.0" cy="120" r="2.6" class="f-ac"/><circle cx="266.5" cy="120" r="2.6" class="f-ac"/><circle cx="280.0" cy="120" r="2.6" class="f-ac"/><circle cx="293.5" cy="120" r="2.6" class="f-ac"/><circle cx="307.0" cy="120" r="2.6" class="f-ac"/><circle cx="320.5" cy="120" r="2.6" class="f-ac"/><circle cx="334.0" cy="120" r="2.6" class="f-ac"/><circle cx="347.5" cy="120" r="2.6" class="f-ac"/><circle cx="361.0" cy="120" r="2.6" class="f-ac"/><circle cx="374.5" cy="120" r="2.6" class="f-ac"/><circle cx="388.0" cy="120" r="2.6" class="f-ac"/><circle cx="401.5" cy="120" r="2.6" class="f-ac"/><circle cx="415.0" cy="120" r="2.6" class="f-ac"/><circle cx="280.0" cy="81" r="2.6" class="f-wm"/><rect x="328" y="47" width="70" height="62" rx="4" fill="none" class="s-mu" stroke-width="1.2" stroke-dasharray="3 3"/><text x="249" y="168" class="f-fg" font-size="11.5" font-weight="600">작은 구멍만 채움 · 빠름</text><text x="249" y="186" class="f-mu" font-size="11">1 m에서 약 4 mm까지*</text><circle cx="488.0" cy="42" r="2.6" class="f-ac"/><circle cx="501.5" cy="42" r="2.6" class="f-ac"/><circle cx="515.0" cy="42" r="2.6" class="f-ac"/><circle cx="528.5" cy="42" r="2.6" class="f-ac"/><circle cx="542.0" cy="42" r="2.6" class="f-ac"/><circle cx="555.5" cy="42" r="2.6" class="f-ac"/><circle cx="569.0" cy="42" r="2.6" class="f-ac"/><circle cx="582.5" cy="42" r="2.6" class="f-ac"/><circle cx="596.0" cy="42" r="2.6" class="f-ac"/><circle cx="609.5" cy="42" r="2.6" class="f-ac"/><circle cx="623.0" cy="42" r="2.6" class="f-ac"/><circle cx="636.5" cy="42" r="2.6" class="f-ac"/><circle cx="650.0" cy="42" r="2.6" class="f-ac"/><circle cx="488.0" cy="55" r="2.6" class="f-ac"/><circle cx="501.5" cy="55" r="2.6" class="f-ac"/><circle cx="515.0" cy="55" r="2.6" class="f-ac"/><circle cx="528.5" cy="55" r="2.6" class="f-ac"/><circle cx="542.0" cy="55" r="2.6" class="f-ac"/><circle cx="555.5" cy="55" r="2.6" class="f-ac"/><circle cx="636.5" cy="55" r="2.6" class="f-ac"/><circle cx="650.0" cy="55" r="2.6" class="f-ac"/><circle cx="488.0" cy="68" r="2.6" class="f-ac"/><circle cx="501.5" cy="68" r="2.6" class="f-ac"/><circle cx="515.0" cy="68" r="2.6" class="f-ac"/><circle cx="528.5" cy="68" r="2.6" class="f-ac"/><circle cx="542.0" cy="68" r="2.6" class="f-ac"/><circle cx="555.5" cy="68" r="2.6" class="f-ac"/><circle cx="636.5" cy="68" r="2.6" class="f-ac"/><circle cx="650.0" cy="68" r="2.6" class="f-ac"/><circle cx="488.0" cy="81" r="2.6" class="f-ac"/><circle cx="501.5" cy="81" r="2.6" class="f-ac"/><circle cx="528.5" cy="81" r="2.6" class="f-ac"/><circle cx="542.0" cy="81" r="2.6" class="f-ac"/><circle cx="555.5" cy="81" r="2.6" class="f-ac"/><circle cx="636.5" cy="81" r="2.6" class="f-ac"/><circle cx="650.0" cy="81" r="2.6" class="f-ac"/><circle cx="488.0" cy="94" r="2.6" class="f-ac"/><circle cx="501.5" cy="94" r="2.6" class="f-ac"/><circle cx="515.0" cy="94" r="2.6" class="f-ac"/><circle cx="528.5" cy="94" r="2.6" class="f-ac"/><circle cx="542.0" cy="94" r="2.6" class="f-ac"/><circle cx="555.5" cy="94" r="2.6" class="f-ac"/><circle cx="636.5" cy="94" r="2.6" class="f-ac"/><circle cx="650.0" cy="94" r="2.6" class="f-ac"/><circle cx="488.0" cy="107" r="2.6" class="f-ac"/><circle cx="501.5" cy="107" r="2.6" class="f-ac"/><circle cx="515.0" cy="107" r="2.6" class="f-ac"/><circle cx="528.5" cy="107" r="2.6" class="f-ac"/><circle cx="542.0" cy="107" r="2.6" class="f-ac"/><circle cx="555.5" cy="107" r="2.6" class="f-ac"/><circle cx="636.5" cy="107" r="2.6" class="f-ac"/><circle cx="650.0" cy="107" r="2.6" class="f-ac"/><circle cx="488.0" cy="120" r="2.6" class="f-ac"/><circle cx="501.5" cy="120" r="2.6" class="f-ac"/><circle cx="515.0" cy="120" r="2.6" class="f-ac"/><circle cx="528.5" cy="120" r="2.6" class="f-ac"/><circle cx="542.0" cy="120" r="2.6" class="f-ac"/><circle cx="555.5" cy="120" r="2.6" class="f-ac"/><circle cx="569.0" cy="120" r="2.6" class="f-ac"/><circle cx="582.5" cy="120" r="2.6" class="f-ac"/><circle cx="596.0" cy="120" r="2.6" class="f-ac"/><circle cx="609.5" cy="120" r="2.6" class="f-ac"/><circle cx="623.0" cy="120" r="2.6" class="f-ac"/><circle cx="636.5" cy="120" r="2.6" class="f-ac"/><circle cx="650.0" cy="120" r="2.6" class="f-ac"/><circle cx="515.0" cy="81" r="2.6" class="f-wm"/><circle cx="569.0" cy="55" r="2.6" class="f-wm"/><circle cx="582.5" cy="55" r="2.6" class="f-wm"/><circle cx="596.0" cy="55" r="2.6" class="f-wm"/><circle cx="609.5" cy="55" r="2.6" class="f-wm"/><circle cx="623.0" cy="55" r="2.6" class="f-wm"/><circle cx="569.0" cy="68" r="2.6" class="f-wm"/><circle cx="582.5" cy="68" r="2.6" class="f-wm"/><circle cx="596.0" cy="68" r="2.6" class="f-wm"/><circle cx="609.5" cy="68" r="2.6" class="f-wm"/><circle cx="623.0" cy="68" r="2.6" class="f-wm"/><circle cx="569.0" cy="81" r="2.6" class="f-wm"/><circle cx="582.5" cy="81" r="2.6" class="f-wm"/><circle cx="596.0" cy="81" r="2.6" class="f-wm"/><circle cx="609.5" cy="81" r="2.6" class="f-wm"/><circle cx="623.0" cy="81" r="2.6" class="f-wm"/><circle cx="569.0" cy="94" r="2.6" class="f-wm"/><circle cx="582.5" cy="94" r="2.6" class="f-wm"/><circle cx="596.0" cy="94" r="2.6" class="f-wm"/><circle cx="609.5" cy="94" r="2.6" class="f-wm"/><circle cx="623.0" cy="94" r="2.6" class="f-wm"/><circle cx="569.0" cy="107" r="2.6" class="f-wm"/><circle cx="582.5" cy="107" r="2.6" class="f-wm"/><circle cx="596.0" cy="107" r="2.6" class="f-wm"/><circle cx="609.5" cy="107" r="2.6" class="f-wm"/><circle cx="623.0" cy="107" r="2.6" class="f-wm"/><text x="484" y="168" class="f-fg" font-size="11.5" font-weight="600">큰 구멍까지 채움 · 느림</text><text x="484" y="186" class="f-mu" font-size="11">1 m에서 약 25 mm까지</text></svg><div style="height:10px"></div><svg viewBox="0 0 680 206" role="img" aria-label="Hole Repair Strictness. 위에서 본 상자 두 개에 작은 구멍, 반사로 생긴 큰 구멍, 상자 사이 틈이 있다. HoleSize 0.2에서 Strictness 4는 작은 구멍만 채우고 틈은 그대로 둔다. Strictness 1은 열린 틈까지 채워 두 상자가 붙어 보인다. 큰 구멍은 HoleSize보다 커서 둘 다 채우지 않는다."><rect x="0" y="0" width="210" height="206" rx="10" class="f-bg"/><text x="14" y="24" class="f-fg" font-size="12" font-weight="700">② Strictness 비교 · 원본</text><rect x="235" y="0" width="210" height="206" rx="10" class="f-bg"/><text x="249" y="24" class="f-fg" font-size="12" font-weight="700">HoleSize 0.2 · Strictness 4</text><rect x="470" y="0" width="210" height="206" rx="10" class="f-bg"/><text x="484" y="24" class="f-fg" font-size="12" font-weight="700">HoleSize 0.2 · Strictness 1</text><text x="222" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><text x="457" y="96" text-anchor="middle" class="f-mu" font-size="18" font-weight="700">→</text><circle cx="18" cy="42" r="2.6" class="f-ac"/><circle cx="31" cy="42" r="2.6" class="f-ac"/><circle cx="44" cy="42" r="2.6" class="f-ac"/><circle cx="57" cy="42" r="2.6" class="f-ac"/><circle cx="70" cy="42" r="2.6" class="f-ac"/><circle cx="83" cy="42" r="2.6" class="f-ac"/><circle cx="18" cy="55" r="2.6" class="f-ac"/><circle cx="31" cy="55" r="2.6" class="f-ac"/><circle cx="44" cy="55" r="2.6" class="f-ac"/><circle cx="57" cy="55" r="2.6" class="f-ac"/><circle cx="70" cy="55" r="2.6" class="f-ac"/><circle cx="83" cy="55" r="2.6" class="f-ac"/><circle cx="18" cy="68" r="2.6" class="f-ac"/><circle cx="31" cy="68" r="2.6" class="f-ac"/><circle cx="44" cy="68" r="2.6" class="f-ac"/><circle cx="57" cy="68" r="2.6" class="f-ac"/><circle cx="70" cy="68" r="2.6" class="f-ac"/><circle cx="83" cy="68" r="2.6" class="f-ac"/><circle cx="18" cy="81" r="2.6" class="f-ac"/><circle cx="31" cy="81" r="2.6" class="f-ac"/><circle cx="57" cy="81" r="2.6" class="f-ac"/><circle cx="70" cy="81" r="2.6" class="f-ac"/><circle cx="83" cy="81" r="2.6" class="f-ac"/><circle cx="18" cy="94" r="2.6" class="f-ac"/><circle cx="31" cy="94" r="2.6" class="f-ac"/><circle cx="44" cy="94" r="2.6" class="f-ac"/><circle cx="57" cy="94" r="2.6" class="f-ac"/><circle cx="70" cy="94" r="2.6" class="f-ac"/><circle cx="83" cy="94" r="2.6" class="f-ac"/><circle cx="18" cy="107" r="2.6" class="f-ac"/><circle cx="31" cy="107" r="2.6" class="f-ac"/><circle cx="44" cy="107" r="2.6" class="f-ac"/><circle cx="57" cy="107" r="2.6" class="f-ac"/><circle cx="70" cy="107" r="2.6" class="f-ac"/><circle cx="83" cy="107" r="2.6" class="f-ac"/><circle cx="18" cy="120" r="2.6" class="f-ac"/><circle cx="31" cy="120" r="2.6" class="f-ac"/><circle cx="44" cy="120" r="2.6" class="f-ac"/><circle cx="57" cy="120" r="2.6" class="f-ac"/><circle cx="70" cy="120" r="2.6" class="f-ac"/><circle cx="83" cy="120" r="2.6" class="f-ac"/><circle cx="126" cy="42" r="2.6" class="f-ac"/><circle cx="139" cy="42" r="2.6" class="f-ac"/><circle cx="152" cy="42" r="2.6" class="f-ac"/><circle cx="165" cy="42" r="2.6" class="f-ac"/><circle cx="178" cy="42" r="2.6" class="f-ac"/><circle cx="191" cy="42" r="2.6" class="f-ac"/><circle cx="126" cy="55" r="2.6" class="f-ac"/><circle cx="139" cy="55" r="2.6" class="f-ac"/><circle cx="152" cy="55" r="2.6" class="f-ac"/><circle cx="165" cy="55" r="2.6" class="f-ac"/><circle cx="178" cy="55" r="2.6" class="f-ac"/><circle cx="191" cy="55" r="2.6" class="f-ac"/><circle cx="126" cy="68" r="2.6" class="f-ac"/><circle cx="191" cy="68" r="2.6" class="f-ac"/><circle cx="126" cy="81" r="2.6" class="f-ac"/><circle cx="191" cy="81" r="2.6" class="f-ac"/><circle cx="126" cy="94" r="2.6" class="f-ac"/><circle cx="191" cy="94" r="2.6" class="f-ac"/><circle cx="126" cy="107" r="2.6" class="f-ac"/><circle cx="139" cy="107" r="2.6" class="f-ac"/><circle cx="152" cy="107" r="2.6" class="f-ac"/><circle cx="165" cy="107" r="2.6" class="f-ac"/><circle cx="178" cy="107" r="2.6" class="f-ac"/><circle cx="191" cy="107" r="2.6" class="f-ac"/><circle cx="126" cy="120" r="2.6" class="f-ac"/><circle cx="139" cy="120" r="2.6" class="f-ac"/><circle cx="152" cy="120" r="2.6" class="f-ac"/><circle cx="165" cy="120" r="2.6" class="f-ac"/><circle cx="178" cy="120" r="2.6" class="f-ac"/><circle cx="191" cy="120" r="2.6" class="f-ac"/><rect x="136" y="64" width="58" height="36" rx="4" fill="none" class="s-mu" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="44" cy="81" r="4" fill="none" class="s-wm" stroke-width="1.6"/><rect x="90" y="38" width="30" height="86" rx="4" fill="none" class="s-ac" stroke-width="1.2" stroke-dasharray="3 3"/><text x="14" y="168" class="f-fg" font-size="11.5" font-weight="600">작은 구멍(주황) · 큰 구멍(회색)</text><text x="14" y="186" class="f-mu" font-size="11">상자 사이 틈(파랑 점선)</text><circle cx="253" cy="42" r="2.6" class="f-ac"/><circle cx="266" cy="42" r="2.6" class="f-ac"/><circle cx="279" cy="42" r="2.6" class="f-ac"/><circle cx="292" cy="42" r="2.6" class="f-ac"/><circle cx="305" cy="42" r="2.6" class="f-ac"/><circle cx="318" cy="42" r="2.6" class="f-ac"/><circle cx="253" cy="55" r="2.6" class="f-ac"/><circle cx="266" cy="55" r="2.6" class="f-ac"/><circle cx="279" cy="55" r="2.6" class="f-ac"/><circle cx="292" cy="55" r="2.6" class="f-ac"/><circle cx="305" cy="55" r="2.6" class="f-ac"/><circle cx="318" cy="55" r="2.6" class="f-ac"/><circle cx="253" cy="68" r="2.6" class="f-ac"/><circle cx="266" cy="68" r="2.6" class="f-ac"/><circle cx="279" cy="68" r="2.6" class="f-ac"/><circle cx="292" cy="68" r="2.6" class="f-ac"/><circle cx="305" cy="68" r="2.6" class="f-ac"/><circle cx="318" cy="68" r="2.6" class="f-ac"/><circle cx="253" cy="81" r="2.6" class="f-ac"/><circle cx="266" cy="81" r="2.6" class="f-ac"/><circle cx="292" cy="81" r="2.6" class="f-ac"/><circle cx="305" cy="81" r="2.6" class="f-ac"/><circle cx="318" cy="81" r="2.6" class="f-ac"/><circle cx="253" cy="94" r="2.6" class="f-ac"/><circle cx="266" cy="94" r="2.6" class="f-ac"/><circle cx="279" cy="94" r="2.6" class="f-ac"/><circle cx="292" cy="94" r="2.6" class="f-ac"/><circle cx="305" cy="94" r="2.6" class="f-ac"/><circle cx="318" cy="94" r="2.6" class="f-ac"/><circle cx="253" cy="107" r="2.6" class="f-ac"/><circle cx="266" cy="107" r="2.6" class="f-ac"/><circle cx="279" cy="107" r="2.6" class="f-ac"/><circle cx="292" cy="107" r="2.6" class="f-ac"/><circle cx="305" cy="107" r="2.6" class="f-ac"/><circle cx="318" cy="107" r="2.6" class="f-ac"/><circle cx="253" cy="120" r="2.6" class="f-ac"/><circle cx="266" cy="120" r="2.6" class="f-ac"/><circle cx="279" cy="120" r="2.6" class="f-ac"/><circle cx="292" cy="120" r="2.6" class="f-ac"/><circle cx="305" cy="120" r="2.6" class="f-ac"/><circle cx="318" cy="120" r="2.6" class="f-ac"/><circle cx="361" cy="42" r="2.6" class="f-ac"/><circle cx="374" cy="42" r="2.6" class="f-ac"/><circle cx="387" cy="42" r="2.6" class="f-ac"/><circle cx="400" cy="42" r="2.6" class="f-ac"/><circle cx="413" cy="42" r="2.6" class="f-ac"/><circle cx="426" cy="42" r="2.6" class="f-ac"/><circle cx="361" cy="55" r="2.6" class="f-ac"/><circle cx="374" cy="55" r="2.6" class="f-ac"/><circle cx="387" cy="55" r="2.6" class="f-ac"/><circle cx="400" cy="55" r="2.6" class="f-ac"/><circle cx="413" cy="55" r="2.6" class="f-ac"/><circle cx="426" cy="55" r="2.6" class="f-ac"/><circle cx="361" cy="68" r="2.6" class="f-ac"/><circle cx="426" cy="68" r="2.6" class="f-ac"/><circle cx="361" cy="81" r="2.6" class="f-ac"/><circle cx="426" cy="81" r="2.6" class="f-ac"/><circle cx="361" cy="94" r="2.6" class="f-ac"/><circle cx="426" cy="94" r="2.6" class="f-ac"/><circle cx="361" cy="107" r="2.6" class="f-ac"/><circle cx="374" cy="107" r="2.6" class="f-ac"/><circle cx="387" cy="107" r="2.6" class="f-ac"/><circle cx="400" cy="107" r="2.6" class="f-ac"/><circle cx="413" cy="107" r="2.6" class="f-ac"/><circle cx="426" cy="107" r="2.6" class="f-ac"/><circle cx="361" cy="120" r="2.6" class="f-ac"/><circle cx="374" cy="120" r="2.6" class="f-ac"/><circle cx="387" cy="120" r="2.6" class="f-ac"/><circle cx="400" cy="120" r="2.6" class="f-ac"/><circle cx="413" cy="120" r="2.6" class="f-ac"/><circle cx="426" cy="120" r="2.6" class="f-ac"/><rect x="371" y="64" width="58" height="36" rx="4" fill="none" class="s-mu" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="279" cy="81" r="2.6" class="f-wm"/><text x="249" y="168" class="f-fg" font-size="11.5" font-weight="600">작은 구멍만 채움 ✓</text><text x="249" y="186" class="f-mu" font-size="11">상자 사이 틈은 그대로 ✓</text><circle cx="488" cy="42" r="2.6" class="f-ac"/><circle cx="501" cy="42" r="2.6" class="f-ac"/><circle cx="514" cy="42" r="2.6" class="f-ac"/><circle cx="527" cy="42" r="2.6" class="f-ac"/><circle cx="540" cy="42" r="2.6" class="f-ac"/><circle cx="553" cy="42" r="2.6" class="f-ac"/><circle cx="488" cy="55" r="2.6" class="f-ac"/><circle cx="501" cy="55" r="2.6" class="f-ac"/><circle cx="514" cy="55" r="2.6" class="f-ac"/><circle cx="527" cy="55" r="2.6" class="f-ac"/><circle cx="540" cy="55" r="2.6" class="f-ac"/><circle cx="553" cy="55" r="2.6" class="f-ac"/><circle cx="488" cy="68" r="2.6" class="f-ac"/><circle cx="501" cy="68" r="2.6" class="f-ac"/><circle cx="514" cy="68" r="2.6" class="f-ac"/><circle cx="527" cy="68" r="2.6" class="f-ac"/><circle cx="540" cy="68" r="2.6" class="f-ac"/><circle cx="553" cy="68" r="2.6" class="f-ac"/><circle cx="488" cy="81" r="2.6" class="f-ac"/><circle cx="501" cy="81" r="2.6" class="f-ac"/><circle cx="527" cy="81" r="2.6" class="f-ac"/><circle cx="540" cy="81" r="2.6" class="f-ac"/><circle cx="553" cy="81" r="2.6" class="f-ac"/><circle cx="488" cy="94" r="2.6" class="f-ac"/><circle cx="501" cy="94" r="2.6" class="f-ac"/><circle cx="514" cy="94" r="2.6" class="f-ac"/><circle cx="527" cy="94" r="2.6" class="f-ac"/><circle cx="540" cy="94" r="2.6" class="f-ac"/><circle cx="553" cy="94" r="2.6" class="f-ac"/><circle cx="488" cy="107" r="2.6" class="f-ac"/><circle cx="501" cy="107" r="2.6" class="f-ac"/><circle cx="514" cy="107" r="2.6" class="f-ac"/><circle cx="527" cy="107" r="2.6" class="f-ac"/><circle cx="540" cy="107" r="2.6" class="f-ac"/><circle cx="553" cy="107" r="2.6" class="f-ac"/><circle cx="488" cy="120" r="2.6" class="f-ac"/><circle cx="501" cy="120" r="2.6" class="f-ac"/><circle cx="514" cy="120" r="2.6" class="f-ac"/><circle cx="527" cy="120" r="2.6" class="f-ac"/><circle cx="540" cy="120" r="2.6" class="f-ac"/><circle cx="553" cy="120" r="2.6" class="f-ac"/><circle cx="596" cy="42" r="2.6" class="f-ac"/><circle cx="609" cy="42" r="2.6" class="f-ac"/><circle cx="622" cy="42" r="2.6" class="f-ac"/><circle cx="635" cy="42" r="2.6" class="f-ac"/><circle cx="648" cy="42" r="2.6" class="f-ac"/><circle cx="661" cy="42" r="2.6" class="f-ac"/><circle cx="596" cy="55" r="2.6" class="f-ac"/><circle cx="609" cy="55" r="2.6" class="f-ac"/><circle cx="622" cy="55" r="2.6" class="f-ac"/><circle cx="635" cy="55" r="2.6" class="f-ac"/><circle cx="648" cy="55" r="2.6" class="f-ac"/><circle cx="661" cy="55" r="2.6" class="f-ac"/><circle cx="596" cy="68" r="2.6" class="f-ac"/><circle cx="661" cy="68" r="2.6" class="f-ac"/><circle cx="596" cy="81" r="2.6" class="f-ac"/><circle cx="661" cy="81" r="2.6" class="f-ac"/><circle cx="596" cy="94" r="2.6" class="f-ac"/><circle cx="661" cy="94" r="2.6" class="f-ac"/><circle cx="596" cy="107" r="2.6" class="f-ac"/><circle cx="609" cy="107" r="2.6" class="f-ac"/><circle cx="622" cy="107" r="2.6" class="f-ac"/><circle cx="635" cy="107" r="2.6" class="f-ac"/><circle cx="648" cy="107" r="2.6" class="f-ac"/><circle cx="661" cy="107" r="2.6" class="f-ac"/><circle cx="596" cy="120" r="2.6" class="f-ac"/><circle cx="609" cy="120" r="2.6" class="f-ac"/><circle cx="622" cy="120" r="2.6" class="f-ac"/><circle cx="635" cy="120" r="2.6" class="f-ac"/><circle cx="648" cy="120" r="2.6" class="f-ac"/><circle cx="661" cy="120" r="2.6" class="f-ac"/><rect x="606" y="64" width="58" height="36" rx="4" fill="none" class="s-mu" stroke-width="1.2" stroke-dasharray="3 3"/><circle cx="514" cy="81" r="2.6" class="f-wm"/><circle cx="566" cy="48" r="2.6" class="f-wm"/><circle cx="578" cy="48" r="2.6" class="f-wm"/><circle cx="566" cy="61" r="2.6" class="f-wm"/><circle cx="578" cy="61" r="2.6" class="f-wm"/><circle cx="566" cy="74" r="2.6" class="f-wm"/><circle cx="578" cy="74" r="2.6" class="f-wm"/><circle cx="566" cy="87" r="2.6" class="f-wm"/><circle cx="578" cy="87" r="2.6" class="f-wm"/><circle cx="566" cy="100" r="2.6" class="f-wm"/><circle cx="578" cy="100" r="2.6" class="f-wm"/><circle cx="566" cy="113" r="2.6" class="f-wm"/><circle cx="578" cy="113" r="2.6" class="f-wm"/><text x="484" y="168" class="f-fg" font-size="11.5" font-weight="600">틈까지 메워 상자가 붙어 보임 ✕</text><text x="484" y="186" class="f-mu" font-size="11">열린 틈도 채우기 때문</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="4">HoleSize<small>채울 구멍 크기 (상대값)</small></th><td class="v">0.01</td><td>가장 작은 구멍만 · 빠름</td></tr><tr><td class="v">0.1</td><td>1 m 거리에서 약 4 mm 구멍*</td></tr><tr><td class="v">0.2</td><td>1 m 거리에서 약 8 mm 구멍</td></tr><tr><td class="v">0.7</td><td>1 m 거리에서 약 25 mm 구멍 · 느림</td></tr><tr><th scope="rowgroup" rowspan="3">Strictness<small>1–4 · 클수록 엄격</small></th><td class="v">1</td><td>주변 포인트가 적어도 채움 · 최대 커버리지</td></tr><tr><td class="v">2–3</td><td>중간</td></tr><tr><td class="v">4</td><td>사방이 막힌 구멍만 · 모서리 사이 틈은 안 채움</td></tr></tbody></table></div>
+    <p class="note">*0.1 ≈ 4 mm는 KB의 0.2 ≈ 8 mm에서 비례로 어림한 값입니다. 크기는 거리에 따라 자동으로 커집니다(멀수록 더 큰 구멍까지). 기본값: HoleSize Zivid 3 0.45 · 2+ R 0.4 · 2+ Classic 0.1, Strictness 2+ R 1 · Zivid 3 · 2+ Classic 4. 모서리가 중요하면 HoleSize 0.2 이하 + Strictness 3–4 또는 끄기. 제거 필터를 먼저 적용합니다.</p>
+  </div>
+  <div class="fpanel" role="tabpanel" id="fp-gauss" aria-labelledby="ft-gauss" hidden>
+    <h3><span class="pill">Gaussian Smoothing</span> 가까운 포인트끼리 3D 거리 기준으로 부드럽게 섞어 노이즈를 줄입니다. 노이즈 감소 · 튀는 포인트 보정 · 격자 정렬.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 176" role="img" aria-label="Gaussian Smoothing. 3D 거리 기준으로 가까운 포인트끼리만 섞기 때문에 앞 물체와 뒤 배경 사이의 경계는 Sigma를 키워도 섞이지 않는다. Sigma를 크게 하면 표면은 더 매끈해지지만 작은 돌기 같은 세밀한 디테일은 줄어든다."><rect x="0" y="0" width="210" height="176" rx="10" class="f-bg"/><text x="14" y="24" class="f-fg" font-size="13" font-weight="700">원본</text><polyline points="18,64 28,57 38,69 48,58 56,66 62,50 68,48 74,62 84,58 94,68 102,60 108,116 118,108 130,120 142,110 154,118 166,108 178,117 192,111" fill="none" class="s-mu" stroke-width="2"/><text x="14" y="146" class="f-fg" font-size="11.5" font-weight="600">노이즈로 울퉁불퉁</text><text x="14" y="164" class="f-mu" font-size="11">앞 물체(작은 돌기) · 뒤 배경</text><rect x="235" y="0" width="210" height="176" rx="10" class="f-bg"/><text x="249" y="24" class="f-fg" font-size="13" font-weight="700">Sigma 작게</text><path d="M253 62 H291 L297 52 L305 52 L311 62 H338 V114 H427" fill="none" class="s-ac" stroke-width="3" stroke-linejoin="round"/><text x="249" y="146" class="f-fg" font-size="11.5" font-weight="600">노이즈 정리</text><text x="249" y="164" class="f-mu" font-size="11">작은 돌기도 그대로</text><rect x="470" y="0" width="210" height="176" rx="10" class="f-bg"/><text x="484" y="24" class="f-fg" font-size="13" font-weight="700">Sigma 크게</text><path d="M488 62 H526 C532 61 536 59 540 61 C544 62 550 62 573 62 V114 H662" fill="none" class="s-ac" stroke-width="3" stroke-linejoin="round"/><circle cx="536" cy="58" r="14" fill="none" class="s-wm" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="573" cy="88" r="16" fill="none" class="s-ac" stroke-width="1.5" stroke-dasharray="3 3"/><text x="484" y="146" class="f-fg" font-size="11.5" font-weight="600">더 매끈 · 경계 유지(파랑)</text><text x="484" y="164" class="f-mu" font-size="11">작은 돌기는 줄어듦(주황)</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="3">Sigma<small>클수록 강하게</small></th><td class="v">1.0 미만</td><td>작은 부품의 세밀한 디테일 우선 · 정밀하면 끄기도</td></tr><tr><td class="v">1.5</td><td>대부분의 장면 · 중간 크기 물체</td></tr><tr><td class="v">2.5–5</td><td>평면의 평탄도처럼 넓은 표면 품질이 중요할 때</td></tr></tbody></table></div>
+    <p class="note">3D 거리 기준이라 앞 물체와 뒤 배경처럼 깊이 차가 큰 경계는 서로 섞이지 않습니다(SDK 2.9부터 경계 보존 개선). 대신 Sigma가 크면 작은 돌기 · 날카로운 특징 같은 세밀한 디테일이 줄어듭니다. 기본값은 모델마다 0.75–1.5이고, 2+ R은 기본으로 꺼져 있습니다.</p>
+  </div>
+  <div class="fpanel" role="tabpanel" id="fp-contrast" aria-labelledby="ft-contrast" hidden>
+    <h3><span class="pill">Contrast Distortion</span> 검정 · 흰색 경계에서 휘어진 표면을 고치거나 지웁니다.</h3>
+    <div class="fdiag scroll"><svg viewBox="0 0 680 175" role="img" aria-label="Contrast Distortion. 검정과 흰색 경계에서 측정된 표면이 휜다. Correction은 휜 포인트를 제자리로 당기고, Removal은 휜 포인트를 지운다."><rect x="0" y="0" width="210" height="175" rx="10" class="f-bg"/><text x="14" y="22" class="f-fg" font-size="13" font-weight="700">측정값</text><rect x="20" y="118" width="85" height="14" fill="#1b1f23" stroke="var(--line)"/><rect x="105" y="118" width="85" height="14" fill="#f2f2f2" stroke="var(--line)"/><text x="62" y="129" text-anchor="middle" fill="#c9d2d8" font-size="9">검정</text><text x="148" y="129" text-anchor="middle" fill="#3a4148" font-size="9">흰색</text><path d="M20 92 H190" class="s-mu" stroke-width="1" stroke-dasharray="3 3"/><circle cx="24" cy="92" r="2.6" class="f-ac"/><circle cx="34" cy="92" r="2.6" class="f-ac"/><circle cx="44" cy="92" r="2.6" class="f-ac"/><circle cx="54" cy="92" r="2.6" class="f-ac"/><circle cx="64" cy="92" r="2.6" class="f-ac"/><circle cx="74" cy="92" r="2.6" class="f-ac"/><circle cx="84" cy="92" r="2.6" class="f-ac"/><circle cx="128" cy="92" r="2.6" class="f-ac"/><circle cx="138" cy="92" r="2.6" class="f-ac"/><circle cx="148" cy="92" r="2.6" class="f-ac"/><circle cx="158" cy="92" r="2.6" class="f-ac"/><circle cx="168" cy="92" r="2.6" class="f-ac"/><circle cx="178" cy="92" r="2.6" class="f-ac"/><circle cx="188" cy="92" r="2.6" class="f-ac"/><circle cx="88" cy="82" r="2.6" class="f-wm"/><circle cx="96" cy="66" r="2.6" class="f-wm"/><circle cx="104" cy="76" r="2.6" class="f-wm"/><circle cx="112" cy="104" r="2.6" class="f-wm"/><circle cx="120" cy="98" r="2.6" class="f-wm"/><text x="14" y="154" class="f-fg" font-size="11.5" font-weight="600">검정 · 흰 경계에서 표면이 휨</text><text x="14" y="170" class="f-mu" font-size="11">baseline 방향으로 생김</text><rect x="235" y="0" width="210" height="175" rx="10" class="f-bg"/><text x="249" y="22" class="f-fg" font-size="13" font-weight="700">Correction</text><rect x="255" y="118" width="85" height="14" fill="#1b1f23" stroke="var(--line)"/><rect x="340" y="118" width="85" height="14" fill="#f2f2f2" stroke="var(--line)"/><text x="297" y="129" text-anchor="middle" fill="#c9d2d8" font-size="9">검정</text><text x="383" y="129" text-anchor="middle" fill="#3a4148" font-size="9">흰색</text><path d="M255 92 H425" class="s-mu" stroke-width="1" stroke-dasharray="3 3"/><circle cx="323" cy="82" r="2.6" class="f-ln"/><circle cx="331" cy="66" r="2.6" class="f-ln"/><circle cx="339" cy="76" r="2.6" class="f-ln"/><circle cx="347" cy="104" r="2.6" class="f-ln"/><circle cx="355" cy="98" r="2.6" class="f-ln"/><path d="M323 82 V89" class="s-ac" stroke-width="1.2"/><path d="M331 66 V89" class="s-ac" stroke-width="1.2"/><path d="M339 76 V89" class="s-ac" stroke-width="1.2"/><path d="M347 104 V95" class="s-ac" stroke-width="1.2"/><path d="M355 98 V95" class="s-ac" stroke-width="1.2"/><circle cx="259" cy="92" r="2.6" class="f-ac"/><circle cx="269" cy="92" r="2.6" class="f-ac"/><circle cx="279" cy="92" r="2.6" class="f-ac"/><circle cx="289" cy="92" r="2.6" class="f-ac"/><circle cx="299" cy="92" r="2.6" class="f-ac"/><circle cx="309" cy="92" r="2.6" class="f-ac"/><circle cx="319" cy="92" r="2.6" class="f-ac"/><circle cx="363" cy="92" r="2.6" class="f-ac"/><circle cx="373" cy="92" r="2.6" class="f-ac"/><circle cx="383" cy="92" r="2.6" class="f-ac"/><circle cx="393" cy="92" r="2.6" class="f-ac"/><circle cx="403" cy="92" r="2.6" class="f-ac"/><circle cx="413" cy="92" r="2.6" class="f-ac"/><circle cx="423" cy="92" r="2.6" class="f-ac"/><circle cx="323" cy="92" r="2.6" class="f-ac"/><circle cx="331" cy="92" r="2.6" class="f-ac"/><circle cx="339" cy="92" r="2.6" class="f-ac"/><circle cx="347" cy="92" r="2.6" class="f-ac"/><circle cx="355" cy="92" r="2.6" class="f-ac"/><text x="249" y="154" class="f-fg" font-size="11.5" font-weight="600">휜 포인트를 제자리로</text><text x="249" y="170" class="f-mu" font-size="11">Strength: 클수록 많이 당김</text><rect x="470" y="0" width="210" height="175" rx="10" class="f-bg"/><text x="484" y="22" class="f-fg" font-size="13" font-weight="700">Removal</text><rect x="490" y="118" width="85" height="14" fill="#1b1f23" stroke="var(--line)"/><rect x="575" y="118" width="85" height="14" fill="#f2f2f2" stroke="var(--line)"/><text x="532" y="129" text-anchor="middle" fill="#c9d2d8" font-size="9">검정</text><text x="618" y="129" text-anchor="middle" fill="#3a4148" font-size="9">흰색</text><path d="M490 92 H660" class="s-mu" stroke-width="1" stroke-dasharray="3 3"/><circle cx="494" cy="92" r="2.6" class="f-ac"/><circle cx="504" cy="92" r="2.6" class="f-ac"/><circle cx="514" cy="92" r="2.6" class="f-ac"/><circle cx="524" cy="92" r="2.6" class="f-ac"/><circle cx="534" cy="92" r="2.6" class="f-ac"/><circle cx="544" cy="92" r="2.6" class="f-ac"/><circle cx="554" cy="92" r="2.6" class="f-ac"/><circle cx="598" cy="92" r="2.6" class="f-ac"/><circle cx="608" cy="92" r="2.6" class="f-ac"/><circle cx="618" cy="92" r="2.6" class="f-ac"/><circle cx="628" cy="92" r="2.6" class="f-ac"/><circle cx="638" cy="92" r="2.6" class="f-ac"/><circle cx="648" cy="92" r="2.6" class="f-ac"/><circle cx="658" cy="92" r="2.6" class="f-ac"/><circle cx="558" cy="82" r="2.6" class="f-ln"/><circle cx="566" cy="66" r="2.6" class="f-ln"/><circle cx="574" cy="76" r="2.6" class="f-ln"/><circle cx="582" cy="104" r="2.6" class="f-ln"/><circle cx="590" cy="98" r="2.6" class="f-ln"/><text x="574" y="58" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">✕</text><text x="484" y="154" class="f-fg" font-size="11.5" font-weight="600">휜 포인트를 지움</text><text x="484" y="170" class="f-mu" font-size="11">Threshold: 클수록 엄격히</text></svg></div>
+    <div class="tbl ftbl"><table><thead><tr><th scope="col">파라미터</th><th scope="col">값</th><th scope="col">이렇게 됩니다</th></tr></thead><tbody><tr><th scope="rowgroup" rowspan="4">Correction · Strength<small>0.1–1.0 · 너무 크면 지나치게 고침</small></th><td class="v">0.1–0.2</td><td>가벼운 왜곡</td></tr><tr><td class="v">0.3–0.5</td><td>일반 · 초점이 잘 맞을 때 · KB 예 0.35</td></tr><tr><td class="v">0.6–0.7</td><td>심한 왜곡</td></tr><tr><td class="v">0.8–1.0</td><td>아주 심함 → 초점 불량 의심, Aperture 다시 확인</td></tr><tr><th scope="rowgroup" rowspan="1">Removal · Threshold</th><td class="v">클수록</td><td>더 엄격하게(많이) 지움 · 정밀 측정 · 검사</td></tr></tbody></table></div>
+    <p class="note"><b>Aperture부터 맞춥니다.</b> 이미지가 선명해야 필터가 잘 듣습니다(예: f/2.0 → f/8.0). Zivid 2 + Stripe에서는 켜야 하고, 2+는 선택, Zivid 3는 Aperture가 고정입니다. Correction과 Removal은 따로 켜고 끕니다.</p>
+  </div>
+  <p class="note">그림은 개념도입니다. 권장 범위 · 기본값 · 처리 시간 일부는 KB 필터 페이지를 따랐습니다.</p>
+</section>
+
+<!-- 8. 재질 -->
+<section aria-labelledby="s8">
+  <div class="step"><span class="n">8</span><h2 id="s8">재질별 출발점</h2></div>
+  <p class="say">KB 내용을 재질별로 모은 <b>출발점</b>입니다. 여기서 시작해 SNR 맵을 보며 다듬습니다.</p>
+  <div class="cards">
+    <div class="card"><span class="pill">반짝이는 금속</span><ul>
+      <li>Preset: Manufacturing <b>Specular</b> · Semi-Specular</li>
+      <li>엔진: Stripe · Omni · Sage</li>
+      <li>짧은 노출 Acquisition을 더해 HDR</li>
+      <li><b>Reflection</b> 필터 켜기</li>
+      <li>카메라를 살짝 기울이기(1번)</li>
+      <li>색상 이미지 하이라이트: HighlightSuppression(실험, 2번)</li>
+    </ul></div>
+    <div class="card"><span class="pill">검은 · 어두운 물체</span><ul>
+      <li>긴 노출 Acquisition을 더해 HDR</li>
+      <li>가능하면 더 가까이(가까울수록 SNR이 높음)</li>
+      <li>Noise 필터 Threshold 2–3</li>
+      <li>Gain은 마지막에(노이즈 증가)</li>
+    </ul></div>
+    <div class="card"><span class="pill">투명한 물체</span><ul>
+      <li>엔진: <b>Omni</b>(KB: 아주 반짝이고 투명한 물체 포함)</li>
+      <li>빛이 통과해 가장 어렵습니다</li>
+      <li>KB 튜토리얼 "Dealing with Transparent Objects" 참고</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- 9. 캡처 시간 -->
+<section aria-labelledby="s9">
+  <div class="step"><span class="n">9</span><h2 id="s9">캡처 시간 확인</h2></div>
+  <p class="say">캡처 한 번은 <b>카메라가 찍는 시간</b>과 <b>GPU가 처리하는 시간</b>으로 이루어집니다. Studio는 두 시점을 따로 보여 줍니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 250" role="img" aria-label="캡처 시간 구성. Capture를 누르면 카메라가 패턴을 투사하고 찍는 Acquisition이 끝날 때까지가 Acquisition Time, 이어서 GPU에서 포인트 클라우드를 계산하고 필터를 적용하는 Processing까지 끝난 시점이 Capture Time. 코드에서 데이터를 CPU로 꺼낼 때 Copy Time이 더해진다.">
+    <defs><marker id="arT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-mu"/></marker></defs>
+    <!-- Capture Time 괄호 -->
+    <path d="M40 46 V38 H520 V46" fill="none" class="s-fg" stroke-width="1.5"/>
+    <text x="280" y="30" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">Capture Time <tspan class="f-mu" font-weight="400" font-size="12">· 포인트 클라우드가 GPU에 준비될 때까지</tspan></text>
+    <!-- Acquisition Time 괄호 -->
+    <path d="M40 82 V74 H330 V82" fill="none" class="s-ac" stroke-width="1.5"/>
+    <text x="185" y="66" text-anchor="middle" class="f-ac" font-size="13" font-weight="700">Acquisition Time <tspan class="f-mu" font-weight="400" font-size="12">· capture 함수가 돌아올 때까지</tspan></text>
+    <!-- 막대 -->
+    <rect x="40" y="90" width="290" height="40" rx="6" class="f-ac"/>
+    <text x="185" y="115" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">카메라: 패턴 투사 · 촬영</text>
+    <rect x="330" y="90" width="190" height="40" rx="6" class="f-wm"/>
+    <text x="425" y="115" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">GPU: 계산 · 필터</text>
+    <rect x="520" y="90" width="150" height="40" rx="6" fill="none" class="s-mu" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="595" y="115" text-anchor="middle" class="f-mu" font-size="13" font-weight="700">CPU로 복사</text>
+    <!-- 시간 축 -->
+    <path d="M40 146 H700" class="s-mu" stroke-width="1.5" marker-end="url(#arT)"/>
+    <circle cx="40" cy="146" r="5" class="f-fg"/>
+    <text x="40" y="168" class="f-fg" font-size="12" font-weight="700">Capture 누름</text>
+    <text x="185" y="168" text-anchor="middle" class="f-mu" font-size="12">Acquisition</text>
+    <text x="425" y="168" text-anchor="middle" class="f-mu" font-size="12">Processing</text>
+    <text x="595" y="168" text-anchor="middle" class="f-mu" font-size="12">Copy Time · 코드에서</text>
+    <!-- 아래 설명 -->
+    <rect x="40" y="186" width="630" height="48" rx="8" class="f-wms"/>
+    <text x="56" y="207" class="f-fg" font-size="12.5" font-weight="700">Throttling Time</text>
+    <text x="56" y="225" class="f-mu" font-size="12">프로젝터 열 보호로 쉰 시간. 0 ms면 쉬지 않은 것입니다. 오래 · 밝게 · 자주 캡처할수록 생기기 쉽습니다.</text>
+  </svg>
+  </div>
+  <p class="note">막대 길이는 개념을 보여 주기 위한 것으로 실제 비율과 다릅니다. Acquisition · Capture · Copy Time의 정의는 KB Capture Speed(benchmarks) 페이지 기준입니다.</p>
+  <div>
+    <div class="card time"><span class="pill">캡처 시간은 Information에서</span>
+      <div class="tm"><img src="data:image/webp;base64,UklGRnoTAABXRUJQVlA4IG4TAADwTQCdASreAMAAPj0ajEQiIaETec2YIAPEtLd+NgwZcND30CWL40j6oZTtPDr9G3/h6f3oP55L0d9Cp/0PZo/pfqAeeF62n+KyWXxt/me0//L+DvgQ9R+2Xptf4HgN48/YD1K/i316/Sf2bz372fhpqBfk38y/zvhe/ynaV53/gP9p6gXsl8q/1f95/dz/FegD/Sf3L1H+q3+8/Kr6AP5V/Rv9x6If5jwb/rv+X/XT4Af5B/Tf+r/ePzR+kL99/8X+U/1n7d+0H80/vH/k/0HwCfyz+m/9D/Ef533s/Xn+43//91f9p//yWtEmWMENZRoHLiwHCiCjWZ2Otz2zDlwWu2SOS4iyA1GhZBE911mshyyxsJ2w9YFOiZKNSFFe7GS40wdCfZ519jlXf8kEoCOFTPuxEZ++yAhxqlu9Qj4sFygaoNIfiq7ioXEDQ3UcYTY6xB13cU5vmg/bcMspq1nvA5LMNKBW/U7J3/RAbYK4X+XERJLD0/O+SXiNC2a/D4sXWay1jWK4HZDaRg+vif0mgp+b+F39cDQe6dJ6yIgmZKDkbOTCqp7FYJbHFljp9JTpJH2PyzhUNoPwzDTRO//kTQA7kMJ9i57Fa0Tswps258lksc5Y7+uTMaO0FHQ0ej43hjvtfKwt++auMWZOx2wRKRc7QT1nMzr7rpOsQ5SBTVYaHi9q1bSgf3hcBS1iyWSxzGfvOfKsqcySt+QysxWarTdtCHf3Rom7QGufE0nlE9uTH7HgO+hShvhaeYlxlBHE4nE3pDWfwXeAuIlcYf53zIKWnPee3tj41h4yyx0cEw6Uc96ElqoJ3P88T6KrS0FqgUBG7QTzAAD+9a1UvAHdvxddJDrUMOyd+Tt255eqmqY6Fl1ZUGDfv6CtyMagA5LVF1IpQ6oo58e9HzeoNaXXk90iJ8ctrTI2GgPabcefJ+DrHuYwklR07MBEDKcHovtXVx7GIBtjlIKq/SSYW/YGUb+okNlvASaCfNKfjXGv3FqbzemYX0eOhJ+hJg3RKDPw9ULbmjjc6qW8SRPDjHCs4laYROmnNpXouqqJLY3pkkYKqqnnTwY5mB5G0QNSxh8Ptl1DdXcPs/EdP8A9VSngfRIRu67ulpCPRLGsINQ4Q+zSA+b0FphpPv7umf1kh+LZpDPqf60i9WTFSRJSpBfTvj9dqnQoUPF6gT0R2mh9hRtQ7sr4oHmhDefcwmO2OnwRuBmGTsUmmw9PjaerHXSAcpU/0eVOfpDkwbomZ+wwJ8JY2R1xnghNeNdCyifbN8KA3WlleRI3aj4M78AmfNqhwRGX4jfkj7uPs2/xokVytZk/KdkN1roFuDOJhcgKvNBnfKHR/Y8fjz4XTeKQnAWc92NBZaibXafByfnAjvHbQPiUV/L/BVWT90+t3fgPbtDamQPyeHF2xZ0Q05huMCc40U9AKUXL3Is74F3A+sG4Ld+jmU3ptHS+4VFwVk4q5mDHRt2lw2u0h/9L2JZhguS02ZveaScOkiFi0ipSli6JRe7sLYP5TqtC9AWyTWjy8KfNeoYgCf/d8GR3bWMx+F1G1n4mXyibdVua/oWloQkf4uxtPfYs8sfn+TDJjDSywasT9Q6wgT0oPL/rHrLwAG/UOwzqidvjmRz16TIQzdTk0sZ0dzcJV4pDtz5zGsk4NxTcYdqvzGyoaqyLiI8L3cxwzQU/syjERZu34orz1yATiHdcL7KSnbIorJyCCStzHH4vI+6GMxXBa5J1FjZEzatDhYGPFSkYSJTXi6MzppqIK4S4JTbj6nNV3RZWMr4LqDHADKpzv4Hwi1M6SIcUZtfJ/KQHXEA/yIBBMUgIGSYNuXqQ2z9M0tf1/c90YBY7Bgsf0IyFdS+Z2/zkRUqW2+kUsRtYGLfVDOluLBFHax/4FTU41Sv0ryGbEP6Nomqm4bLLl/yFF4IlyZKWxHFzMCa71oaGULegWmTntAbTXnIx7gxj3Zt8Ot89GOKN1vWQSpkqayq9OSN/xL+ZNAOHTZohpXEgW30S+SsHekKs17ErdWfEnsPUv5WpdocVtNeHGMBJ+eyJzN5XijXyROniRTPXYgFZkrv+xWliJZCcWsIr8c6Pb7L0tLrRdkC58GL5K7WKxOy1UXBVXPpNqIv4HksgcxS/P7eRTCW+iSFFPv8uOxY++Rhl+0fF3XMpoDxhs4oCbqO+5hJ+YexqF0aezY4WXgkpVcoHCwdFFnGHotMZMRDEU59rP+sQ9IcBE2fcgnkR3D9InEPktNROQGnYfFe/U9jUqQE7K1S35hXnm2IAO2ebSkoupDDRWu2jvM9/X0QM8nWLaKSCC0E3dHabTQ+g40IMy/Qq3dHAjjJ9qMOcDbKxHalKASwfZ6Zw0seiKjsgbnrdg85l7SHrtMOmkvCUwUNy0z9bJ+6COZnNmbbxcHvY5sXpVx9m9toDD5Kk9CVmp9mIZWEI80v2e+Ai9qP0l5lUo4pi2JiIFQRYB0zPVMfz4FfJZtWBRWjGaOlJcPnA4PVDMux63zkwvDtGvAeW26FvnajXt7+ioksAIadjZVoXHc1hk7L4Hx/aFdDngIx3/j3FeZhIbMqG8KuPs1p5EoP5yx2pjgUaDaABvD/Z59+urdLntDqhNB5tLdw+Uq1m/1YM5SaV2htcQ+9pd/0wkR4ZywSxYQ5AAIYnBYGY50HLay4He+Y1Wrw7c8tA4B2HMeGOW6Y3YDgGnIb0m2CK/oSqbm4fM7X7dL4kq8Q6ZFB9eKd3hldglzsOgFLOuu5g+Bf1uwZHifiAW45AsFA+hQVclONhfvzoyYX17Tx5q1Qc3LUQ2U9m673zj/7OYkMcoKgRwVZzF/gtlKD0XZ5KZZB0E0eVP7/WCV+TKY1hyd/RLWAAaFg4Zthq+E7UGp/d3uWrPR52jflCH7RdyyZNTeAW/MvKL+nFLSOjh25jRRaOR9tpPfiAm4dv61vptCUHnf6vl6WOvvxVbn1B1yX4tifRH8bNounSnqUvvmM2ipPN874thHyiESuJ552iq/gr4n3lBivXLGhjfVa1q1Rv5K05PngVEOzxuvxQjAeSJqkFGfS32ooABOWL75vqVUZ7OAboyH4RWJzPYJVUtfL/NDuUGNBq/1KnJUATwXtpA/Wj+gVa2uMvQcSi5QEWI8WONLwRLkyUthw7Hvkv62CnIs2MR7tI8N3lKX7bzLXZmWQFxhyUoOt+i2P1cR3dfnotnQ9a/8TUnQm9frHM88U2Hc7y/b2mbkvwmQv8qMrtRQygEEIHQyoJ7+Oi46NMFf0HMJIniQrnUrI/t4gqVbdPywApXfmYupThI9JhVgDD/pps5O9q5iPJaz4hI1kckHfH/dUzn5YW4XQPYHOHDzHf4OBTFNtKtaqFFs4fPQ145ymEkbePlnrqamqP8QYZ4rgp5OklA41rYbFkjdYHjiV936y9fWzTVp7gfI+JZcAa6UyS+3Bn86wgk5jteeha7aVbCV1xNovTnRgnTRkQ9C9MZ+v6VE7Q0nFV1z2dd9EgQZEpfDnT3zwPEhLQIciLIXeY555FyqNfMqgjK3k0YTCXQBSulzD3lYhtM6I1G5xGPJ6XU5XEbRowUlJDGwybADHzIuLe7L1m1+lnXe1+v3IW/8/I52RMPlJcB8CAaUMJvfIovKJrTDcwGfjDNvCgHtVwV19hSNyBQlUMDJ0H6JK24k+5ifT/sRUNv+eql+vJeq0zfdjKu5/VPR8lT4IGlumoBI+03+BRvOrq3pKgNxR6kyh+xWnaCnwP6u68nTrGHd2SaAIwAwmBmKjLtn+krFA7hMeHDDF/g/YHuzm+8nRLxfz8q3VwNo+JAZMRDVO+2HSGCUll7Bcu1Hab5JZf7JdkwerWuRxQbpCoH44sCUnQN4wIrmAQ/c/2lcdF3Cp9wFypkbIyf7kzD3pDflf4Ravz8lbg0+bWv/8ORkihvl4x9i1WsuC5dQfQmF0jv7eg0B2Mi09elO7Lw7dt6X2oM7EORjEIFXyPyitJ9Lt/0qPYZ4mzmFwe/gUsSf4gGGBJ+Wu0+ddSKDrtY6xAHhAKvQmrai/ZeEYrKaOxBIFPJpXU1+bOmFoMNLUcjwoPRNzFIXwLJbSTU3j9q1SvBd9agIq/bOlH3/s5BxwG6aFn1NMTgXSgxEHECNvQp9od0NynIFvLIze41pY1cqBLeVq9P3HHCCt9CLtLmES1rYleTND0gvSQ6gq2eGob3sO5W4DoKQNu/Z8UMd+pvAgRJvbmPsHYAAO7yhxxn7Q+/4FmHKZIhJ93Aam0eGovR6da+2dJUpjYYcTlqzWdR9I156gSB5+A9SLLhGpyXRdnuhA2rhvciMlbxhKSxasIOsUEQM6s3rktIgemqMPoidmssgVcAqYxTvw1OC4n2U63cnb3VJ5WEfj89waV9rj9ucxWa1E+20qlVzcYYgf20Gvi4qhGk2+ckyPuplX+D7/3SSC55W+wbgM9ZiJQ4IR25q7+c8O5zM4Qe0MEosLpMtFWcmSFLxowyWAa/7eE2XfaeDEuOEjZ/Hrq848fCCEfGL3aAWC5CuHvyheHfKFs3DRxIK/lUqCxkdS5Ltt/Vc5IoDL4eegHQvQJugK+ZqvjhCB1+iTlvXdr9YoJbt3OXvUfnsR39sSPK3nwEGS9HnSxPb/jqe1xsiP8jdPBDr3Mr4Z+eaJLV/V58SB8NTS6py/4L49yefqgpEUpcJRpHGK07NwTU4HTKnX9FhA7r+Lf81vsFiRINlmiWqbdPFUGgUdQIgV2ONJy4jwttibDFRy8P/SNCgH+BwUjOaMYkFWyZOuq90gPyexm/8VqN5qeLHVX4WeX0aZljMrKfrEOEautzoczrOAwIeT5GlizGPNEM9QWNPb4DVxf5Y5bEBj1ilLKhnCwhFEeaJoj6YlrDnCydnTHgfkZynoDBqz5R15PK90FJFS0m4mMIgvTwce90hyme6QbnkeNYiNFvOEHePeSeBY77krSr+dvpbTthTN88M9aUN7ug6ImqH2DkOxWMa4Ul+B3e5U4e7nFeXEDxl76kZ1b5BvE+QRN5VukQb3wN6ei6+nswr3c6631GTaZOpdBjEi1EK+zPXfEfjivxVng4GEpMWbsHAFUDnfyj4jumqFPnVc86FxKfbdZQ5PFBEjB/qUPF23JT9a81AAACrGZb9FBbz1BCexkI4sPieVCZUGbFY/P3ANk0hwV9Qto1qDdb3ziqyan59A1bC7k3RBXXATQZurlmeS4eMNnC2Lo8tLFilnJ8iHlZUXkX0SJD4h5QVAjF+QZaXOrpytFx8SXlzEjHjLaU0Gp7FP3mp8qQ8E8Glr4qX1887d/rZX84vhZLhx+CyKni+krOrbphbgZ7ArJX+IyLcAIKAj8v1YO7SHmUJOFw1jS/zm7NxQFBjLQE7OrLrk7pu581DCqnSppzfBUHYJwy4mcRNBeG9jmmeot1Jam2nqIm6wvMicswk/DbCX5IHLs86hH24mZVOFSI2zMzqQ1LIQuFXXIx6uXILgPTqoYiyWWJhfM08xCBu7z4Uv+WZtFBEyiL3atlMbh1GqyRMe5Ivw1MyU2kV2oDgOiChu/b+LZbvHyt4+bACKRPWo9Cy8Ol/8zS/j/9XNDcOeUUU+U8DAXHgmxgpvSWBP7rx1PUX2hIFiV8nbFseQPsP+g4sxVYk/l5gUHLVJOVP3W4GLUGJm+uZjTsl4BchQV/qERIFVwR7FgLE2e4YaOtE6Nrir5I5S/n1kr/acjBfyaQbDVx3K5I6aXDqvutaKvgw+Ogk1Jo8wcdXQAVVBtFnlRErG9VYc0jE+ISjhPQC2aZ1b5BvE+QRN5VukQb3wN6ei6+nswr3c663fpOsSsHhJ9q53CS1hjoq95AHly8Adnsm6sZg3FTQwLyTqoSlnrJpCxjrDNS4YnFD9G7iv8ay38umivYPkUuq2uo7AH5Qt6kQBtDTg01wn6mZra4+4K32PodaQMKUfXPgn4S931xgn3+9WMQcneGRwNxVDFUuBBW/eb19AW0Mpw+go1g59Mt4RWJQCmAgpObTFtlMmWXVlEAYDKqIYN9jtaJy7nOSP5FpN0EKki8q1UGr+hQcX9y3mMMYFPvopm4D2JmF/UtAdqnmziQ7xDfK3JaKvrPVPB5EOlYLrVp4/uHHHDbJtSwT+ydBWq8hrcHpGyDBbcSWcUB4rhzjUW50TFtKuQpWZbM3EX0bnodF25qn4aqlLoQb8UcY+KjVjdb0adX97WzKyZNl8xHr6Pl5sgSbmnm2PURfKXI4l96lVm/jA1CD3xcvvATO6gX8Nvvhn4lzO76XMtYh6fQmOXtocuI38Xq2jIH7wO20nljXKFevaX+Jpp4W75/6er7u2RNu+SftivyEc7/ytAHdNIXsKezT7OqzvAmLHtM93zrwXeM0OR20rqMdROUbk9r8q2ZmHidah10ArHWo2GHccOaaKflIV0Zc1FvQz9rk9XhQ/l0A/RtihF4T+hr+PZRrvHu+a0LJOgL9FkjCj9r7LYp71g3rs/Y4qOstMrL+1SU+gKKGdXFsNlrcOkVBDtW9UVNCqp6DlK8CH5XZcEtShlB2HP86UWAxvMwX+lI/kkP6APFV2l0k0zgv88IcP8oFTrMV4Yf6Mvsz6yy3dftSfi/0+3mLYfH+/wNYdmGz1OoD8/PnFYFpQAAAA=" width="222" height="192" alt="Zivid Studio Information 패널. Acquisition Time 532 ms, Capture Time 577 ms, Throttling Time 0 ms.">
+      <ul>
+        <li><b>Acquisition Time</b> · 캡처 함수가 돌아올 때까지</li>
+        <li><b>Capture Time</b> · 포인트 클라우드가 GPU에 준비될 때까지</li>
+        <li><b>Throttling Time</b> · 열 보호로 쉰 시간</li>
+        <li><b>Transfer Time</b> · 캡처 명령을 보낸 뒤 카메라가 데이터를 다 보낼 때까지(SDK&nbsp;2.19+)</li>
+      </ul></div>
+    </div>
+  </div>
+  <p class="note">Transfer Time은 SDK&nbsp;2.19에 추가되어 위 화면에는 없습니다. SDK&nbsp;2.19 Studio에서는 한 줄이 더 보입니다(프레임이 값을 알려 줄 때). (SDK 2.19 Changelog)</p>
+  <p class="note">설정을 바꿀 때마다 품질(SNR 맵)과 시간(Information)을 같이 봅니다. 4번 "코드로 캡처하기"에서는 같은 값을 코드로 읽습니다.</p>
+</section>
+
+<section aria-labelledby="q">
+  <h2 id="q">끝나면 할 수 있어야 해요</h2>
+  <div class="quiz">
+    <details><summary>반짝이는 금속 부품 일부가 비어 보입니다. 무엇부터 해볼까요?</summary><p>노출 시간이 짧은 Acquisition을 더해 HDR로 합치고, Reflection 필터를 켭니다. 엔진은 Stripe · Omni · Sage를 시도하고, 카메라를 살짝 기울여 봅니다.</p></details>
+    <details><summary>Gain을 먼저 올리지 않는 이유는?</summary><p>Gain은 신호와 함께 노이즈도 키웁니다. KB는 Projector Brightness 최대, Gain 최소에서 시작해 Exposure Time과 Aperture로 맞추라고 안내합니다.</p></details>
+    <details><summary>캡처가 너무 느립니다. 어디를 볼까요?</summary><p>Sampling을 2x2로, Region of Interest Box로 범위를 줄이고, Acquisition 수와 무거운 필터를 확인합니다. Depth 범위만으로는 시간이 줄지 않습니다.</p></details>
+    <details><summary>마음에 드는 Preset을 .yml로 저장해 두는 이유는?</summary><p>Preset 내용은 SDK 버전에 따라 바뀔 수 있습니다. .yml로 저장하면 같은 설정을 계속 쓸 수 있습니다.</p></details>
+  </div>
+</section>
+
+<section aria-labelledby="kb">
+  <h3 id="kb">KB 페이지</h3>
+  <ul class="pages">
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/camera-settings.html">Camera Settings</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/presets-settings.html">Presets</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/vision-engine.html">Vision Engine</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/acquisition-settings.html">Acquisition Settings</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/capturing-high-quality-point-clouds/getting-the-right-exposure-for-good-point-clouds.html">Getting the Right Exposure</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/sampling.html">Sampling</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/region-of-interest.html">Region of Interest</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/processing-settings.html">Filters</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/optical-properties-of-materials.html">Optical Properties of Materials</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/2d3d-capture-strategy.html">2D + 3D Capture Strategy</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/api-reference/benchmarks.html">Capture Speed</a></li>
+  </ul>
+</section>
+
+<footer class="nav">
+  <a href="02-install-and-first-capture.html">← 2 · 설치하고 첫 캡처</a>
+  <a href="index.html">교육 과정 · 기초 3 / 10</a>
+  <a href="04-capture-with-code.html">다음 → 4 · 코드로 캡처하기</a>
+</footer>
+<p class="note">출처: 위 KB 페이지(2026-11-24 확인, 2026-12-07 SDK&nbsp;2.19 기준으로 갱신). HighlightSuppression · Transfer Time · Zivid 3 물결 무늬 개선은 SDK 2.19 Changelog 기준입니다. 다이얼 · HDR · Sampling · ROI · 필터 그림은 개념도이고, Information 화면은 실제 Zivid Studio 캡처입니다.</p>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();sel(n);n.focus();}});
+  });
+})();
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.filters [role="tab"]'));
+  function sel(c){cards.forEach(function(x){var on=x===c;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  cards.forEach(function(c,i){
+    c.addEventListener('click',function(){sel(c);});
+    c.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight')n=cards[(i+1)%cards.length];if(e.key==='ArrowLeft')n=cards[(i-1+cards.length)%cards.length];if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(c);return;}if(n){e.preventDefault();sel(n);n.focus();}});
+  });
+})();
+</script>
+
+</body></html>

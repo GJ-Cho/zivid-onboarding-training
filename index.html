@@ -1,0 +1,706 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="zkbtop" viewBox="0 0 515 379"><path d="M498 24 L490 21 L466 17 L433 17 L432 14 L428 12 L430 3 L425 1 L407 2 L406 6 L402 8 L415 7 L415 12 L390 12 L388 17 L339 17 L296 12 L206 12 L178 14 L163 17 L105 17 L104 9 L97 7 L95 3 L85 2 L82 4 L81 2 L71 3 L72 6 L81 8 L79 13 L62 14 L60 17 L35 17 L10 22 L1 114 L1 352 L32 363 L78 375 L302 377 L316 375 L423 375 L470 363 L505 351 L508 348 L513 287 L513 195 L508 110 Z" fill="#3a434a" stroke="#66737b" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M4 342 L140 336 M356 338 L436 341 L508 346" fill="none" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M99 53 L91 64 L87 78 L81 134 L79 195 L93 291 L116 321 L206 364 L285 364 L384 321 L410 297 L417 278 L421 246 L421 167 L416 100 L409 63 L386 41 L363 34 L295 28 L215 28 L150 34 L123 41 Z" fill="#30383e" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M220 34 L221 292 L222 316 L230 358 M231 34 L232 292 L234 328 L238 358 M243 34 L244 322 L246 358 M255 34 L256 316 L253 358 M266 34 L268 64 L268 286 L266 328 L261 358 M277 34 L279 52 L280 118 L279 316 L269 358 M289 34 L291 64 L291 310 L287 328 L277 358 M151 40 L151 76 L149 88 L148 118 L148 250 L151 298 L150 304 L153 316 L159 328 M163 40 L160 160 L161 250 L163 280 L162 298 L165 316 L171 328 M175 40 L175 70 L173 94 L173 232 L175 268 L174 292 L177 316 L185 334 M186 40 L187 64 L185 88 L185 238 L187 310 L192 328 L207 358 M198 40 L198 304 L201 322 L215 358 M209 40 L210 70 L208 118 L208 208 L210 310 L213 328 L222 358 M301 40 L303 88 L302 304 L301 316 L295 334 L284 358 M313 40 L315 106 L314 298 L312 316 L308 328 L299 346 M324 40 L327 112 L326 280 L323 316 L315 334 M335 40 L339 112 L339 238 L337 304 L333 322 M347 40 L351 100 L352 220 L350 298 L347 316 L341 328 M362 40 L359 46 L362 76 L364 124 L364 262 L362 304 L357 322 M127 46 L122 154 L122 244 L125 304 L129 316 M139 46 L136 106 L135 232 L137 298 L143 322 M370 46 L374 76 L377 136 L377 262 L376 292 L371 316 M383 46 L390 136 L391 226 L389 286 L386 304 L381 316 M115 52 L109 148 L109 250 L112 298 L119 316 M102 58 L96 154 L96 256 L100 292 M395 58 L401 112 L404 178 L404 238 L402 280 L396 304 M98 64 L94 76 L89 118 L85 190 M402 64 L405 70 L410 106 L415 178 L415 238 L413 262 L406 292" fill="none" stroke="#6a767e" stroke-width=".8" vector-effect="non-scaling-stroke"/></symbol></defs></svg>
+<title>교육 과정</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 기초 / 심화 두 단계, 정거장 카드가 위에서 아래로 */
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
+  --day2:#6a52c7; --day2-soft:#ece8fb;
+  --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1000px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(28px,5vw,44px)} h2{font-size:clamp(22px,3.4vw,30px)} h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:18px;max-width:62ch}
+.lead b{color:var(--fg)}
+header{display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:16px}
+svg text{font-family:var(--f-body)}
+.f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)}
+.f-acs{fill:var(--accent-soft)} .f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
+.f-d2{fill:var(--day2)} .s-d2{stroke:var(--day2)} .f-d2s{fill:var(--day2-soft)}
+.f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:660px;width:100%;height:auto}
+.key{font-size:15px;color:var(--muted)} .key b{color:var(--fg)}
+
+.callout{border-left:4px solid var(--day2);background:var(--day2-soft);border-radius:0 10px 10px 0;padding:14px 18px;font-size:15px}
+.callout b{color:var(--day2)}
+
+
+.dayhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}
+.dayhead .pill{font-family:var(--f-display);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;color:#fff;background:var(--accent)}
+.dayhead.two .pill{background:var(--day2)}
+.dayhead p{color:var(--muted)}
+
+.stops{display:flex;flex-direction:column;gap:18px}
+.stop{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.stop .pic svg{width:100%;height:auto;display:block}
+.stop .txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+.num{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{font-family:var(--f-display);font-weight:700;font-size:14px;width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.d2 .badge{background:var(--day2)}
+.hands .badge{background:var(--warm)}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.hands .tag{background:var(--warm-soft);color:var(--warm)}
+.goal{font-size:17px;font-weight:500}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.pages{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.pages a{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg)}
+.pages a:hover,.pages a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.code{display:flex;flex-wrap:wrap;gap:6px}
+.code span{overflow-wrap:anywhere;font-family:var(--f-mono);font-size:12.5px;padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.check{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.check b{color:var(--fg)}
+.flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}
+.flow span{padding:3px 9px;border-radius:6px;background:var(--day2-soft);color:var(--fg)}
+.flow i{font-style:normal;color:var(--muted)}
+
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.path p{color:var(--muted);font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.steps b{font-family:var(--f-display);width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;background:var(--day2);font-size:13px}
+.steps i{font-style:normal;color:var(--muted)}
+
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.tip p{color:var(--muted);font-size:15px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tbl table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+.tbl th,.tbl td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--day2-soft);font-family:var(--f-display);font-size:14px}
+.tbl tbody th{color:var(--muted);font-weight:700;white-space:nowrap;font-size:12.5px}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl td{font-variant-numeric:tabular-nums}
+.common{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.common div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.common b{font-family:var(--f-display)}
+.common span{color:var(--muted)}
+.order{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:14px;font-weight:500}
+.order span{padding:4px 10px;border-radius:999px;background:var(--accent-soft);white-space:nowrap}
+.order span.o2{background:var(--day2-soft)}
+.order i{font-style:normal;color:var(--muted)}
+.wu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.wu div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.wu b{font-family:var(--f-display)} .wu span{color:var(--muted)}
+.notes{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+.notes ul{margin:0;padding-left:18px}
+.notes a{color:var(--accent)}
+
+@media (max-width:700px){
+  .stop{grid-template-columns:1fr;gap:14px}
+  .stop .pic{max-width:220px}
+}
+.maplink{cursor:pointer}.maplink:hover rect,.maplink:focus rect{stroke-width:3}.maplink:focus{outline:none}.maplink:focus-visible rect{stroke:var(--fg)}.cardlink{color:inherit;text-decoration:none}.cardlink:hover{color:var(--accent)}.cardlink .go{font-family:var(--f-body);font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.aiset{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:18px 20px}
+.aiset-t{display:flex;flex-direction:column;gap:8px}
+.aiset-t p{color:var(--muted);font-size:15px}.aiset-t b{color:var(--fg)}
+.aiset-go{display:flex;flex-direction:column;gap:2px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap}
+.aiset-go small{font-weight:400;font-size:12px;opacity:.9}
+.aiset-go:hover,.aiset-go:focus-visible{filter:brightness(1.08)}
+@media (max-width:640px){.aiset{grid-template-columns:1fr}.aiset-go{white-space:normal}}
+details.more{border-top:1px dashed var(--line);padding-top:10px}
+details.more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent);width:fit-content}
+details.more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.morebody{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.check{border-top:0;padding-top:0}
+.fold{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 24px}
+.fold>summary{cursor:pointer;padding:18px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.fold>summary h2{font-size:clamp(19px,2.8vw,24px)}
+.fold>summary small{color:var(--muted);font-size:14px}
+.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:"▸";color:var(--accent);font-weight:700;display:inline-block;transition:transform .15s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold[open]{padding-bottom:24px}
+.foldbody{display:flex;flex-direction:column;gap:16px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <span class="eyebrow">Zivid 카메라 입문 · 기초 + 심화</span>
+  <h1>3D 카메라, 처음이세요?</h1>
+  <p class="lead"><b>기초</b>에서는 쓸 만한 포인트 클라우드를 캡처하는 법을 배웁니다.<br><b>심화</b>에서는 그 결과를 로봇 연동, 멀티카메라, 스티칭에 활용하는 법을 배웁니다.</p>
+  <div class="order" aria-label="학습 순서">
+    <span>3D 원리</span><i>→</i><span>모델 선정</span><i>→</i><span>첫 캡처</span><i>→</i><span>캡처 설정</span><i>→</i><span>코드로 캡처</span><i>→</i><span class="o2">포인트 클라우드 처리</span><i>→</i><span class="o2">웜업 · 인필드 보정</span><i>→</i><span class="o2">캘리브레이션</span><i>→</i><span class="o2">스티칭</span><i>→</i><span class="o2">응용</span>
+  </div>
+</header>
+
+<!-- AI 설정 -->
+<section class="aiset" aria-labelledby="ai-h">
+  <div class="aiset-t"><span class="pill">시작 전 · AI 설정</span><h2 id="ai-h">내 AI에게 Zivid 알려주기</h2>
+  <p>ChatGPT · Claude · Copilot 같은 AI에게 <b>zivid.md</b> 파일 하나를 주면, Zivid 질문에 <b>공식 문서 기준으로 · 버전부터 확인하고 · 공식 GitHub 코드로</b> 답합니다. 시작하기 전에 한 번만 해 두면, 0~10번을 보는 내내 옆에 두고 물어볼 수 있습니다.</p></div>
+  <a class="aiset-go" href="setup-ai.html">AI 설정하기 열기 ↗<small>파일 흐름 · AI별 넣는 법 · 시험 질문</small></a>
+</section>
+
+<!-- 시작 전 준비 -->
+<section aria-labelledby="tip-h">
+  <h2 id="tip-h">시작 전에 준비할 것</h2>
+  <div class="tips">
+    <div class="tip"><h3>실제로 다룰 부품</h3><p>3번 캡처 설정은 실제로 찍을 부품으로 해 봐야 내 현장에 맞는 설정을 찾을 수&nbsp;있습니다.</p></div>
+    <div class="tip"><h3>PC와 네트워크 확인</h3><p>1번에서 PC 사양(GPU · 네트워크)을 먼저 확인해 두면 2번 설치가 수월합니다.</p></div>
+    <div class="tip"><h3>보정판과 로봇</h3><p>6·7번에는 ZVDA-CB01이나 CB02 보정판이 필요합니다. 7번은 로봇이 있어야 직접 해 볼 수&nbsp;있습니다.</p></div>
+    <div class="tip"><h3>심화는 필요한 것만</h3><p>내 용도에 해당하지 않는 모듈은 건너뛰어도 됩니다. 심화 앞의 학습 경로를 참고하세요.</p></div>
+  </div>
+</section>
+
+
+
+
+
+<!-- 기초 -->
+<div class="dayhead"><span class="pill">기초</span><h2>포인트 클라우드 캡처하기</h2><p>모든 사용자 공통 · 0–4번</p></div>
+<section class="stops" aria-label="기초 모듈">
+
+  <article class="stop">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="사진과 포인트 클라우드">
+      <rect x="8" y="30" width="70" height="70" rx="5" class="f-ln"/><rect x="24" y="50" width="38" height="32" rx="3" class="f-mu"/>
+      <path d="M86 65 h20" class="s-fg" stroke-width="2.5"/><path d="M102 59 l7 6 -7 6" class="s-fg" stroke-width="2.5" fill="none"/>
+      <g class="f-ac"><circle cx="126" cy="54" r="2.6"/><circle cx="138" cy="48" r="2.6"/><circle cx="150" cy="42" r="2.6"/><circle cx="162" cy="48" r="2.6"/><circle cx="174" cy="54" r="2.6"/><circle cx="138" cy="60" r="2.6"/><circle cx="150" cy="54" r="2.6"/><circle cx="162" cy="60" r="2.6"/><circle cx="150" cy="66" r="2.6"/><circle cx="126" cy="68" r="2.6"/><circle cx="126" cy="82" r="2.6"/><circle cx="138" cy="74" r="2.6"/><circle cx="138" cy="88" r="2.6"/><circle cx="150" cy="80" r="2.6"/><circle cx="150" cy="94" r="2.6"/></g>
+      <g class="f-wm"><circle cx="162" cy="74" r="2.6"/><circle cx="162" cy="88" r="2.6"/><circle cx="174" cy="68" r="2.6"/><circle cx="174" cy="82" r="2.6"/></g>
+      <text x="43" y="124" text-anchor="middle" class="f-mu" font-size="12">색만</text><text x="150" y="124" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">색 + 거리</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">0</span><h3><a class="cardlink" href="00-how-3d-cameras-see.html">3D 카메라는 무엇을, 어떻게 볼까요? <span class="go">교재 열기 ↗</span></a></h3><span class="tag">읽기</span></div>
+      <p class="goal">구조광(프로젝터 + 카메라)으로 포인트마다 X·Y·Z를 얻는다는 그림 한&nbsp;장.</p>
+      <p class="check"><b>마치면 설명할 수 있어요:</b> 포인트 클라우드, 구조광과 ToF·스테레오의 차이, trueness와 precision의 차이</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/point-cloud-capture-process.html">Point Cloud Capture Process</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/point-cloud-structure-and-output-formats.html">Point Cloud Structure and Output Formats</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/specs_terminology.html">Zivid Specs Terminology</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/support/faq.html#getting-started-with-3d">FAQ › Getting started with 3D</a></li>
+      </ul>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="시야 원뿔과 작업 거리">
+      <path d="M112 22 L24 112 L176 112 Z" class="f-acs"/>
+      <path d="M112 22 L24 112 M112 22 L176 112" class="s-ac" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+      <g transform="translate(112 22) rotate(0) scale(0.0777) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.10 0.88"><circle cx="85.75" cy="22.23" r="2.42" class="f-wm s-wm" fill-opacity=".35"/><circle cx="112" cy="22" r="2.2" class="f-ac s-ac" fill-opacity=".35"/></g>
+      <rect x="74" y="90" width="52" height="22" rx="2" class="f-wm"/><path d="M16 112 h168" class="s-fg" stroke-width="2"/>
+      <text x="100" y="132" text-anchor="middle" class="f-mu" font-size="12">거리 · 시야 · 가림</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">1</span><h3><a class="cardlink" href="01-choose-and-mount-camera.html">모델 고르고 설치하기 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">읽기</span></div>
+      <p class="goal">Zivid 3 / 2+ / 2 중 무엇을, 얼마나 떨어뜨려, 무엇으로 연결할지 정합니다.</p>
+      <p class="check"><b>마치면 할 수 있어요:</b> Calculator로 내 작업물이 시야와 초점 깊이 안에 들어오는지&nbsp;확인</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/calculate-fov-and-imaging-distance.html">Calculate FOV and Imaging Distance</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/calculate-depth-of-focus.html">Calculate Depth of Focus</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/calculate-occlusions.html">Calculate Occlusion</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/mechanical-installation.html">Mechanical Installation</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/connectivity-and-power-supply.html">Connectivity and Power Supply</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/mechanical-considerations-for-robot-mounting.html">Mechanical Considerations for Robot Mounting</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/recommended-industrial-pcs.html">Recommended Industrial PCs</a></li>
+      </ul>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop hands">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="노트북과 카메라 연결">
+      <rect x="10" y="40" width="90" height="58" rx="5" class="f-fg"/><rect x="16" y="46" width="78" height="46" rx="2" class="f-acs"/>
+      <g class="f-ac"><circle cx="42" cy="74" r="2"/><circle cx="50" cy="70" r="2"/><circle cx="58" cy="66" r="2"/><circle cx="66" cy="70" r="2"/><circle cx="74" cy="74" r="2"/><circle cx="50" cy="78" r="2"/><circle cx="58" cy="74" r="2"/><circle cx="66" cy="78" r="2"/></g>
+      <path d="M4 98 h102 l-6 7 h-90 z" class="f-mu"/>
+      <path d="M106 70 C128 70 128 40 144 40" class="s-mu" stroke-width="2.5" fill="none"/>
+      <g transform="translate(182 46) rotate(0) scale(0.0971) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.30 1.04"><circle cx="149.18" cy="46.29" r="2.86" class="f-wm s-wm" fill-opacity=".35"/><circle cx="182" cy="46" r="2.6" class="f-ac s-ac" fill-opacity=".35"/></g>
+      <g class="s-wm" stroke-width="2.5" stroke-linecap="round"><path d="M167 58 v10"/><path d="M154 56 l-6 7"/><path d="M180 56 l6 7"/></g>
+      <text x="100" y="130" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">연결 → Studio → 캡처</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">2</span><h3><a class="cardlink" href="02-install-and-first-capture.html">설치하고 첫 캡처 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">직접 해 보기</span></div>
+      <p class="goal">SDK 설치, 네트워크 설정, Zivid Studio로 첫 포인트 클라우드를 직접 돌려봅니다.</p>
+      <p class="check"><b>마치면 할 수 있어요:</b> 혼자서 연결 → 캡처 → .zdf 저장 → 다시 열기</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/install-zivid-on-windows.html">Install on Windows</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/install-zivid-on-ubuntu.html">Ubuntu</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/install-zivid-on-jetson.html">Jetson</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/network-configuration.html">Network Configuration</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/about-gpu.html">About GPU</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/studio-guide/control-panel.html">Studio › Control Panel</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/studio-guide/available-views.html">Studio › Available Views</a></li>
+      </ul>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop hands">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="노출·HDR·필터 다이얼">
+      <g><circle cx="38" cy="54" r="24" class="f-sf s-fg" stroke-width="2.5"/><path d="M38 54 L52 37" class="s-wm" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="100" cy="54" r="24" class="f-sf s-fg" stroke-width="2.5"/><path d="M100 54 L84 40" class="s-wm" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="162" cy="54" r="24" class="f-sf s-fg" stroke-width="2.5"/><path d="M162 54 L180 63" class="s-wm" stroke-width="3.5" stroke-linecap="round"/></g>
+      <text x="38" y="96" text-anchor="middle" class="f-mu" font-size="11">Acquisition</text><text x="100" y="96" text-anchor="middle" class="f-mu" font-size="11">Engine</text><text x="162" y="96" text-anchor="middle" class="f-mu" font-size="11">Filters</text>
+      <text x="100" y="128" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">Preset에서 시작</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">3</span><h3><a class="cardlink" href="03-capture-settings.html">캡처 설정 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">직접 해 보기</span></div>
+      <p class="goal">반짝이는 것, 어두운 것, 빨리 캡처해야 하는 것. Preset을 고른 뒤 한 가지씩 바꿔 봅니다.</p>
+      <div class="flow" aria-label="설정 순서"><span>Presets</span><i>→</i><span>Vision Engine</span><i>→</i><span>Acquisition (3D)</span><i>→</i><span>Sampling</span><i>→</i><span>Region of Interest</span><i>→</i><span>Filters</span><i>→</i><span>Color Balance</span></div>
+      <p class="check"><b>마치면 할 수 있어요:</b> 실제로 다룰 부품으로 빈 구멍 없는 포인트 클라우드를 얻고, 캡처 시간도 확인</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/camera-settings.html">Camera Settings</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/capturing-high-quality-point-clouds.html">Capturing High Quality Point Clouds</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/2d3d-capture-strategy.html">2D + 3D Capture Strategy</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/optical-properties-of-materials.html">Optical Properties of Materials</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/contrast-distortion.html">Contrast Distortion</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/blooming-bright-spots-in-the-point-cloud.html">Blooming</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/api-reference/benchmarks.html">Capture Speed</a></li>
+      </ul>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="코드 창">
+      <rect x="14" y="14" width="172" height="100" rx="8" class="f-fg"/>
+      <circle cx="28" cy="27" r="4" class="f-wm"/><circle cx="40" cy="27" r="4" class="f-mu"/><circle cx="52" cy="27" r="4" class="f-ac"/>
+      <g font-family="monospace" font-size="9.5"><text x="24" y="54" class="f-ac">camera = app.connect_camera()</text><text x="24" y="72" class="f-sf">frame = camera.capture_2d_3d(...)</text><text x="24" y="90" class="f-sf">frame.save("result.zdf")</text></g>
+      <text x="100" y="132" text-anchor="middle" class="f-fg" font-size="11" font-weight="700">Python · C++ · C# · ROS · HALCON</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">4</span><h3><a class="cardlink" href="04-capture-with-code.html">코드로 캡처하기 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">읽기 + 예제</span></div>
+      <p class="goal">내가 쓸 언어로 샘플 하나를 끝까지 돌려 봅니다. 카메라 없이 연습하려면 File Camera를 씁니다.</p>
+      <p class="check"><b>마치면 할 수 있어요:</b> Quick Capture의 Initialize → Connect → Configure → Capture → Save → Utilize를 코드로 직접&nbsp;실행</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지와 샘플</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/getting-started/quick-capture-tutorial.html">Quick Capture Tutorial</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/capture-tutorial.html">Capture Tutorial</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/file-camera.html">File Camera</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/api-reference/samples.html">Samples</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/api-reference/wrappers.html">Integrations (ROS · HALCON · Isaac Sim · Docker)</a></li>
+      </ul>
+      <span class="lbl">샘플 (Python 기준)</span>
+      <div class="code"><span>connect</span><span>capture</span><span>capture_with_settings_from_yml</span><span>capture_from_file_camera</span></div>
+      </div></details>
+    </div>
+  </article>
+</section>
+
+<!-- 심화 -->
+<div class="dayhead two"><span class="pill">심화</span><h2>로봇 연동 · 멀티카메라 · 스티칭</h2><p>내 용도에 맞는 것만 골라서 · 5–10번</p></div>
+
+<!-- 활용 의존성 -->
+<section class="panel" aria-labelledby="dep-h">
+  <h2 id="dep-h">심화는 이 순서로 쌓입니다</h2>
+  <p class="key">아래층이 흔들리면 위층이 틀어집니다. 예를 들어 인필드 보정 없이 핸드-아이를 하면 결과가 나빠질 수 있어서, KB Troubleshooting에 이 사례가 따로 있습니다. 그림의 "로컬 정합"은 대략 맞춘 포인트 클라우드를 정밀하게 맞추는 단계로, 8번에서 다룹니다.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 760 346" role="img" aria-label="좌표·변환과 인필드 보정 위에 핸드-아이와 멀티카메라 캘리브레이션, 그 위에 스티칭과 피킹">
+    <defs><marker id="up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="f-mu"/></marker></defs>
+    <!-- 4층: 응용 -->
+    <rect x="20" y="14" width="230" height="84" rx="8" class="f-wms"/>
+    <text x="135" y="44" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">9 · 피킹 · 디팔레타이징</text>
+    <text x="135" y="66" text-anchor="middle" class="f-mu" font-size="12">로봇이 집을 좌표</text>
+    <rect x="265" y="14" width="230" height="84" rx="8" class="f-wms"/>
+    <text x="380" y="40" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">로봇 장착 스티칭</text>
+    <text x="380" y="60" text-anchor="middle" class="f-mu" font-size="12">여러 자세 → 한 포인트 클라우드</text>
+    <text x="380" y="83" text-anchor="middle" class="f-d2" font-size="11" font-weight="700">+ 로컬 정합으로 정밀하게</text>
+    <rect x="510" y="14" width="230" height="84" rx="8" class="f-wms"/>
+    <text x="625" y="40" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">Stitch by Transform</text>
+    <text x="625" y="60" text-anchor="middle" class="f-mu" font-size="12">고정 카메라 여러 대 합치기</text>
+    <text x="625" y="83" text-anchor="middle" class="f-d2" font-size="11" font-weight="700">+ 로컬 정합으로 정밀하게</text>
+    <!-- 3층: 캘리브레이션 -->
+    <rect x="20" y="126" width="352" height="62" rx="8" class="f-sf s-d2" stroke-width="2"/>
+    <text x="196" y="152" text-anchor="middle" class="f-fg" font-size="15" font-weight="700">7 · Hand-Eye Calibration</text>
+    <text x="196" y="173" text-anchor="middle" class="f-mu" font-size="12">카메라 ↔ 로봇 · eye-in-hand / eye-to-hand</text>
+    <rect x="388" y="126" width="352" height="62" rx="8" class="f-sf s-d2" stroke-width="2"/>
+    <text x="564" y="152" text-anchor="middle" class="f-fg" font-size="15" font-weight="700">8 · Multi-Camera Calibration</text>
+    <text x="564" y="173" text-anchor="middle" class="f-mu" font-size="12">카메라 ↔ 카메라 · 하나의 좌표계로</text>
+    <!-- 2층: 카메라 정확도 -->
+    <rect x="20" y="210" width="720" height="54" rx="8" class="f-d2s"/>
+    <text x="380" y="232" text-anchor="middle" class="f-fg" font-size="15" font-weight="700">6 · 카메라가 정확한가? Warm-up → Infield Correction</text>
+    <text x="380" y="255" text-anchor="middle" class="f-mu" font-size="12">Calibration Board ZVDA-CB01 / CB02 · 평균 오차 0.1% 미만</text>
+    <!-- 1층: 좌표 -->
+    <rect x="20" y="282" width="720" height="54" rx="8" class="f-d2s"/>
+    <text x="380" y="304" text-anchor="middle" class="f-fg" font-size="15" font-weight="700">5 · 좌표계 · Transform(4×4 행렬) · ROI · Downsample</text>
+    <text x="380" y="327" text-anchor="middle" class="f-mu" font-size="12">Camera Coordinate System · Position, Orientation and Coordinate Transformations</text>
+    <g class="s-mu" stroke-width="2" fill="none" marker-end="url(#up)">
+      <path d="M135 126 V102"/><path d="M330 126 V102"/><path d="M625 126 V102"/>
+      <path d="M196 210 V192"/><path d="M564 210 V192"/><path d="M380 282 V268"/>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<section aria-labelledby="path-h">
+  <h3 id="path-h">사용자 유형별 학습 경로</h3>
+  <div class="paths">
+    <div class="path"><h3>고정 카메라로 피킹</h3><div class="steps"><b>5</b><i>→</i><b>6</b><i>→</i><b>7</b><i>→</i><b>9</b></div><p>eye-to-hand. 피킹·빈피킹·디팔레타이징 튜토리얼 중 하나를 고릅니다.</p></div>
+    <div class="path"><h3>로봇 팔에 단 카메라</h3><div class="steps"><b>5</b><i>→</i><b>6</b><i>→</i><b>7</b><i>→</i><b>8</b></div><p>eye-in-hand. 8번은 로봇 장착 스티칭만 다룹니다.</p></div>
+    <div class="path"><h3>큰 물체 · 카메라 여러 대</h3><div class="steps"><b>5</b><i>→</i><b>6</b><i>→</i><b>8</b></div><p>로봇 없이 Multi-Camera Calibration과 Stitch by Transform으로 진행합니다.</p></div>
+  </div>
+</section>
+
+<section class="stops" aria-label="심화 모듈">
+
+  <article class="stop d2">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="좌표축과 변환 행렬">
+      <g stroke-width="3" stroke-linecap="round"><path d="M40 100 L40 40" class="s-ac"/><path d="M40 100 L100 100" class="s-wm"/><path d="M40 100 L14 120" class="s-d2"/></g>
+      <text x="44" y="38" class="f-ac" font-size="12" font-weight="700">Z</text><text x="104" y="104" class="f-wm" font-size="12" font-weight="700">X</text><text x="6" y="132" class="f-d2" font-size="12" font-weight="700">Y</text>
+      <g font-family="monospace" font-size="11" class="f-fg"><rect x="116" y="30" width="74" height="74" rx="6" class="f-d2s"/>
+      <text x="124" y="50">R  R  R  t</text><text x="124" y="66">R  R  R  t</text><text x="124" y="82">R  R  R  t</text><text x="124" y="98">0  0  0  1</text></g>
+      <text x="153" y="124" text-anchor="middle" class="f-mu" font-size="11">4×4 Transform</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">5</span><h3><a class="cardlink" href="05-point-cloud-and-coordinates.html">포인트 클라우드 처리 · 좌표 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">읽기 + 예제</span></div>
+      <p class="goal">줄이고(Downsample), 자르고(ROI), 옮깁니다(Transform). 심화의 나머지 모듈이 모두 이 위에 쌓입니다.</p>
+      <p class="check"><b>마치면 할 수 있어요:</b> 체커보드 기준으로 포인트 클라우드를 옮기고, 상자 모양 ROI로 잘라내기</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지와 샘플</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/point-cloud-tutorial.html">Point Cloud Tutorial</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/downsampling.html">Downsample</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/roi.html">Region of Interest Tutorial</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/transform.html">Transform</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/normals.html">Normals</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/visualization-tutorial.html">Visualization Tutorial</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/camera-coordinate-system.html">Camera Coordinate System</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/position-orientation-coordinate-transform.html">Position, Orientation and Coordinate Transformations</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/pose-conversions.html">Pose Conversions</a></li>
+      </ul>
+      <span class="lbl">샘플</span>
+      <div class="code"><span>downsample</span><span>mask_point_cloud</span><span>roi_box_via_checkerboard</span><span>roi_box_via_aruco_marker</span><span>transform_point_cloud_via_checkerboard</span><span>transform_point_cloud_from_millimeters_to_meters</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop d2 hands">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="10분 웜업 후 체커보드로 카메라 정확도 확인">
+      <rect x="22" y="18" width="14" height="62" rx="7" class="f-sf s-fg" stroke-width="2"/>
+      <rect x="26" y="40" width="6" height="40" class="f-wm"/><circle cx="29" cy="88" r="11" class="f-wm s-fg" stroke-width="2"/>
+      <text x="29" y="120" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">웜업</text>
+      <path d="M50 58 h20" class="s-mu" stroke-width="2.5"/><path d="M66 52 l7 6 -7 6" class="s-mu" stroke-width="2.5" fill="none"/>
+      <g transform="translate(84 30)"><rect width="64" height="48" class="f-sf s-fg" stroke-width="2"/>
+      <g class="f-fg"><rect x="0" y="0" width="16" height="16"/><rect x="32" y="0" width="16" height="16"/><rect x="16" y="16" width="16" height="16"/><rect x="48" y="16" width="16" height="16"/><rect x="0" y="32" width="16" height="16"/><rect x="32" y="32" width="16" height="16"/></g></g>
+      <circle cx="172" cy="34" r="14" class="f-wm"/><path d="M165 34 l5 5 9 -10" class="s-fg" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <text x="125" y="120" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">인필드: 오차 &lt; 0.1%?</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">6</span><h3><a class="cardlink" href="06-camera-health.html">카메라 건강 먼저: 웜업 → 인필드 보정 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">직접 해 보기</span></div>
+      <p class="goal">카메라를 충분히 데운 뒤, 치수를 정확하게 재는지 Calibration Board로 확인하고 필요하면 보정합니다. 캘리브레이션보다 먼저 합니다.</p>
+      <div class="flow" aria-label="카메라 건강 확인 순서"><span>① Warm-up (10분 루프 캡처)</span><i>→</i><span>② Infield 검증</span><i>→</i><span>③ 필요하면 Infield 보정 → 카메라에 저장</span></div>
+      <p class="check"><b>마치면 할 수 있어요:</b> 현장 캡처 주기에 맞춰 웜업을 돌리고, 가이드라인대로 보드를 놓아 검증·보정한 뒤, 예상 결과를 읽고 카메라에 저장할지 판단하기</p>
+      <details class="more"><summary>자세히 보기 · 요점 정리와 KB 페이지</summary><div class="morebody">
+      <span class="lbl">① 웜업 (KB Warm-up · Thermal Stabilization)</span>
+      <div class="wu">
+        <div><b>왜?</b><span>프로젝터 등 부품에서 열이 나면 광학 부품이 미세하게 움직여 정확도가 떨어집니다(warm-up drift).</span></div>
+        <div><b>어떻게?</b><span>실제 현장과 같은 설정·캡처 주기로 10분간 루프 캡처합니다. 예: 현장에서 5–11초마다 캡처하면 웜업은 8초마다.</span></div>
+        <div><b>언제?</b><span>인필드 보정 전, 핸드-아이 전, 생산 시작 전, 설치 직후, 20분 넘게 캡처가 없었을 때.</span></div>
+        <div><b>생략해도 될 때</b><span>현장의 캡처 간격이 10초보다 길면 웜업이 필요 없습니다.</span></div>
+        <div><b>Thermal Stabilization</b><span>전원을 켜면 기본으로 동작해 내부 온도를 35 °C 근처로 유지합니다. 웜업 시간은 줄여 주지만, 인필드 보정 전 웜업은 여전히 필요합니다.</span></div>
+      </div>
+      <span class="lbl">② ③ 인필드 검증 · 보정 (KB Infield Correction · Guidelines · Running Infield Correction)</span>
+      <div class="wu">
+        <div><b>무엇을 고치나?</b><span>치수 정확도(dimension trueness), 즉 측정 오차의 체계적인 부분입니다. 정확도의 나머지 한 축인 point precision(노이즈)과는 다릅니다.</span></div>
+        <div><b>검증 vs 보정</b><span><b>검증</b>: 한 번 캡처해서 보드가 놓인 위치의 오차를 봅니다.<br><b>보정</b>: 여러 거리·위치에서 캡처해 보정값을 계산하고, 결과가 만족스러우면 카메라에 저장합니다.</span></div>
+        <div><b>목표 수치</b><span>여러 번 측정한 평균 trueness 오차가 0에 가깝게(&lt;0.1%). 보정판 자체 오차는 &lt;0.05%입니다.</span></div>
+        <div><b>언제?</b><span>환경이 크게 바뀌었거나 카메라를 거칠게 다룬 뒤. 설치한 <b>현장 위치에서</b> 합니다.</span></div>
+      </div>
+      <span class="lbl">Studio에서 하는 순서</span>
+      <div class="flow" aria-label="Studio 인필드 보정 순서"><span>Tools › Infield Correction</span><i>→</i><span>가장 가까운 거리에 보드</span><i>→</i><span>Capture &amp; Measure</span><i>→</i><span>거리·위치 바꿔 반복</span><i>→</i><span>Expected Post-Correction Metrics 확인</span><i>→</i><span>Save Correction to Camera</span></div>
+      <span class="lbl">보드 놓는 법 (Guidelines)</span>
+      <div class="wu">
+        <div><b>거리</b><span>여러 거리에서 3장 이상. Z 깊이로 최소 500 mm 이상 범위를 덮습니다. 3000 mm보다 멀면 검출이 실패하거나 부정확할 수 있습니다.</span></div>
+        <div><b>위치</b><span>프레임 가장자리에서도 피킹한다면 중앙과 가장자리를 모두 덮습니다.</span></div>
+        <div><b>자세</b><span>보드 전체와 fiducial 마커가 시야 안에. 카메라 깊이축에 거의 수직으로, 0·90·180·270° (±15°).</span></div>
+        <div><b>숫자 읽기</b><span>Expected Post-Correction 값이 캡처별 값보다 큰 게 정상입니다. 캡처별 값은 보드 주변만, 예상값은 시야·거리 범위 대부분을 대표합니다.</span></div>
+      </div>
+      <div class="scroll">
+      <svg viewBox="0 0 720 270" role="img" aria-label="보드 배치: 옆에서 보면 가까운 거리부터 세 거리 이상, 깊이 500 mm 이상. 카메라에서 보면 시야 중앙과 가장자리 9곳.">
+        <defs><symbol id="ibd" viewBox="0 0 40 28">
+          <rect width="40" height="28" class="f-sf s-fg" stroke-width="1.2"/>
+          <g class="f-fg"><rect x="0" y="0" width="8" height="7"/><rect x="16" y="0" width="8" height="7"/><rect x="32" y="0" width="8" height="7"/><rect x="8" y="7" width="8" height="7"/><rect x="24" y="7" width="8" height="7"/><rect x="0" y="14" width="8" height="7"/><rect x="32" y="14" width="8" height="7"/><rect x="8" y="21" width="8" height="7"/><rect x="24" y="21" width="8" height="7"/></g>
+          <rect x="16" y="14" width="8" height="7" class="f-wm"/>
+        </symbol></defs>
+        <!-- 옆에서 본 모습 -->
+        <text x="14" y="20" class="f-mu" font-size="13" font-weight="700">옆에서 본 모습 (거리)</text>
+        <path d="M34 110 L390 28 L390 192 Z" class="f-acs"/>
+        <path d="M34 110 H392" class="s-mu" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="390" y="104" text-anchor="end" class="f-mu" font-size="11">Z (깊이)</text>
+        <g transform="translate(34 110) rotate(-90) scale(0.0777) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.10 0.88"><circle cx="34.23" cy="136.25" r="2.42" class="f-wm s-wm" fill-opacity=".35"/><circle cx="34" cy="110" r="2.2" class="f-ac s-ac" fill-opacity=".35"/></g>
+        <rect x="147" y="92" width="6" height="36" class="f-wm"/>
+        <rect x="237" y="80" width="6" height="60" class="f-wm"/>
+        <rect x="327" y="68" width="6" height="84" class="f-wm"/>
+        <g font-size="13" font-weight="700" class="f-fg" text-anchor="middle"><text x="150" y="84">①</text><text x="240" y="72">②</text><text x="330" y="60">③</text></g>
+        <path d="M150 198 V206 H330 V198" class="s-fg" stroke-width="1.5" fill="none"/>
+        <text x="240" y="226" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">Z 깊이 ≥ 500 mm · 3장 이상</text>
+        <text x="240" y="244" text-anchor="middle" class="f-mu" font-size="12">① 가장 가까운 거리부터 · 보드는 깊이축에 수직</text>
+        <!-- 정면 -->
+        <text x="430" y="20" class="f-mu" font-size="13" font-weight="700">카메라에서 본 모습 (FOV 안의 위치)</text>
+        <rect x="430" y="32" width="276" height="170" rx="4" class="f-acs s-ac" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g opacity=".5">
+          <use href="#ibd" x="448" y="46" width="56" height="39"/><use href="#ibd" x="540" y="46" width="56" height="39"/><use href="#ibd" x="632" y="46" width="56" height="39"/>
+          <use href="#ibd" x="448" y="98" width="56" height="39"/><use href="#ibd" x="632" y="98" width="56" height="39"/>
+          <use href="#ibd" x="448" y="150" width="56" height="39"/><use href="#ibd" x="540" y="150" width="56" height="39"/><use href="#ibd" x="632" y="150" width="56" height="39"/>
+        </g>
+        <use href="#ibd" x="540" y="98" width="56" height="39"/>
+        <text x="568" y="226" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">중앙 + 가장자리 (가장자리에서도 피킹할 때)</text>
+        <text x="568" y="244" text-anchor="middle" class="f-mu" font-size="12">보드 전체와 fiducial 마커(<tspan class="f-wm">■</tspan>)가 시야 안에</text>
+        <text x="568" y="262" text-anchor="middle" class="f-mu" font-size="12">방향 0 · 90 · 180 · 270° (±15°)</text>
+      </svg>
+      </div>
+      <div class="scroll">
+      <svg viewBox="0 0 720 266" role="img" aria-label="모델별 인필드 보정 거리 범위: MR60 300–1100, M70 450–1300, L100 600–1600, LR110 700–1700, MR130 800–2000, XL250 1300–4000 mm. 3000 mm보다 멀면 검출 불안정.">
+        <text x="14" y="18" class="f-mu" font-size="13" font-weight="700">모델별 보정 거리 범위 (카메라 = 0 mm)</text>
+        <g class="s-ln" stroke-width="1"><path d="M150 32 V214"/><path d="M285 32 V214"/><path d="M420 32 V214"/><path d="M690 32 V214"/></g>
+        <path d="M555 32 V214" class="s-wm" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="551" y="30" text-anchor="end" class="f-wm" font-size="11" font-weight="700">3000 mm 넘으면 검출 불안정 →</text>
+        <g font-size="12" class="f-fg" text-anchor="end" font-weight="700">
+          <text x="140" y="53">Zivid 2+ MR60</text><text x="140" y="83">Zivid 2 M70</text><text x="140" y="113">Zivid 2 L100</text><text x="140" y="143">Zivid 2+ LR110</text><text x="140" y="173">Zivid 2+ MR130</text><text x="140" y="203">Zivid 3 XL250</text>
+        </g>
+        <rect x="190.5" y="40" width="108" height="18" rx="4" class="f-wm"/>
+        <g class="f-ac">
+          <rect x="210.75" y="70" width="114.75" height="18" rx="4"/><rect x="231" y="100" width="135" height="18" rx="4"/><rect x="244.5" y="130" width="135" height="18" rx="4"/><rect x="258" y="160" width="162" height="18" rx="4"/><rect x="325.5" y="190" width="364.5" height="18" rx="4"/>
+        </g>
+        <g font-size="11" font-weight="700" class="f-sf" text-anchor="middle">
+          <text x="244.5" y="53">300–1100</text><text x="268" y="83">450–1300</text><text x="298.5" y="113">600–1600</text><text x="312" y="143">700–1700</text><text x="339" y="173">800–2000</text><text x="507.75" y="203">1300–4000</text>
+        </g>
+        <g font-size="11" class="f-mu" text-anchor="middle"><text x="150" y="232">0</text><text x="285" y="232">1000</text><text x="420" y="232">2000</text><text x="555" y="232">3000</text><text x="690" y="232">4000 mm</text></g>
+        <rect x="150" y="248" width="12" height="12" rx="3" class="f-wm"/><text x="168" y="258" class="f-fg" font-size="12">ZVDA-CB02 (5×6, 20 mm)</text>
+        <rect x="360" y="248" width="12" height="12" rx="3" class="f-ac"/><text x="378" y="258" class="f-fg" font-size="12">ZVDA-CB01 (7×8, 30 mm)</text>
+      </svg>
+      </div>
+      <div class="wu">
+        <div><b>검출 실패 메시지</b><span>보드가 너무 기울었음 · 특징점이 다 안 보임 · fiducial 마커가 안 보임 · 이미지 품질이 낮음 → 보드 자세와 노출부터 확인합니다.</span></div>
+        <div><b>관리</b><span>Studio Camera 섹션에서 Last correction(마지막 저장 시각) 확인, ⋯ › Reset Camera Correction으로 초기화. CLI: <code>ZividInfieldCorrection verify | correct | read | reset</code> (Studio 연결을 끊고 실행).</span></div>
+      </div>
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/warmup.html">Warm-up</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/thermal-stabilization.html">Thermal Stabilization</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/infield-correction.html">Infield Correction</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/infield-correction/guidelines-for-performing-infield-correction.html">Guidelines</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/infield-correction/infield-correction-cli-tool.html">Running Infield Correction</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/camera-health-check.html">Camera Health Check</a></li>
+      </ul>
+      <span class="lbl">샘플 (순서대로)</span>
+      <div class="code"><span>warmup --settings-path … --capture-cycle 8.0</span><span>verify_camera_in_field</span><span>correct_camera_in_field</span><span>reset_camera_in_field</span><span>verify_camera_in_field_from_zdf</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop d2 hands">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="로봇 팔 끝의 카메라가 보드를 봄">
+      <rect x="14" y="112" width="44" height="12" rx="3" class="f-mu"/>
+      <path d="M36 112 L30 70 L84 44" class="s-d2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="30" cy="70" r="6" class="f-fg"/>
+      
+      <path d="M104 52 L140 104 L180 92 Z" class="f-ac" fill-opacity=".12"/><path d="M104 52 L140 104 M104 52 L180 92" class="s-ac" stroke-width="1.5" stroke-dasharray="4 3"/><g transform="translate(104 52) rotate(-40) scale(0.0660) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="0.90 0.72"><circle cx="87.03" cy="66.5" r="1.98" class="f-wm s-wm" fill-opacity=".35"/><circle cx="104" cy="52" r="1.8" class="f-ac s-ac" fill-opacity=".35"/></g>
+      <g transform="translate(134 92) rotate(-10)"><rect width="48" height="20" class="f-sf s-fg" stroke-width="1.5"/><g class="f-fg"><rect x="0" y="0" width="8" height="10"/><rect x="16" y="0" width="8" height="10"/><rect x="32" y="0" width="8" height="10"/><rect x="8" y="10" width="8" height="10"/><rect x="24" y="10" width="8" height="10"/><rect x="40" y="10" width="8" height="10"/></g></g>
+      <text x="100" y="20" text-anchor="middle" class="f-fg" font-size="11" font-weight="700">로봇 자세 + 포인트 클라우드 × N</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">7</span><h3><a class="cardlink" href="07-hand-eye-calibration.html">핸드-아이 캘리브레이션 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">직접 해 보기</span></div>
+      <p class="goal">카메라가 본 좌표를 로봇이 움직일 좌표로 바꾸는 행렬을 구합니다. 로봇과 함께 쓴다면 이 모듈이 핵심입니다.</p>
+      <div class="flow" aria-label="핸드-아이 학습 순서"><span>개념·이론</span><i>→</i><span>보정판 고르기</span><i>→</i><span>좋은 데이터셋</span><i>→</i><span>실행</span><i>→</i><span>검증(Touch Test)</span><i>→</i><span>결과 사용</span></div>
+      <p class="check"><b>마치면 할 수 있어요:</b> eye-in-hand와 eye-to-hand를 구분하고, Touch Test로 결과를 검증하기. Troubleshooting › Hand-Eye 사례 15개(m/mm 혼동, 회전 표기 오류, 이동만 있는 데이터셋 등)도 같이 보면 좋습니다.</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지와 샘플</summary><div class="morebody">
+      <span class="lbl">KB 페이지 (Academy › Applications › Hand-Eye Calibration)</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-theory.html">Concept and Theory</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/calibration-object.html">Zivid Calibration Object</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-getting-good-dataset.html">Getting Good Dataset</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-tools.html">Run and Integrate</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/cautions-and-recommendations.html">Cautions and Recommendations</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-verification.html">How to Verify</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-troubleshooting.html">Troubleshoot</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/how-to-use-the-result-of-hand-eye-calibration.html">Use the Result</a></li>
+      </ul>
+      <span class="lbl">샘플</span>
+      <div class="code"><span>hand_eye_gui</span><span>hand_eye_calibration</span><span>verify_hand_eye_with_visualization</span><span>utilize_hand_eye_calibration</span><span>pose_conversions</span><span>ur_hand_eye_calibration</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop d2">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="두 카메라의 포인트 클라우드를 하나로">
+      <g transform="translate(46 22) rotate(0) scale(0.0777) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.10 0.88"><circle cx="19.75" cy="22.23" r="2.42" class="f-wm s-wm" fill-opacity=".35"/><circle cx="46" cy="22" r="2.2" class="f-ac s-ac" fill-opacity=".35"/></g><g transform="translate(178 22) rotate(0) scale(0.0777) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.10 0.88"><circle cx="151.75" cy="22.23" r="2.42" class="f-wm s-wm" fill-opacity=".35"/><circle cx="178" cy="22" r="2.2" class="f-ac s-ac" fill-opacity=".35"/></g>
+      <path d="M46 22 L60 70 M178 22 L140 70" class="s-mu" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <g class="f-ac"><circle cx="58" cy="78" r="3"/><circle cx="70" cy="72" r="3"/><circle cx="82" cy="78" r="3"/><circle cx="70" cy="84" r="3"/><circle cx="58" cy="90" r="3"/><circle cx="82" cy="90" r="3"/><circle cx="94" cy="84" r="3"/></g>
+      <g class="f-wm"><circle cx="106" cy="78" r="3"/><circle cx="118" cy="72" r="3"/><circle cx="130" cy="78" r="3"/><circle cx="118" cy="84" r="3"/><circle cx="106" cy="90" r="3"/><circle cx="130" cy="90" r="3"/><circle cx="142" cy="84" r="3"/></g>
+      <path d="M60 104 h80" class="s-d2" stroke-width="3"/><path d="M134 98 l7 6 -7 6" class="s-d2" stroke-width="3" fill="none"/>
+      <text x="100" y="130" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">하나의 좌표계로 합치기</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">8</span><h3><a class="cardlink" href="08-multi-camera-stitching.html">멀티카메라 캘리브레이션 · 스티칭 <span class="go">교재 열기 ↗</span></a></h3><span class="tag">읽기 + 예제</span></div>
+      <p class="goal">여러 대 또는 여러 번 캡처한 포인트 클라우드를 하나로 합칩니다. 합치는 방법은 상황에 따라 네 가지입니다.</p>
+      <div class="flow" aria-label="스티칭 방법"><span>두 포인트 클라우드 (사전 정렬 없음)</span><span>회전 테이블</span><span>로봇 장착 카메라 (핸드-아이)</span><span>고정 카메라 여러 대 (멀티카메라)</span></div>
+      <p class="check"><b>마치면 할 수 있어요:</b> 내 상황에 맞는 스티칭 방식을 고르고, 캘리브레이션으로 대략 맞춘 뒤 로컬 정합으로 정밀하게 맞추는 이유를 설명하기</p>
+      <details class="more"><summary>더 읽을거리 · KB 페이지와 샘플</summary><div class="morebody">
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/multiple-zivid-cameras.html">Multiple Zivid Cameras</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/multi-camera-calibration.html">Multi-Camera Calibration</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/multi-camera-calibration/multi-camera-calibration-theory.html">Theory</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/multi-camera-calibration/multi-camera-calibration-tutorial.html">Tutorial</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/multi-camera-calibration/stitch-by-transform-tutorial.html">Stitch by Transform</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/multi-camera-calibration/how-to-optimize-the-placement-of-the-calibration-object.html">보정판 배치 최적화</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/multi-camera-calibration/multi-step-calibration.html">Multi-step calibration</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/stitching.html">Stitching (localPointCloudRegistration)</a></li>
+      </ul>
+      <span class="lbl">샘플</span>
+      <div class="code"><span>multi_camera_calibration</span><span>stitch_by_transformation</span><span>stitch_via_local_point_cloud_registration</span><span>stitch_using_robot_mounted_camera</span><span>stitch_continuously_rotating_object</span></div>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop d2">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="상자 속 부품과 그리퍼">
+      <path d="M30 60 L30 112 L170 112 L170 60" class="s-fg" stroke-width="3" fill="none"/>
+      <g class="f-wm"><rect x="44" y="92" width="22" height="16" rx="2" transform="rotate(-12 55 100)"/><rect x="74" y="94" width="22" height="14" rx="2"/><rect x="104" y="88" width="22" height="16" rx="2" transform="rotate(15 115 96)"/><rect x="134" y="94" width="22" height="14" rx="2"/></g>
+      <path d="M115 10 V60" class="s-d2" stroke-width="6" stroke-linecap="round"/>
+      <path d="M103 60 h24 M103 60 v14 M127 60 v14" class="s-d2" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <text x="100" y="134" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">집기 · 꺼내기 · 내리기</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">9</span><h3>응용 튜토리얼 (내 용도에 맞는 하나)</h3><span class="tag">읽기</span></div>
+      <p class="goal">세 튜토리얼은 같은 뼈대로 되어 있습니다. 내 현장에 맞는 것을 하나 고르고, 앞에서 배운 내용을 실제 현장 순서로 다시 엮습니다.</p>
+      <div class="flow" aria-label="튜토리얼 공통 구성"><span>Application Requirements</span><i>→</i><span>Camera Selector</span><i>→</i><span>Positioning</span><i>→</i><span>2D-3D Strategy*</span><i>→</i><span>Settings Selector</span><i>→</i><span>Cycle Times</span><i>→</i><span>Production Preparation</span><i>→</i><span>Maintenance</span></div>
+      <p class="key" style="font-size:13px">* Bin Picking에는 2D-3D Strategy 페이지가 없습니다.</p>
+
+      <p class="check"><b>알아 둘 점:</b> 세 튜토리얼 모두 Production Preparation에서 핸드-아이 캘리브레이션을 "essential"로 둡니다. 그래서 7번 모듈이 응용보다 먼저입니다.</p>
+      <details class="more"><summary>자세히 보기 · 요점 정리와 KB 페이지</summary><div class="morebody">
+      <span class="lbl">세 튜토리얼 비교 (KB 하위 페이지 수치)</span>
+      <div class="tbl"><table>
+        <thead><tr><th scope="col"></th><th scope="col">Piece Picking</th><th scope="col">Bin Picking &amp; Machine Tending</th><th scope="col">Depalletization</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">로봇 사이클</th><td>3–4 s</td><td>10–15 s (최소 5 s)</td><td>4–10 s</td></tr>
+          <tr><th scope="row">카메라 시간 예산</th><td>350–700 ms</td><td>700–1500 ms</td><td>500–1500 ms</td></tr>
+          <tr><th scope="row">고정 설치 예</th><td>600×400 상자 → Z2+ MR130 @ 1000 mm<br>1200×800 → Z3 XL250 @ 1700 mm</td><td>600×400×400 → Z2+ MR130 @ 1000 mm<br>1200×800×800 → Z3 XL250 @ 1700 mm</td><td>EUR 팔레트 → Zivid 3 @ 2000 mm (맨 위층까지)</td></tr>
+          <tr><th scope="row">로봇 장착 예</th><td>600×400 → Z2+ MR60 @ 600 mm<br>800×600 → Z2+ LR110 @ 800 mm</td><td>600×400×400 → Z2+ MR60 @ 600 mm<br>1200×800×800 → Z3 XL250 @ 1700 mm</td><td>EUR 팔레트 → Z2+ LR110 @ 1300 mm</td></tr>
+          <tr><th scope="row">Preset 계열</th><td>Consumer Goods · Parcels (Fast / Quality)</td><td>Diffuse · Semi-Specular · Specular · Small Features</td><td>Z3 XL250 Fast / Quality</td></tr>
+          <tr><th scope="row">이 응용만의 포인트</th><td>2D를 먼저 캡처하고 3D 캡처 중에 세그멘테이션을 병렬로</td><td>빈 벽 반사: 프로젝터를 빈 뒤쪽 모서리 위에 두기</td><td>적재 높이 2.0–2.5 m, 촬영 거리 1.5–4.5 m</td></tr>
+        </tbody>
+      </table></div>
+
+      <span class="lbl">세 튜토리얼 공통</span>
+      <div class="common">
+        <div><b>필수 준비 3가지</b><span>Warm-up, Infield Correction(빈 위·아래에서 검증, 오차 &lt;0.1%), Hand-Eye Calibration(Touch Test로 검증)</span></div>
+        <div><b>ROI로 빨라짐</b><span>Piece Picking 예: Z2+ MR130 @ 1700 mm, 0.9 s → 0.35 s. Bin Picking 예: 2.1 s → 1.0 s</span></div>
+        <div><b>로봇 기다리지 않기</b><span>고정 설치는 로봇이 시야를 벗어나면 캡처하고, 로봇 장착은 집은 직후 캡처합니다. 처리는 로봇 동작과 겹치게 돌립니다.</span></div>
+        <div><b>조명 깜빡임</b><span>노출을 전원 주파수에 맞춥니다. 50 Hz → 10 000 / 20 000 µs, 60 Hz → 8 333 / 16 667 µs</span></div>
+        <div><b>유지보수</b><span>Infield 검증은 연 1–2회 합니다. 피킹 정확도가 떨어지면 Hand-Eye를 다시 합니다. 보정판이나 ArUco 마커를 상시 설치해 두면 자동으로 할 수 있습니다.</span></div>
+        <div><b>포인트 간격</b><span>대부분의 물체는 0.5–0.8 mm, 작은 물체는 0.25–0.5 mm (Piece·Bin Picking 기준)</span></div>
+      </div>
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/piece-picking-tutorial.html">Piece Picking</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/bin-picking-tutorial.html">Bin Picking &amp; Machine Tending</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/depalletization-tutorial.html">Depalletization &amp; Palletization</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/applications/barcode-detection.html">Barcode Detection</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/2d-image-projection.html">Projector</a></li>
+      </ul>
+      </div></details>
+    </div>
+  </article>
+
+  <article class="stop d2">
+    <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="구명튜브">
+      <circle cx="100" cy="60" r="44" class="f-wm"/><circle cx="100" cy="60" r="22" class="f-sf"/>
+      <g class="f-sf"><rect x="94" y="14" width="12" height="22" rx="2"/><rect x="94" y="84" width="12" height="22" rx="2"/><rect x="54" y="54" width="22" height="12" rx="2"/><rect x="124" y="54" width="22" height="12" rx="2"/></g>
+      <text x="100" y="70" text-anchor="middle" class="f-ac" font-size="26" font-weight="700">?</text>
+      <text x="100" y="128" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">FAQ → Troubleshooting → 문의</text>
+    </svg></div>
+    <div class="txt">
+      <div class="num"><span class="badge">10</span><h3>막히면 여기</h3><span class="tag">안내</span></div>
+      <p class="goal">Troubleshooting은 다섯 칸으로 나뉩니다: Installation, Runtime, Vision, Hand-Eye Calibration, Physical Incident. 증상이 어느 칸인지 먼저 고르면 빨리 찾습니다.</p>
+      <span class="lbl">KB 페이지</span>
+      <ul class="pages">
+        <li><a href="https://support.zivid.com/en/latest/camera/support/faq.html">FAQ</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/support/troubleshooting.html">Troubleshooting</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/support/erratas.html">Erratas</a></li>
+        <li><a href="https://support.zivid.com/en/latest/camera/support/contact-us.html">Contact Us</a></li>
+      </ul>
+      <p class="check"><b>문의할 때 보낼 것:</b> SDK 버전, 카메라 모델, .zdf 파일, 에러 메시지, 로그 파일. Studio <b>Help</b> › <b style="white-space:nowrap">Create Support Bundle</b>(SDK&nbsp;2.19)가 로그 · 프레임 · 카메라 정보를 한 파일로 모아 줍니다.</p>
+    </div>
+  </article>
+</section>
+
+
+
+<!-- 지도 (접힘) -->
+<details class="fold">
+  <summary><h2 id="map-h">KB에서 직접 찾아보려면</h2><small>KB 메뉴와 이 과정의 순서 비교</small></summary>
+  <div class="foldbody">
+  <p class="key">왼쪽은 KB 사이드바(찾아보는 순서)이고, 오른쪽은 이 과정에서 배우는 순서입니다. <b>"열기 ↗"가 붙은 칸을 누르면 그 교재가 새 탭으로 열립니다.</b> <b>보라색 선</b>은 심화 내용인데, 대부분 <b>Academy › Applications</b>에서 나옵니다.</p>
+  <div class="scroll">
+  <svg viewBox="0 0 760 480" role="img" aria-label="KB 사이드바 섹션과 11개 교육 모듈의 연결도">
+    <text x="20" y="24" class="f-mu" font-size="13" font-weight="700">KB 사이드바</text>
+    <text x="470" y="24" class="f-mu" font-size="13" font-weight="700">교육 순서</text>
+    <g font-size="14">
+      <rect x="20" y="40" width="230" height="56" rx="8" class="f-acs"/><text x="34" y="64" class="f-fg" font-weight="700">Getting Started</text><text x="34" y="84" class="f-mu" font-size="11">User Guide · Studio · Quick Capture</text>
+      <rect x="20" y="130" width="230" height="56" rx="8" class="f-d2s"/><text x="34" y="154" class="f-fg" font-weight="700">Academy</text><text x="34" y="174" class="f-mu" font-size="11">Camera · Applications (심화 내용 대부분)</text>
+      <rect x="20" y="220" width="230" height="56" rx="8" class="f-acs"/><text x="34" y="244" class="f-fg" font-weight="700">Software</text><text x="34" y="264" class="f-mu" font-size="11">Integrations · Samples · API · Docker</text>
+      <rect x="20" y="310" width="230" height="56" rx="8" class="f-acs"/><text x="34" y="334" class="f-fg" font-weight="700">Reference Articles</text><text x="34" y="354" class="f-mu" font-size="11">Settings · Calculators · 3D Topics</text>
+      <rect x="20" y="400" width="230" height="56" rx="8" class="f-acs"/><text x="34" y="424" class="f-fg" font-weight="700">Support</text><text x="34" y="444" class="f-mu" font-size="11">FAQ · Troubleshooting · Contact</text>
+    </g>
+    <g fill="none" stroke-width="1.8" opacity=".7">
+      <path class="s-ac" d="M250 150 C360 150 360 55 470 55"/><path class="s-ac" d="M250 330 C360 330 360 58 470 58"/>
+      <path class="s-ac" d="M250 62 C360 62 360 93 470 93"/><path class="s-ac" d="M250 335 C360 335 360 96 470 96"/>
+      <path class="s-wm" d="M250 68 C360 68 360 131 470 131"/>
+      <path class="s-wm" d="M250 340 C360 340 360 169 470 169"/><path class="s-wm" d="M250 155 C360 155 360 172 470 172"/>
+      <path class="s-ac" d="M250 245 C360 245 360 207 470 207"/><path class="s-ac" d="M250 160 C360 160 360 210 470 210"/>
+      <path class="s-d2" d="M250 158 C360 158 360 255 470 255"/><path class="s-d2" d="M250 345 C360 345 360 258 470 258"/>
+      <path class="s-d2" d="M250 160 C360 160 360 293 470 293"/>
+      <path class="s-d2" d="M250 162 C360 162 360 331 470 331"/><path class="s-d2" d="M250 250 C360 250 360 334 470 334"/>
+      <path class="s-d2" d="M250 164 C360 164 360 369 470 369"/><path class="s-d2" d="M250 255 C360 255 360 372 470 372"/>
+      <path class="s-d2" d="M250 166 C360 166 360 407 470 407"/>
+      <path class="s-d2" d="M250 428 C360 428 360 445 470 445"/>
+    </g>
+    <g font-size="13" font-weight="700">
+      <a class="maplink" href="00-how-3d-cameras-see.html" aria-label="0 · 3D 카메라는 무엇을, 어떻게 볼까요? 교재 열기"><rect x="470" y="40" width="270" height="30" rx="6" class="f-sf s-ac" stroke-width="1.5"/><text x="482" y="60" class="f-fg" font-size="12" textLength="205" lengthAdjust="spacingAndGlyphs">0 · 3D 카메라는 무엇을, 어떻게 볼까요?</text><text x="730" y="60" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="01-choose-and-mount-camera.html" aria-label="1 · 모델 고르고 설치하기 교재 열기"><rect x="470" y="78" width="270" height="30" rx="6" class="f-sf s-ac" stroke-width="1.5"/><text x="482" y="98" class="f-fg">1 · 모델 고르고 설치하기</text><text x="730" y="98" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="02-install-and-first-capture.html" aria-label="2 · 설치하고 첫 캡처 교재 열기"><rect x="470" y="116" width="270" height="30" rx="6" class="f-wms s-wm" stroke-width="1.5"/><text x="482" y="136" class="f-fg">2 · 설치하고 첫 캡처</text><text x="730" y="136" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="03-capture-settings.html" aria-label="3 · 캡처 설정 교재 열기"><rect x="470" y="154" width="270" height="30" rx="6" class="f-wms s-wm" stroke-width="1.5"/><text x="482" y="174" class="f-fg">3 · 캡처 설정</text><text x="730" y="174" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="04-capture-with-code.html" aria-label="4 · 코드로 캡처하기 교재 열기"><rect x="470" y="192" width="270" height="30" rx="6" class="f-sf s-ac" stroke-width="1.5"/><text x="482" y="212" class="f-fg">4 · 코드로 캡처하기</text><text x="730" y="212" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <path d="M470 231 h228" class="s-mu" stroke-width="1" stroke-dasharray="4 4"/><text x="740" y="235" text-anchor="end" class="f-d2" font-size="11" font-weight="700">↓ 심화</text>
+      <a class="maplink" href="05-point-cloud-and-coordinates.html" aria-label="5 · 포인트 클라우드 처리 · 좌표 교재 열기"><rect x="470" y="240" width="270" height="30" rx="6" class="f-d2s s-d2" stroke-width="1.5"/><text x="482" y="260" class="f-fg">5 · 포인트 클라우드 처리 · 좌표</text><text x="730" y="260" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="06-camera-health.html" aria-label="6 · 카메라 건강 교재 열기"><rect x="470" y="278" width="270" height="30" rx="6" class="f-d2s s-d2" stroke-width="1.5"/><text x="482" y="298" class="f-fg">6 · 카메라 건강 (웜업 · 인필드)</text><text x="730" y="298" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="07-hand-eye-calibration.html" aria-label="7 · 핸드-아이 캘리브레이션 교재 열기"><rect x="470" y="316" width="270" height="30" rx="6" class="f-d2s s-d2" stroke-width="1.5"/><text x="482" y="336" class="f-fg">7 · 핸드-아이 캘리브레이션</text><text x="730" y="336" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <a class="maplink" href="08-multi-camera-stitching.html" aria-label="8 · 멀티카메라 · 스티칭 교재 열기"><rect x="470" y="354" width="270" height="30" rx="6" class="f-d2s s-d2" stroke-width="1.5"/><text x="482" y="374" class="f-fg">8 · 멀티카메라 · 스티칭</text><text x="730" y="374" text-anchor="end" class="f-ac" font-size="11" font-weight="700">열기 ↗</text></a>
+      <rect x="470" y="392" width="270" height="30" rx="6" class="f-d2s s-d2" stroke-width="1.5"/><text x="482" y="412" class="f-fg">9 · 응용 튜토리얼 (택1)</text><text x="730" y="412" text-anchor="end" class="f-mu" font-size="11">요약만 · 교재 준비 중</text>
+      <rect x="470" y="430" width="270" height="30" rx="6" class="f-sf s-ac" stroke-width="1.5"/><text x="482" y="450" class="f-fg">10 · 막히면 여기</text><text x="730" y="450" text-anchor="end" class="f-mu" font-size="11">요약만 · 교재 준비 중</text>
+    </g>
+  </svg>
+  </div>
+  <div class="callout"><b>Academy › Applications</b>는 사이드바에 한 줄로만 보이지만, 그 안에 13개 페이지가 있습니다: Point Cloud 7개, 2D Image 1개, System 2개(Hand-Eye, Multi-Camera), Application 튜토리얼 3개. 심화 과정의 대부분이 여기서 나옵니다.</div>
+</div>
+</details>
+
+<footer class="notes">
+  <span>출처: <a href="https://support.zivid.com/en/latest/camera/index.html">support.zivid.com/en/latest/camera</a>와 하위 페이지 약 30개(2026-11-20 갱신본). 사용자 유형별 학습 경로는 KB에 정해진 것이 아니라 이 과정이 권하는 순서입니다. 표의 수치는 각 응용 튜토리얼 원문 기준입니다.</span>
+</footer>
+</div>
+
+</body></html>

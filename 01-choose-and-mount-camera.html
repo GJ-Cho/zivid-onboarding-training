@@ -1,0 +1,649 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>1 · 모델 고르고 설치하기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 교육 과정 1번 — 고르기(이름·거리·시야·DoF·가림) → 설치(마운트·연결·PC) */
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
+  --day2:#6a52c7; --day2-soft:#ece8fb;
+  --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,5vw,46px)} h2{font-size:clamp(21px,3.2vw,28px)} h3{font-size:17px}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:18px}
+.lead b{color:var(--fg)}
+header{display:flex;flex-direction:column;gap:8px}
+section{display:flex;flex-direction:column;gap:14px}
+.part{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--line);padding-bottom:6px}
+.step{display:flex;align-items:center;gap:12px}
+.step .n{font-family:var(--f-display);font-weight:700;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.step.ins .n{background:var(--warm)}
+.say{font-size:17px}
+.say b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:640px;width:100%;height:auto}
+svg text{font-family:var(--f-body)}
+.f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
+.f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
+.f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.card b{color:var(--fg)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.w{background:var(--warm-soft);color:var(--warm)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ex div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.ex b{font-family:var(--f-display)}
+.ex span{color:var(--muted)}
+.ex dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}
+.ex dt{color:var(--muted)} .ex dd{margin:0;font-variant-numeric:tabular-nums}
+.name{display:grid;grid-template-columns:1.3fr .8fr .8fr 1fr;gap:10px}
+.name .tok{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.name .big{font-family:var(--f-display);font-size:34px;font-weight:700;line-height:1}
+.name .tok:nth-child(2) .big{color:var(--accent)} .name .tok:nth-child(3) .big{color:var(--day2)} .name .tok:nth-child(4) .big{color:var(--warm)}
+.name .what{font-weight:700;font-size:15px}
+.name p{color:var(--muted);font-size:14px}
+.name p b{color:var(--fg)}
+.tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.tag.ok{background:var(--accent-soft);color:var(--accent)} .tag.inf{background:var(--warm-soft);color:var(--warm)}
+@media (max-width:700px){.name{grid-template-columns:1fr 1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--accent-soft);font-family:var(--f-display)}
+.tbl tbody th{white-space:nowrap}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl td{color:var(--muted)} .tbl td b{color:var(--fg)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tier h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tier h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:500}
+.tier span{color:var(--muted)}
+.tier.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+h3.sub{font-size:19px;margin-top:8px}
+.quiz{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+details p{margin-top:10px;color:var(--muted)}
+.pages{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.pages a{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg)}
+.pages a:hover,.pages a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.note{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--warm);border-color:var(--warm);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabpanel{display:flex;flex-direction:column;gap:12px}
+.tabpanel[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.big-card{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.big-card .pill{font-size:14px;padding:4px 12px}
+.big-card .tbl{border:0}
+.big-card .tbl table{min-width:0}
+details.more p{margin-top:10px;color:var(--muted);font-size:14px}
+details.more .tbl{margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.buy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:none}
+.buy li{display:flex;gap:10px;align-items:center;background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:12px 14px}
+.buy li+li{border-color:var(--line)}
+.buy .bn{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:700;display:grid;place-items:center}
+.buy li+li .bn{background:var(--muted)}
+.buy div{display:flex;flex-direction:column;min-width:0}
+.buy b{font-size:16px} .buy div span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.buy{grid-template-columns:1fr}}
+.tbl.mx table{min-width:640px}
+.tbl.mx td{text-align:center;font-weight:700;font-size:13.5px}
+.tbl.mx thead th{text-align:center} .tbl.mx thead th:first-child{text-align:left}
+.tbl.mx th small{display:block;font-weight:400;color:var(--muted);font-size:12px;white-space:normal}
+.tbl.mx tbody th{white-space:normal}
+.tbl.mx .c-star{background:var(--accent);color:#fff}
+.tbl.mx .c-ok{background:var(--accent-soft);color:var(--accent)}
+.tbl.mx .c-mid{background:var(--warm-soft);color:var(--warm)}
+.tbl.mx .c-meh{background:var(--warm-soft);color:var(--warm);font-weight:500}
+.tbl.mx .c-no{background:var(--bg);color:var(--muted);font-weight:500}
+.legend-s{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted)}
+.legend-s b{color:var(--fg)}
+.nics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.nic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.nic b{font-family:var(--f-display);font-size:16px}
+.nic span{font-size:13.5px;color:var(--muted);line-height:1.5}
+.nic.best{border:2px solid var(--accent)} .nic.best b{color:var(--accent)}
+.nic.bad b{color:var(--warm)}
+.card.gf ul{display:flex;flex-direction:column;gap:4px}
+.card.gf li{color:var(--muted)}
+.oneline{border:2px solid var(--accent)}
+.oneline p{font-size:16px;color:var(--fg)}
+details.more .tbl+.tbl{margin-top:10px}
+.toback{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}.toback:hover{text-decoration:underline}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <a class="toback" href="index.html">← 교육 과정 전체 보기</a>
+  <span class="eyebrow">교육 과정 · 기초 1번 · 읽기</span>
+  <h1>모델 고르고 설치하기</h1>
+  <p class="lead"><b>얼마나 떨어져서, 얼마나 넓게</b> 볼지가 모델을 정합니다.</p>
+  <p class="lead">모델을 정했으면 <b>카메라를 고정하고, 전원·케이블을 연결하고, PC 사양</b>을 고릅니다.</p>
+</header>
+
+<span class="part">고르기</span>
+
+<!-- 1. 이름 -->
+<section aria-labelledby="s1">
+  <div class="step"><span class="n">1</span><h2 id="s1">모델 이름 읽기</h2></div>
+  <div class="name" role="group" aria-label="Zivid 2+ MR130을 제품군, M, R, 130으로 나눠 설명">
+    <div class="tok"><span class="big">Zivid 2+</span><span class="what">제품군</span><p>Zivid 3 · Zivid 2+ · Zivid 2</p><span class="tag ok">KB 확인</span></div>
+    <div class="tok"><span class="big">M</span><span class="what">시야 크기</span><p>M · L · XL. 같은 거리라면 L이 M보다 넓게 봅니다.</p><span class="tag inf">KB에 정의 없음 · 추론</span></div>
+    <div class="tok"><span class="big">R</span><span class="what">R-series</span><p>MR130 · MR60 · LR110. <b>Sage Engine</b>은 이 세 모델에서만 쓸 수 있습니다.</p><span class="tag ok">KB 확인 (엔진 지원)</span></div>
+    <div class="tok"><span class="big">130</span><span class="what">초점 거리 (cm)</span><p>130 cm = 1300 mm에서 가장 선명합니다.</p><span class="tag ok">KB 확인</span></div>
+  </div>
+  <p class="note">R이 없는 모델(M130 · M60 · L110)은 거리 · FOV · DoF 표에서 R 모델과 값이 같습니다. KB에서 확인되는 차이는 Vision Engine 지원 목록입니다. 글자 M · L · XL · R 자체의 뜻은 KB에 적혀 있지 않습니다.</p>
+</section>
+
+<!-- 2. 거리 -->
+<section aria-labelledby="s2">
+  <div class="step"><span class="n">2</span><h2 id="s2">얼마나 떨어져서 볼 수 있나</h2></div>
+  <p class="say">물체까지 거리가 <b>진한 막대(최적 거리)</b> 안에 드는 모델을 고릅니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 305" role="img" aria-label="모델별 작업 거리. MR60 최적 350–900, 권장 300–1100. M70 최적 500–1100, 권장 300–1300. L100 최적 800–1400, 권장 600–1600. LR110 최적 800–1400, 권장 700–1700. MR130 최적 1000–1600, 권장 800–2700. XL250 최적 1500–3500, 권장 1500–4000 mm.">
+    <g class="s-ln" stroke-width="1"><path d="M150 30 V258"/><path d="M285 30 V258"/><path d="M420 30 V258"/><path d="M555 30 V258"/><path d="M690 30 V258"/></g>
+    <g font-size="12" font-weight="700" class="f-fg" text-anchor="end">
+      <text x="140" y="54">Zivid 2+ MR60</text><text x="140" y="92">Zivid 2 M70</text><text x="140" y="130">Zivid 2 L100</text><text x="140" y="168">Zivid 2+ LR110</text><text x="140" y="206">Zivid 2+ MR130</text><text x="140" y="244">Zivid 3 XL250</text>
+    </g>
+    <g class="f-acs s-ac" stroke-width="1">
+      <rect x="190.5" y="40" width="108" height="20" rx="4"/><rect x="190.5" y="78" width="135" height="20" rx="4"/><rect x="231" y="116" width="135" height="20" rx="4"/><rect x="244.5" y="154" width="135" height="20" rx="4"/><rect x="258" y="192" width="256.5" height="20" rx="4"/><rect x="352.5" y="230" width="337.5" height="20" rx="4"/>
+    </g>
+    <g class="f-ac">
+      <rect x="197.25" y="40" width="74.25" height="20" rx="4"/><rect x="217.5" y="78" width="81" height="20" rx="4"/><rect x="258" y="116" width="81" height="20" rx="4"/><rect x="258" y="154" width="81" height="20" rx="4"/><rect x="285" y="192" width="81" height="20" rx="4"/><rect x="352.5" y="230" width="270" height="20" rx="4"/>
+    </g>
+    <g class="s-fg" stroke-width="2.5" stroke-linecap="round">
+      <path d="M231 34 V66"/><path d="M244.5 72 V104"/><path d="M285 110 V142"/><path d="M298.5 148 V180"/><path d="M325.5 186 V218"/><path d="M487.5 224 V256"/>
+    </g>
+    <g font-size="11" class="f-mu" text-anchor="middle"><text x="150" y="274">0</text><text x="285" y="274">1000</text><text x="420" y="274">2000</text><text x="555" y="274">3000</text><text x="690" y="274" text-anchor="end">4000 mm</text></g>
+    <rect x="150" y="288" width="22" height="12" rx="3" class="f-ac"/><text x="178" y="298" class="f-fg" font-size="12">최적 거리</text>
+    <rect x="260" y="288" width="22" height="12" rx="3" class="f-acs s-ac" stroke-width="1"/><text x="288" y="298" class="f-fg" font-size="12">권장 거리</text>
+    <path d="M380 286 V302" class="s-fg" stroke-width="2.5" stroke-linecap="round"/><text x="390" y="298" class="f-fg" font-size="12">초점 거리</text>
+  </svg>
+  </div>
+</section>
+
+<!-- 3. FOV -->
+<section aria-labelledby="s3">
+  <div class="step"><span class="n">3</span><h2 id="s3">얼마나 넓게 보이나 (FOV)</h2></div>
+  <p class="say">초점 거리에서 보이는 넓이를 <b>같은 비율로</b> 그렸습니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 290" role="img" aria-label="초점 거리에서의 FOV를 같은 비율로 그린 사각형. MR60 579×469, M70 763×448, L100 1049×639, LR110 1095×858, MR130 793×658, XL250 1768×1768 mm.">
+    <text x="22" y="24" class="f-mu" font-size="13" font-weight="700">초점 거리에서의 FOV (가로 × 세로, mm)</text>
+    <g class="f-acs s-ac" stroke-width="1.5">
+      <rect x="22" y="183" width="58" height="47"/><rect x="94" y="185" width="76" height="45"/><rect x="184" y="166" width="105" height="64"/><rect x="303" y="144" width="110" height="86"/><rect x="427" y="164" width="79" height="66"/><rect x="520" y="53" width="177" height="177"/>
+    </g>
+    <path d="M14 230 H704" class="s-fg" stroke-width="1.5"/>
+    <g font-size="12" font-weight="700" class="f-fg" text-anchor="middle">
+      <text x="51" y="250">MR60</text><text x="132" y="250">M70</text><text x="236.5" y="250">L100</text><text x="358" y="250">LR110</text><text x="466.5" y="250">MR130</text><text x="608.5" y="250">XL250</text>
+    </g>
+    <g font-size="10.5" class="f-mu" text-anchor="middle">
+      <text x="51" y="266">579×469</text><text x="132" y="266">763×448</text><text x="236.5" y="266">1049×639</text><text x="358" y="266">1095×858</text><text x="466.5" y="266">793×658</text><text x="608.5" y="266">1768×1768 mm</text>
+      <text x="51" y="282">@600</text><text x="132" y="282">@700</text><text x="236.5" y="282">@1000</text><text x="358" y="282">@1100</text><text x="466.5" y="282">@1300</text><text x="608.5" y="282">@2500 mm</text>
+    </g>
+    <path d="M200 116 h60" class="s-fg" stroke-width="1.5"/><path d="M200 110 v12 M260 110 v12" class="s-fg" stroke-width="1.5"/>
+    <text x="230" y="104" text-anchor="middle" class="f-mu" font-size="11">600 mm</text>
+  </svg>
+  </div>
+  <p class="say"><b>FOV Calculator</b>: 모델과 거리를 넣으면 FOV, spatial resolution, point precision, dimension trueness error가 나옵니다.</p>
+  <p class="say"><b>Distance Calculator</b>: 필요한 FOV를 넣으면 거리를 알려줍니다.</p>
+  <div class="ex">
+    <div><b>Zivid 2+ MR60 @ 600 mm</b><dl><dt>FOV</dt><dd>579 × 469 mm</dd><dt>Spatial resolution</dt><dd>0.24 mm</dd><dt>Point precision</dt><dd>71 µm</dd><dt>Trueness error</dt><dd>0.16%</dd></dl></div>
+    <div><b>Zivid 3 XL250 @ 2500 mm</b><dl><dt>FOV</dt><dd>1768 × 1768 mm</dd><dt>Spatial resolution</dt><dd>0.63 mm</dd><dt>Point precision</dt><dd>265 µm</dd><dt>Trueness error</dt><dd>0.24%</dd></dl></div>
+    <div><b>거꾸로: 700 × 500 mm 이상 보려면?</b><dl><dt>모델</dt><dd>Zivid 2+ MR60</dd><dt>거리</dt><dd>706 mm</dd><dt>그때 FOV</dt><dd>700 × 551 mm</dd></dl></div>
+  </div>
+  <div class="card"><span class="pill">고르는 팁</span><p>두 모델이 모두 맞으면, 작업 거리가 <b>초점 거리에 더 가까운</b> 쪽을 고릅니다(point precision 값이 더 작은 쪽).</p></div>
+</section>
+
+<!-- 4. DoF -->
+<section aria-labelledby="s4">
+  <div class="step"><span class="n">4</span><h2 id="s4">DoF (Depth of Field): 선명하게 보이는 거리 범위</h2></div>
+  <p class="say"><b>DoF</b>는 물체가 선명하게 보이는 거리 범위입니다. 이 범위를 벗어나면 흐려지고, 포인트 클라우드 노이즈가 늘어납니다.</p>
+  <p class="say">조리개를 조일수록, 즉 <b>f 숫자가 클수록</b> DoF가 넓어집니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 300" role="img" aria-label="같은 장면의 두 사진. 왼쪽은 DoF 안이라 체커보드 모서리와 가는 선까지 또렷하고, 오른쪽은 DoF 밖이라 모서리가 번지고 가는 선이 사라진다.">
+    <defs>
+      <pattern id="chk" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f2f2f2"/><rect width="20" height="20" fill="#1d1d1d"/><rect x="20" y="20" width="20" height="20" fill="#1d1d1d"/></pattern>
+      <filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3.4"/></filter>
+      <clipPath id="frameL"><rect x="20" y="40" width="320" height="200" rx="6"/></clipPath>
+      <clipPath id="frameR"><rect x="380" y="40" width="320" height="200" rx="6"/></clipPath>
+      <g id="scene">
+        <rect width="320" height="200" fill="#c9d1d7"/>
+        <rect x="24" y="22" width="160" height="120" fill="url(#chk)" stroke="#1d1d1d" stroke-width="2"/>
+        <circle cx="248" cy="78" r="48" fill="#8b959d" stroke="#5a646b" stroke-width="2"/>
+        <circle cx="248" cy="78" r="15" fill="#3a4248"/>
+        <g fill="#3a4248"><circle cx="248" cy="44" r="6"/><circle cx="248" cy="112" r="6"/><circle cx="214" cy="78" r="6"/><circle cx="282" cy="78" r="6"/></g>
+        <g fill="#262626"><rect x="24" y="154" width="1.6" height="34"/><rect x="29" y="154" width="1.6" height="34"/><rect x="34" y="154" width="1.6" height="34"/><rect x="39" y="154" width="1.6" height="34"/><rect x="44" y="154" width="1.6" height="34"/><rect x="49" y="154" width="1.6" height="34"/><rect x="54" y="154" width="1.6" height="34"/><rect x="59" y="154" width="1.6" height="34"/><rect x="64" y="154" width="1.6" height="34"/><rect x="69" y="154" width="1.6" height="34"/><rect x="74" y="154" width="1.6" height="34"/><rect x="79" y="154" width="1.6" height="34"/><rect x="84" y="154" width="1.6" height="34"/><rect x="89" y="154" width="1.6" height="34"/><rect x="94" y="154" width="1.6" height="34"/><rect x="99" y="154" width="1.6" height="34"/><rect x="104" y="154" width="1.6" height="34"/><rect x="109" y="154" width="1.6" height="34"/><rect x="114" y="154" width="1.6" height="34"/><rect x="119" y="154" width="1.6" height="34"/><rect x="124" y="154" width="1.6" height="34"/><rect x="129" y="154" width="1.6" height="34"/><rect x="134" y="154" width="1.6" height="34"/><rect x="139" y="154" width="1.6" height="34"/><rect x="144" y="154" width="1.6" height="34"/><rect x="149" y="154" width="1.6" height="34"/><rect x="154" y="154" width="1.6" height="34"/><rect x="159" y="154" width="1.6" height="34"/><rect x="164" y="154" width="1.6" height="34"/><rect x="169" y="154" width="1.6" height="34"/><rect x="174" y="154" width="1.6" height="34"/><rect x="179" y="154" width="1.6" height="34"/></g>
+        <text x="248" y="180" text-anchor="middle" font-size="22" font-weight="700" fill="#1d1d1d" style="font-family:var(--f-display)">ZIVID</text>
+      </g>
+    </defs>
+    <text x="180" y="26" text-anchor="middle" class="f-ac" font-size="14" font-weight="700">DoF 안: 초점 거리 근처</text>
+    <text x="540" y="26" text-anchor="middle" class="f-wm" font-size="14" font-weight="700">DoF 밖: 너무 가깝거나 너무 멂</text>
+    <g clip-path="url(#frameL)"><use href="#scene" x="20" y="40"/></g>
+    <g clip-path="url(#frameR)"><use href="#scene" x="380" y="40" filter="url(#blur)"/></g>
+    <rect x="20" y="40" width="320" height="200" rx="6" fill="none" class="s-ac" stroke-width="3"/>
+    <rect x="380" y="40" width="320" height="200" rx="6" fill="none" class="s-wm" stroke-width="3"/>
+    <text x="180" y="264" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">모서리 · 가는 선까지 또렷</text>
+    <text x="180" y="284" text-anchor="middle" class="f-mu" font-size="12">포인트 클라우드도 깨끗</text>
+    <text x="540" y="264" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">모서리가 번지고 가는 선이 사라짐</text>
+    <text x="540" y="284" text-anchor="middle" class="f-mu" font-size="12">노이즈 · Contrast Distortion 증가</text>
+  </svg>
+  </div>
+  <p class="note">설명용 합성 그림입니다(실제 Zivid 캡처가 아님). 흐림 정도는 이해를 돕기 위해 과장했습니다.</p>
+  <div class="card"><span class="pill w">용어 주의</span><p>두 용어는 흔히 섞어 쓰지만, 광학에서는 같은 허용 범위를 <b>어디서 재느냐</b>가 다릅니다.</p><ul><li><b>Depth of Field (피사계 심도)</b>: 카메라 앞, <b>물체 쪽</b>에서 잽니다. 물체를 놓아도 선명하게 찍히는 거리 범위로, mm에서 m 단위입니다.</li><li><b>Depth of Focus (초점 심도)</b>: 카메라 안, <b>센서 쪽</b>에서 잽니다. 센서가 앞뒤로 움직여도 선명함이 유지되는 범위로, 보통 수십 µm입니다.</li></ul><p>Zivid 카메라는 센서 위치가 공장에서 고정되므로 현장에서 신경 쓸 것은 <b>Depth of Field</b>뿐입니다. 그래서 이 교육에서는 <b>DoF = Depth of Field</b>로 부릅니다. KB 페이지 제목도 "Depth of Field"입니다(주소에는 예전 이름 depth-of-focus가 남아 있음).</p></div>
+</section>
+
+<!-- 5. 가림 -->
+<section aria-labelledby="s5">
+  <div class="step"><span class="n">5</span><h2 id="s5">가림 (occlusion)</h2></div>
+  <p class="say">프로젝터와 카메라는 떨어져 있습니다. 이 거리가 <b>baseline</b>입니다.</p>
+  <p class="say">그래서 벽 바로 옆은 <b>패턴이 닿지 않거나, 카메라가 못 봅니다</b>. baseline이 클수록, 벽이 깊을수록 커집니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 -30 720 330" role="img" aria-label="옆에서 본 두 칸의 빈. 칸막이 바로 위에 카메라가 있고, baseline이 칸막이를 가로지르면 칸막이 왼쪽 바닥은 카메라가 못 보고 오른쪽 바닥은 프로젝터 패턴이 닿지 않는다."><defs><symbol id="zkbtop1" viewBox="0 0 515 379"><path d="M498 24 L490 21 L466 17 L433 17 L432 14 L428 12 L430 3 L425 1 L407 2 L406 6 L402 8 L415 7 L415 12 L390 12 L388 17 L339 17 L296 12 L206 12 L178 14 L163 17 L105 17 L104 9 L97 7 L95 3 L85 2 L82 4 L81 2 L71 3 L72 6 L81 8 L79 13 L62 14 L60 17 L35 17 L10 22 L1 114 L1 352 L32 363 L78 375 L302 377 L316 375 L423 375 L470 363 L505 351 L508 348 L513 287 L513 195 L508 110 Z" fill="#3a434a" stroke="#66737b" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M4 342 L140 336 M356 338 L436 341 L508 346" fill="none" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M99 53 L91 64 L87 78 L81 134 L79 195 L93 291 L116 321 L206 364 L285 364 L384 321 L410 297 L417 278 L421 246 L421 167 L416 100 L409 63 L386 41 L363 34 L295 28 L215 28 L150 34 L123 41 Z" fill="#30383e" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M220 34 L221 292 L222 316 L230 358 M231 34 L232 292 L234 328 L238 358 M243 34 L244 322 L246 358 M255 34 L256 316 L253 358 M266 34 L268 64 L268 286 L266 328 L261 358 M277 34 L279 52 L280 118 L279 316 L269 358 M289 34 L291 64 L291 310 L287 328 L277 358 M151 40 L151 76 L149 88 L148 118 L148 250 L151 298 L150 304 L153 316 L159 328 M163 40 L160 160 L161 250 L163 280 L162 298 L165 316 L171 328 M175 40 L175 70 L173 94 L173 232 L175 268 L174 292 L177 316 L185 334 M186 40 L187 64 L185 88 L185 238 L187 310 L192 328 L207 358 M198 40 L198 304 L201 322 L215 358 M209 40 L210 70 L208 118 L208 208 L210 310 L213 328 L222 358 M301 40 L303 88 L302 304 L301 316 L295 334 L284 358 M313 40 L315 106 L314 298 L312 316 L308 328 L299 346 M324 40 L327 112 L326 280 L323 316 L315 334 M335 40 L339 112 L339 238 L337 304 L333 322 M347 40 L351 100 L352 220 L350 298 L347 316 L341 328 M362 40 L359 46 L362 76 L364 124 L364 262 L362 304 L357 322 M127 46 L122 154 L122 244 L125 304 L129 316 M139 46 L136 106 L135 232 L137 298 L143 322 M370 46 L374 76 L377 136 L377 262 L376 292 L371 316 M383 46 L390 136 L391 226 L389 286 L386 304 L381 316 M115 52 L109 148 L109 250 L112 298 L119 316 M102 58 L96 154 L96 256 L100 292 M395 58 L401 112 L404 178 L404 238 L402 280 L396 304 M98 64 L94 76 L89 118 L85 190 M402 64 L405 70 L410 106 L415 178 L415 238 L413 262 L406 292" fill="none" stroke="#6a767e" stroke-width=".8" vector-effect="non-scaling-stroke"/></symbol></defs>
+    <text x="20" y="-14" class="f-mu" font-size="13" font-weight="700">옆에서 본 모습: baseline이 칸막이를 가로지를 때</text>
+    <rect x="40" y="130" width="420" height="110" class="f-bg"/>
+    <g class="f-mu"><rect x="34" y="130" width="6" height="110"/><rect x="247" y="130" width="6" height="110"/><rect x="460" y="130" width="6" height="110"/></g>
+    <path d="M28 240 H472" class="s-fg" stroke-width="2"/>
+    <text x="120" y="190" text-anchor="middle" class="f-mu" font-size="12">칸 A</text><text x="380" y="190" text-anchor="middle" class="f-mu" font-size="12">칸 B</text>
+    <path d="M253 130 L277.06 240 L253 240 Z" class="f-wm" opacity=".65"/>
+    <path d="M247 130 L222.94 240 L247 240 Z" class="f-ac" opacity=".65"/>
+    <path d="M232 34 L277.06 240 M268 34 L222.94 240" class="s-mu" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <g transform="translate(232 34) rotate(0.51) scale(0.1065) translate(-78 -282)"><use href="#zkbtop1" width="515" height="379"/></g><g stroke-width="1.1" stroke-dasharray="1.6 1.28"><circle cx="232" cy="34" r="3.52" class="f-wm s-wm" fill-opacity=".35"/><circle cx="268" cy="34" r="3.2" class="f-ac s-ac" fill-opacity=".35"/></g>
+    <text x="200" y="30" text-anchor="end" class="f-wm" font-size="12" font-weight="700">프로젝터</text>
+    <text x="300" y="30" class="f-ac" font-size="12" font-weight="700">카메라</text>
+    <path d="M232 62 H268 M232 57 v10 M268 57 v10" class="s-fg" stroke-width="1.2"/>
+    <text x="250" y="80" text-anchor="middle" class="f-fg" font-size="11">← baseline →</text>
+    <path d="M500 34 V130 M494 34 h12 M494 130 h12" class="s-mu" stroke-width="1.2"/><text x="512" y="86" class="f-mu" font-size="12">칸 위까지 거리</text>
+    <path d="M500 130 V240 M494 240 h12" class="s-mu" stroke-width="1.2"/><text x="512" y="190" class="f-mu" font-size="12">칸 깊이</text>
+    <path d="M228 236 L176 266" class="s-ac" stroke-width="1.2"/><text x="172" y="280" text-anchor="end" class="f-ac" font-size="12" font-weight="700">카메라가 못 보는 곳</text>
+    <path d="M272 236 L324 266" class="s-wm" stroke-width="1.2"/><text x="328" y="280" class="f-wm" font-size="12" font-weight="700">프로젝터 패턴이 안 닿는 곳</text>
+    <text x="512" y="232" class="f-fg" font-size="12" font-weight="700">가림 폭 ≈</text>
+    <text x="512" y="252" class="f-fg" font-size="12">칸 깊이 × (baseline ÷ 2)</text>
+    <text x="512" y="272" class="f-fg" font-size="12">÷ 칸 위까지 거리</text>
+  </svg>
+  </div>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 210" role="img" aria-label="위에서 본 모습. 두 칸이면 baseline을 칸막이와 나란히 두어 가림을 거의 없앨 수 있고, 세 칸 이상이면 피할 수 없다.">
+    <text x="185" y="18" text-anchor="middle" class="f-mu" font-size="13" font-weight="700">위에서: 2칸</text>
+    <rect x="70" y="32" width="110" height="140" rx="4" class="f-bg s-mu" stroke-width="1.5"/><rect x="190" y="32" width="110" height="140" rx="4" class="f-bg s-mu" stroke-width="1.5"/>
+    <rect x="180" y="32" width="10" height="140" class="f-mu"/>
+    <g class="zbody"><rect x="173.4" y="79.4" width="3.6" height="2" rx="1" fill="#4b565d"/><rect x="173.4" y="101" width="3.6" height="2" rx="1" fill="#4b565d"/><rect x="173.4" y="122.6" width="3.6" height="2" rx="1" fill="#4b565d"/><rect x="176" y="72" width="18" height="60" rx="5.8" fill="#3a434a" stroke="#66737b" stroke-width="1.2"/></g><g stroke-width="1.2" stroke-dasharray="2 1.8"><circle cx="185" cy="84" r="4.8" class="f-wm s-wm" fill-opacity=".3"/><circle cx="185" cy="120" r="4.8" class="f-ac s-ac" fill-opacity=".3"/></g>
+    <text x="185" y="192" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">baseline을 칸막이와 나란히 → 가림 거의 없음</text>
+
+    <text x="535" y="18" text-anchor="middle" class="f-mu" font-size="13" font-weight="700">위에서: 3칸 이상</text>
+    <rect x="420" y="32" width="110" height="65" rx="4" class="f-bg s-mu" stroke-width="1.5"/><rect x="540" y="32" width="110" height="65" rx="4" class="f-bg s-mu" stroke-width="1.5"/>
+    <rect x="420" y="107" width="110" height="65" rx="4" class="f-bg s-mu" stroke-width="1.5"/><rect x="540" y="107" width="110" height="65" rx="4" class="f-bg s-mu" stroke-width="1.5"/>
+    <rect x="530" y="32" width="10" height="140" class="f-mu"/><rect x="420" y="97" width="230" height="10" class="f-mu"/>
+    <g class="zbody"><rect x="523.4" y="79.4" width="3.6" height="2" rx="1" fill="#4b565d"/><rect x="523.4" y="101" width="3.6" height="2" rx="1" fill="#4b565d"/><rect x="523.4" y="122.6" width="3.6" height="2" rx="1" fill="#4b565d"/><rect x="526" y="72" width="18" height="60" rx="5.8" fill="#3a434a" stroke="#66737b" stroke-width="1.2"/></g><g stroke-width="1.2" stroke-dasharray="2 1.8"><circle cx="535" cy="84" r="4.8" class="f-wm s-wm" fill-opacity=".3"/><circle cx="535" cy="120" r="4.8" class="f-ac s-ac" fill-opacity=".3"/></g>
+    <text x="535" y="192" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">어느 방향으로 두어도 가림이 생김</text>
+  </svg>
+  </div>
+  <div class="ex">
+    <div><b>Zivid 2+ (baseline 110 mm)</b><dl><dt>깊이 200 · 거리 500 mm</dt><dd>약 22.0 mm</dd><dt>깊이 330 · 거리 1000 mm</dt><dd>약 18.2 mm</dd></dl></div>
+    <div><b>Zivid 3 XL250 (baseline 250 mm)</b><dl><dt>깊이 425 · 거리 1000 mm</dt><dd>약 53.1 mm</dd></dl></div>
+  </div>
+</section>
+
+<span class="part">설치</span>
+
+<!-- 6. 마운트 -->
+<section aria-labelledby="s6">
+  <div class="step ins"><span class="n">6</span><h2 id="s6">카메라 고정하기 · 설치 위치</h2></div>
+  <p class="say">카메라 <b>바닥면</b> 가운데에 체결부가 있습니다. 모델을 골라 보세요.</p>
+  <div class="tabs" role="tablist" aria-label="모델 선택">
+    <button role="tab" id="t-z3" aria-controls="p-z3" aria-selected="true">Zivid 3</button>
+    <button role="tab" id="t-z2p" aria-controls="p-z2p" aria-selected="false" tabindex="-1">Zivid 2+</button>
+    <button role="tab" id="t-z2" aria-controls="p-z2" aria-selected="false" tabindex="-1">Zivid 2</button>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-z3" aria-labelledby="t-z3">
+    <div class="panel scroll">
+    <svg viewBox="0 -18 720 318" role="img" aria-label="Zivid 3 바닥면. 가운데 판에 M5 구멍 3개(위 2개는 50 mm 간격, 아래 1개), 가운데 UNC 1/4-20 구멍, 아래쪽 양옆에 Ø5 위치 구멍과 Ø5×1 긴 맞춤 구멍.">
+      <text x="20" y="-2" class="f-mu" font-size="13" font-weight="700">Zivid 3 바닥면 (KB 도면 기준, 비율 근사)</text>
+      <path d="M140 72 Q140 58 158 58 L250 58 Q285 46 320 46 L400 46 Q435 46 470 58 L562 58 Q580 58 580 72 L580 228 Q580 242 562 242 L470 242 Q435 254 400 254 L320 254 Q285 254 250 242 L158 242 Q140 242 140 228 Z" fill="#22292f" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="252" y="86" width="216" height="128" rx="16" fill="#3b464f"/>
+      <circle cx="360" cy="150" r="43" fill="none" class="s-ln" stroke-width="1" stroke-dasharray="3 3"/>
+      <g fill="#11161a" class="s-wm" stroke-width="2"><circle cx="325" cy="125" r="5"/><circle cx="395" cy="125" r="5"/><circle cx="360" cy="193" r="5"/></g>
+      <circle cx="360" cy="150" r="6" fill="#11161a" class="s-ac" stroke-width="2"/>
+      <circle cx="394" cy="192" r="3.5" fill="#11161a" stroke="#e6eef3" stroke-width="1.5"/>
+      <rect x="321" y="188.5" width="10" height="7" rx="3.5" fill="#11161a" stroke="#e6eef3" stroke-width="1.5"/>
+      <path d="M325 104 H395 M325 99 v10 M395 99 v10" stroke="#e6eef3" stroke-width="1.2"/>
+      <text x="360" y="98" text-anchor="middle" font-size="11" fill="#e6eef3">50 mm</text>
+      <path d="M325 120 L250 36" class="s-wm" stroke-width="1.2"/><text x="246" y="36" text-anchor="end" class="f-wm" font-size="12" font-weight="700">M5 × 3 (깊이 9)</text>
+      <path d="M365 146 L470 36" class="s-ac" stroke-width="1.2"/><text x="474" y="36" class="f-ac" font-size="12" font-weight="700">UNC 1/4"-20 (삼각대 · Quick Mount)</text>
+      <path d="M396 196 L470 274" class="s-fg" stroke-width="1.2"/><text x="474" y="282" class="f-fg" font-size="12" font-weight="700">Ø5 위치 구멍</text>
+      <path d="M324 196 L250 274" class="s-fg" stroke-width="1.2"/><text x="246" y="282" text-anchor="end" class="f-fg" font-size="12" font-weight="700">Ø5×1 긴 맞춤 구멍</text>
+    </svg>
+    </div>
+    <div class="ex">
+      <div><b>크기</b><dl><dt>가로 × 깊이 × 높이</dt><dd>336 × 130.7 × 70 mm</dd></dl></div>
+      <div><b>체결부</b><dl><dt>M5</dt><dd>3개, 깊이 9 mm, 볼트원(BCD) 61.76&nbsp;mm</dd><dt>삼각대</dt><dd>UNC 1/4"-20 (깊이 8 mm)</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-z2p" aria-labelledby="t-z2p" hidden>
+    <div class="panel scroll">
+    <svg viewBox="0 -18 720 318" role="img" aria-label="Zivid 2+ 바닥면. 사각 판에 M5 구멍 3개(위 2개 50 mm 간격, 아래 가운데 1개), 아래쪽 양옆에 Ø5×1 긴 맞춤 구멍과 Ø5 위치 구멍. 삼각대 구멍 없음.">
+      <text x="20" y="-2" class="f-mu" font-size="13" font-weight="700">Zivid 2+ 바닥면 (KB 도면 기준, 비율 근사)</text>
+      <use href="#z2bottom"/>
+    </svg>
+    </div>
+    <div class="ex">
+      <div><b>크기</b><dl><dt>가로 × 깊이 × 높이</dt><dd>169 × 124 × 56 mm</dd></dl></div>
+      <div><b>체결부</b><dl><dt>M5</dt><dd>3개, 깊이 7 mm</dd><dt>삼각대</dt><dd>없음 → Tripod Adapter</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="tabpanel" role="tabpanel" id="p-z2" aria-labelledby="t-z2" hidden>
+    <div class="panel scroll">
+    <svg viewBox="0 -18 720 318" role="img" aria-label="Zivid 2 바닥면. Zivid 2+와 같은 체결 패턴: M5 구멍 3개, Ø5×1 긴 맞춤 구멍, Ø5 위치 구멍. 삼각대 구멍 없음.">
+      <text x="20" y="-2" class="f-mu" font-size="13" font-weight="700">Zivid 2 바닥면 (KB 도면 기준, 비율 근사)</text>
+      <use href="#z2bottom"/>
+    </svg>
+    </div>
+    <div class="ex">
+      <div><b>크기</b><dl><dt>가로 × 깊이 × 높이</dt><dd>169 × 122 × 56 mm</dd></dl></div>
+      <div><b>체결부</b><dl><dt>M5</dt><dd>3개, 깊이 7 mm (2+와 같은 도면)</dd><dt>삼각대</dt><dd>없음 → Tripod Adapter</dd></dl></div>
+    </div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="z2bottom">
+        <path d="M228 60 Q228 46 244 44 Q300 38 360 38 Q420 38 476 44 Q492 46 492 60 L492 240 Q492 254 476 256 Q420 262 360 262 Q300 262 244 256 Q228 254 228 240 Z" fill="#22292f" stroke="var(--line)" stroke-width="1.5"/>
+        <rect x="258" y="262" width="20" height="10" rx="2" fill="#22292f" stroke="var(--line)"/><rect x="442" y="262" width="20" height="10" rx="2" fill="#22292f" stroke="var(--line)"/>
+        <rect x="282" y="84" width="156" height="140" rx="16" fill="#3b464f"/>
+        <rect x="298" y="98" width="124" height="110" rx="10" fill="none" stroke="#5b6873" stroke-width="1.2"/>
+        <g fill="#11161a" class="s-wm" stroke-width="2"><circle cx="320" cy="112" r="5"/><circle cx="400" cy="112" r="5"/><circle cx="360" cy="192" r="5"/></g>
+        <rect x="315" y="186.5" width="10" height="7" rx="3.5" fill="#11161a" stroke="#e6eef3" stroke-width="1.5"/>
+        <circle cx="400" cy="190" r="3.5" fill="#11161a" stroke="#e6eef3" stroke-width="1.5"/>
+        <path d="M320 92 H400 M320 87 v10 M400 87 v10" stroke="#e6eef3" stroke-width="1.2"/>
+        <text x="360" y="86" text-anchor="middle" font-size="11" fill="#e6eef3">50 mm</text>
+        <path d="M440 112 H452 M440 192 H452 M448 112 V192" stroke="#e6eef3" stroke-width="1.2"/>
+        <text x="456" y="156" font-size="11" fill="#e6eef3">50 mm</text>
+        <path d="M320 107 L250 36" class="s-wm" stroke-width="1.2"/><text x="246" y="36" text-anchor="end" class="f-wm" font-size="12" font-weight="700">M5 × 3 (깊이 7)</text>
+        <path d="M403 193 L470 282" class="s-fg" stroke-width="1.2"/><text x="474" y="290" class="f-fg" font-size="12" font-weight="700">Ø5 위치 구멍</text>
+        <path d="M317 193 L250 282" class="s-fg" stroke-width="1.2"/><text x="246" y="290" text-anchor="end" class="f-fg" font-size="12" font-weight="700">Ø5×1 긴 맞춤 구멍</text>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="cards">
+    <div class="card"><span class="pill w">모든 모델 공통</span><p>M5 구멍 3개 + Ø5 위치 구멍 + Ø5×1 긴 맞춤 구멍. 위 두 M5 구멍은 50 mm 간격입니다.</p></div>
+    <div class="card"><span class="pill w">볼트와 설치면</span><p>스테인리스(A2 · A4) 육각 렌치 볼트(DIN 912 / ISO 4762 또는 ISO 14579). 설치면 평탄도 ±0.05 mm 이상.</p></div>
+  </div>
+
+  <h3 class="sub">어디에서, 어떤 각도로</h3>
+  <p class="note">Zivid 카메라는 프로젝터와 2D 센서가 한 몸체에 들어 있습니다. 아래 그림의 카메라는 그 몸체 하나입니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 306" role="img" aria-label="왼쪽: 장면 바로 위 설치가 가장 일반적이고 권장. 오른쪽: 빈 피킹을 위에서 본 모습. 카메라를 빈 뒤쪽 꼭짓점 위에 두고 FOV 경계를 가까운 두 벽과 나란히 맞춘다.">
+    <text x="160" y="20" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">① 장면 바로 위 (권장, 옆에서)</text>
+    
+    <path d="M147 48 L56 190 L244 190 Z" class="f-wm" fill-opacity=".16"/>
+    <path d="M173 48 L76 190 L264 190 Z" class="f-ac" fill-opacity=".12"/>
+    <path d="M173 48 L76 190 M173 48 L264 190" class="s-ac" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <path d="M40 190 H280" class="s-fg" stroke-width="2"/><rect x="128" y="170" width="64" height="20" class="f-ac" opacity=".55"/>
+    <g transform="translate(147 48) rotate(0.51) scale(0.0769) translate(-78 -282)"><use href="#zkbtop1" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.25 1.0"><circle cx="147" cy="48" r="2.75" class="f-wm s-wm" fill-opacity=".35"/><circle cx="173" cy="48" r="2.5" class="f-ac s-ac" fill-opacity=".35"/></g>
+    <text x="160" y="232" text-anchor="middle" class="f-fg" font-size="12">가장 일반적이고 권장</text>
+    <text x="160" y="250" text-anchor="middle" class="f-mu" font-size="11">투명 물체, 어둡고 반짝이는 면에 특히 유리</text>
+    <text x="160" y="266" text-anchor="middle" class="f-mu" font-size="11">(카메라로 돌아오는 빛이 최대)</text>
+
+    <text x="545" y="20" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">② 빈 피킹 (위에서)</text>
+    <path d="M652 172 L418 172 L418 48 L652 48 Z" class="f-ac" opacity=".16"/>
+    <rect x="410" y="40" width="250" height="140" rx="3" fill="none" class="s-mu" stroke-width="5"/>
+    <path d="M652 172 L418 172" class="s-wm" stroke-width="4"/>
+    <path d="M652 172 L652 48" class="s-wm" stroke-width="4"/>
+    <g class="zbody"><rect x="623.5" y="183" width="2.3" height="4" rx="1" fill="#4b565d"/><rect x="650.9" y="183" width="2.3" height="4" rx="1" fill="#4b565d"/><rect x="678.2" y="183" width="2.3" height="4" rx="1" fill="#4b565d"/><rect x="614" y="186" width="76" height="20" rx="6.4" fill="#3a434a" stroke="#66737b" stroke-width="1.2"/><path d="M620.4 187.6 H683.6" stroke="#56636b" stroke-width="1"/></g>
+    <text x="535" y="160" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">FOV 경계 ∥ 뒤쪽 벽</text>
+    <text x="642" y="110" text-anchor="end" class="f-wm" font-size="12" font-weight="700">FOV 경계 ∥ 옆 벽</text>
+    <text x="470" y="80" class="f-ac" font-size="11" font-weight="700">FOV</text>
+    <text x="545" y="232" text-anchor="middle" class="f-fg" font-size="12">카메라를 빈 뒤쪽 꼭짓점(또는 가장자리) 위에 두고</text>
+    <text x="545" y="250" text-anchor="middle" class="f-fg" font-size="12">빈 중앙을 보게 기울임</text>
+    <text x="545" y="268" text-anchor="middle" class="f-mu" font-size="11">FOV 경계가 가까운 두 벽과 나란하면 빛이 그 벽에 닿지 않아</text>
+    <text x="545" y="284" text-anchor="middle" class="f-mu" font-size="11">벽에서 튀는 상호 반사가 줄어듦</text>
+  </svg>
+  </div>
+
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 270" role="img" aria-label="③ 반사가 아주 강한 평면. 왼쪽 실패 예: 카메라가 평면 바로 위에 있으면 프로젝터 빛이 평면에서 카메라로 곧장 반사되어 하이라이트가 생긴다. 오른쪽 좋은 예: 살짝 기울이면 반사광이 카메라 밖으로 나간다.">
+    <text x="360" y="20" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">③ 반사가 아주 강한 평면 (옆에서)</text>
+    <!-- ✕ -->
+    <path d="M185 54 L124 200 L276 200 Z" class="f-ac" fill-opacity=".10"/><path d="M185 54 L124 200 M185 54 L276 200" class="s-ac" stroke-width="1.2" stroke-dasharray="5 4"/>
+    
+    <path d="M40 210 H300" class="s-fg" stroke-width="2"/><rect x="50" y="200" width="240" height="10" class="f-ac" opacity=".6"/>
+    <path d="M155 56 L170 198" class="s-wm" stroke-width="2.5"/><path d="M163.98 188.58 L170 198 L173.92 187.53" class="s-wm" stroke-width="2.5" fill="none"/>
+    <path d="M170 198 L185 58" class="s-wm" stroke-width="2.5"/><path d="M188.91 68.48 L185 58 L178.96 67.41" class="s-wm" stroke-width="2.5" fill="none"/>
+    <ellipse cx="171" cy="201" rx="22" ry="5" fill="#ffffff" opacity=".95"/>
+    <path d="M262 104 l22 22 M284 104 l-22 22" class="s-wm" stroke-width="4" stroke-linecap="round"/>
+    <text x="170" y="238" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">✕ 반짝이는 평면 바로 위</text>
+    <text x="170" y="256" text-anchor="middle" class="f-mu" font-size="11">프로젝터 빛이 카메라로 곧장 반사 → 하이라이트(포화)</text>
+    <g transform="translate(155 54) rotate(0.51) scale(0.0888) translate(-78 -282)"><use href="#zkbtop1" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.4 1.12"><circle cx="155" cy="54" r="3.08" class="f-wm s-wm" fill-opacity=".35"/><circle cx="185" cy="54" r="2.8" class="f-ac s-ac" fill-opacity=".35"/></g>
+    <!-- ○ -->
+    <path d="M548 50 L525 200 L660 200 Z" class="f-ac" fill-opacity=".10"/><path d="M548 50 L525 200 M548 50 L660 200" class="s-ac" stroke-width="1.2" stroke-dasharray="5 4"/>
+    
+    <path d="M420 210 H700" class="s-fg" stroke-width="2"/><rect x="430" y="200" width="260" height="10" class="f-ac" opacity=".6"/>
+    <path d="M519.02 57.77 L578 198" class="s-wm" stroke-width="2.5"/><path d="M569.51 190.72 L578 198 L578.73 186.84" class="s-wm" stroke-width="2.5" fill="none"/>
+    <path d="M578 198 L645.92 36.5" class="s-wm" stroke-width="2.5"/><path d="M646.65 47.66 L645.92 36.5 L637.44 43.78" class="s-wm" stroke-width="2.5" fill="none"/>
+    <g transform="translate(519.02 57.77) rotate(-14.5) scale(0.0888) translate(-78 -282)"><use href="#zkbtop1" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.4 1.12"><circle cx="519.02" cy="57.77" r="3.08" class="f-wm s-wm" fill-opacity=".35"/><circle cx="548" cy="50" r="2.8" class="f-ac s-ac" fill-opacity=".35"/></g>
+    <text x="646" y="132" class="f-wm" font-size="11" font-weight="700">반사광</text><text x="646" y="148" class="f-wm" font-size="11" font-weight="700">카메라 밖으로</text>
+    <path d="M440 120 l10 12 20 -26" class="s-ac" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="560" y="238" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">○ 살짝 기울임</text>
+    <text x="560" y="256" text-anchor="middle" class="f-mu" font-size="11">반사광이 시야 밖으로 나감 (점선 = 카메라 시야)</text>
+  </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="pill w">반사 줄이는 법</span><ul><li>반짝이는 평면: 카메라를 살짝 기울여 반사광을 시야 밖으로</li><li>천장 스포트라이트 같은 외부 조명의 반사도 같은 원리: 필요 없으면 끄거나 옮기고, 아니면 카메라를 조금 옮기거나 기울이기</li><li>확산광으로 바꾸는 것도 도움</li></ul></div>
+    <div class="card"><span class="pill w">알아둘 점</span><p>카메라 안의 2D 카메라와 프로젝터는 몸체 중심축에서 <b>각각 조금씩 기울어져</b> 있습니다.</p><p>그래서 <b>몸체를 장면과 수직으로 단다고 2D 카메라가 장면을 수직으로 보는 것은 아닙니다</b>. 정확히 수직으로 봐야 한다면 KB Positioning Correctly의 모델별 그림에서 각도를 확인해 그만큼 보정합니다.</p></div>
+    <div class="card"><span class="pill w">설치 주의사항</span><ul><li><b>캡처 중에는 완전히 정지.</b> 캡처와 캡처 사이에는 움직여도 됩니다(로봇 장착 가능).</li><li><b>통풍 공간 확보.</b> 능동 · 수동 냉각을 함께 쓰므로 주변에 여유를 두고, 앞 · 뒤 통풍구를 막지 않습니다.</li><li><b>고전압 장비 옆에 설치하지 않기.</b> 카메라와 케이블 모두 해당합니다.</li><li><b>카메라 케이블과 AC 전원선 분리.</b> 같은 덕트 · 배관으로 지나가지 않게 합니다.</li><li><b>동작 온도</b>는 모델별 데이터시트에서 확인합니다.</li></ul></div>
+    <div class="card"><span class="pill w">로봇에 달 때</span><ul><li><b>위치: 로봇 손목에 가깝게, 그리퍼에서 멀게.</b> 끝단에 가까울수록 흔들림을 더 크게 받습니다. Zivid On-Arm Mount를 쓰면 됩니다.</li><li><b>나사가 풀리지 않게.</b> Loctite(나사 고정제)와 Nord-Lock 와셔를 씁니다. 마운트가 조금만 틀어져도 핸드-아이 캘리브레이션이 어긋납니다. 일반 평와셔로는 진동을 못 막습니다.</li><li><b>연삭 · 샌딩처럼 진동이 큰 작업</b>이면 고무 가스켓 같은 방진 마운트를 더합니다.</li><li><b>케이블이 얽히지 않게.</b> 케이블 관리 장치(CMS, 예: Igus)로 로봇 팔을 따라 정리합니다.</li><li><b>커넥터가 당기지 않게.</b> 카메라 쪽과 PC 쪽 모두 strain relief(케이블 고정 클램프)로 케이블을 잡아, 케이블이 당겨져도 힘이 커넥터가 아닌 클램프로 가게 합니다. 케이블은 약간 여유 있게 둡니다.</li><li><b>데이터는 Zivid 이더넷 케이블로.</b> 로봇 내부 배선은 대부분 CAT-6A 규격이 아니라서 카메라의 고속 데이터를 감당하지 못할 수 있습니다.</li></ul></div>
+  </div>
+</section>
+
+<!-- 7. 연결 -->
+<section aria-labelledby="s7">
+  <div class="step ins"><span class="n">7</span><h2 id="s7">전원·케이블 연결하기</h2></div>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 256" role="img" aria-label="왼쪽 위 콘센트와 AC/DC 어댑터 24 V 5 A에서 M12-5 전원선이, 왼쪽 아래 PC의 10 GbE 카드에서 CAT-6A 이더넷선이 오른쪽 Zivid 카메라로 연결된다.">
+    <rect x="14" y="20" width="30" height="44" rx="5" class="f-ln"/><circle cx="24" cy="42" r="3" class="f-fg"/><circle cx="34" cy="42" r="3" class="f-fg"/>
+    <path d="M44 42 H70" class="s-fg" stroke-width="3"/>
+    <rect x="70" y="18" width="150" height="48" rx="8" class="f-sf s-fg" stroke-width="1.5"/>
+    <text x="145" y="38" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">AC/DC 어댑터</text>
+    <text x="145" y="56" text-anchor="middle" class="f-mu" font-size="11">24 V · 5 A (동봉품 사용)</text>
+    <rect x="40" y="120" width="180" height="84" rx="8" class="f-sf s-fg" stroke-width="1.5"/>
+    <text x="130" y="144" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">PC</text>
+    <text x="130" y="166" text-anchor="middle" class="f-mu" font-size="11">10 GbE 네트워크 카드 (PCIe)</text>
+    <text x="130" y="184" text-anchor="middle" class="f-mu" font-size="11">NVIDIA GPU</text>
+    <path d="M220 42 H440 C500 42 500 75.9 549.5 75.9" class="s-wm" stroke-width="3" fill="none"/>
+    <path d="M220 162 H440 C500 162 500 141.9 549.5 141.9" class="s-ac" stroke-width="3" fill="none"/>
+    <text x="330" y="34" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">전원 · M12-5</text>
+    <text x="330" y="182" text-anchor="middle" class="f-ac" font-size="12" font-weight="700">이더넷 · M12X · CAT-6A</text>
+    <!-- Zivid 2+ 위에서 본 윤곽을 반시계 90° 회전(렌즈 쪽 = 오른쪽, 뒷면 = 왼쪽). 뒷면 커넥터: 2D 카메라 쪽 = M12-5 전원, 프로젝터 쪽 = M12X 이더넷 (KB Connectivity and Power Supply 뒷면 사진) --><g transform="translate(590 108) rotate(-90) scale(0.2) translate(-257.5 -189.5)"><use href="#zkbtop1" width="515" height="379"/></g>
+    <circle cx="553.5" cy="75.9" r="5" class="f-wm"/><circle cx="553.5" cy="141.9" r="5" class="f-ac"/>
+    <text x="590" y="180" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">Zivid 2+</text><text x="590" y="196" text-anchor="middle" class="f-mu" font-size="11">위에서 본 모습</text>
+    <g font-size="13" font-weight="700" text-anchor="middle">
+      <circle cx="490" cy="60" r="11" class="f-wm"/><text x="490" y="65" class="f-sf">1</text>
+      <circle cx="490" cy="158" r="11" class="f-ac"/><text x="490" y="163" class="f-sf">2</text>
+      <circle cx="29" cy="82" r="11" class="f-fg"/><text x="29" y="87" class="f-sf">3</text>
+    </g>
+    <text x="360" y="224" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">① 카메라에 전원 → ② 카메라와 PC를 이더넷으로 → ③ 어댑터를 콘센트에</text>
+    <text x="360" y="248" text-anchor="middle" class="f-mu" font-size="12">분리는 반대 순서(콘센트 먼저). M12 너트는 끝까지 조여야 IP 등급이 유지됩니다.</text>
+  </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="pill">케이블 길이</span><ul>
+      <li>Zivid CAT-6A: 5 · 10 · 25 m, 3 m 연장선(90° M12)</li>
+      <li>조합: 최대 28 m (25 m + 3 m)</li>
+      <li>더 길면 스위치 + CAT-6A 최대 100 m</li>
+      <li>암-암 같은 수동 연장 커넥터는 쓰지 않기</li>
+    </ul></div>
+    <div class="card"><span class="pill">LED 3개</span><p>Power, Ethernet Link, Speed. Speed LED는 바로 옆 장비와의 링크 속도를 보여줍니다(이미지 전송 속도가 아님).</p></div>
+  </div>
+</section>
+
+<!-- 8. PC -->
+<section aria-labelledby="s8">
+  <div class="step ins"><span class="n">8</span><h2 id="s8">PC 사양 고르기</h2></div>
+  <p class="say">PC 성능은 두 가지가 가릅니다. <b>GPU</b>는 처리 속도, <b>이더넷(NIC)</b>은 전송 속도입니다.</p>
+
+  <h3 class="sub">돈 쓰는 순서</h3>
+  <ol class="buy">
+    <li><span class="bn">1</span><div><b>전용 GPU</b><span>RTX 2000 Ada급이면 충분</span></div></li>
+    <li><span class="bn">2</span><div><b>10G NIC</b><span>GPU가 있다면 다음 투자처</span></div></li>
+    <li><span class="bn">3</span><div><b>GPU 체급 올리기</b><span>RTX 4500 Ada급 → 그다음 CPU · RAM</span></div></li>
+  </ol>
+  <div class="card gf"><span class="pill">GeForce로 고른다면 (RTX 2000 Ada와 같은 급)</span>
+    <ul>
+      <li><b>GeForce RTX 4060</b> (8 GB) · RTX 2000 Ada와 같은 세대 · 같은 계열 칩. 가장 무난한&nbsp;선택</li>
+      <li><b>GeForce RTX 3060</b> (12 GB) · 한 세대 전이지만 비슷한 체급, 메모리 여유</li>
+    </ul>
+    <p class="note">KB 추천 목록에는 GeForce가 없어 교육용 추천(추정)입니다. KB System Requirements의 기준은 "NVIDIA GPU, 메모리 3 GB 이상, GeForce GTX 1060 이상"입니다. 산업용 IPC에서는 그래픽카드 슬롯 · 전원 · 크기가 맞는지 먼저 확인하세요.</p>
+  </div>
+  <div class="two">
+    <div class="card"><span class="pill">KB 근거 ①</span><p>"A dedicated GPU provides better performance than a 10 GigE network card." 전용 GPU가 10 GigE보다 효과가 큽니다.</p></div>
+    <div class="card"><span class="pill">KB 근거 ②</span><p>표의 기본 구성(전용 GPU + 10 GigE)에 먼저 쓰고, 예산이 남으면 <b>GPU를 RTX 4500 Ada급으로</b> → CPU i7 → RTX 5000 Ada → i9 → RAM 32 GB 순서. "10 GigE와 전용 GPU 전에 CPU · RAM을 올릴 가치는 없다."</p></div>
+  </div>
+  <p class="note">그래서 C급 GPU를 S급으로 올리기보다 <b>C급 GPU에 10G를 붙이는 쪽이 먼저</b>입니다. Zivid 캡처만 기준으로 한 판단이고, 같은 PC에서 비전 · AI 소프트웨어를 돌리면 달라질 수 있습니다(KB도 같은 단서를 답니다).</p>
+
+  <h3 class="sub">GPU 체급 × NIC 조합</h3>
+  <div class="tbl mx"><table>
+    <thead><tr><th scope="col">GPU 체급</th><th scope="col">10G</th><th scope="col">5G</th><th scope="col">2.5G</th><th scope="col">1G</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A · S급<small>RTX 4500 / 5000 Ada · RTX 5070–5080</small></th><td class="c-star">★ High-End 최상</td><td class="c-meh">아깝다</td><td class="c-meh">High-End · 아깝다</td><td class="c-no">Mid&nbsp;·&nbsp;낭비</td></tr>
+      <tr><th scope="row">B급<small>RTX 4000 Ada · 4000 SFF Ada · RTX 5060</small></th><td class="c-star">★ High-End 표준</td><td class="c-ok">○</td><td class="c-ok">○ High-End&nbsp;하한</td><td class="c-mid">△ Mid</td></tr>
+      <tr><th scope="row">C급<small>RTX 2000 Ada · RTX 4060</small></th><td class="c-star">★ 가성비 High-End</td><td class="c-ok">○</td><td class="c-ok">○ High-End</td><td class="c-mid">△ Mid</td></tr>
+      <tr><th scope="row">전용 GPU 없음<small>Intel 내장 GPU</small></th><td class="c-mid">△ Mid</td><td class="c-mid">△</td><td class="c-no">Low</td><td class="c-no">Low</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="legend-s">
+    <li><b>위로 갈수록 빠름</b> · ★ 추천 조합</li>
+    <li><b>High · Mid · Low</b>는 KB 등급표(GPU 유무 × 10G · 2.5G · 1G)를 따른 것</li>
+    <li><b>A · B · C급</b> 구분, <b>5G 칸</b>, <b>"아깝다"</b>는 교육용 정리(추정). 비싼 GPU에 느린 NIC를 붙이면 GPU 성능을 다 못 씁니다. 그럴 바엔 GPU를 한 단계 낮추고 10G를 넣는 편이 낫습니다.</li>
+    <li>"GPU 없음 + 10G"는 "GPU + 1G"와 같은 Mid지만 KB 표 순서상 그보다 아래입니다.</li>
+  </ul>
+
+  <h3 class="sub">상황별 추천</h3>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">상황</th><th scope="col">추천 조합</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">산업용 IPC, 일반 피킹</th><td><b>RTX 2000 Ada + 10G</b> (가성비 High-End)</td></tr>
+      <tr><th scope="row">사이클 타임이 빡빡함</th><td><b>RTX 4000 Ada / SFF + 10G</b></td></tr>
+      <tr><th scope="row">AI 소프트웨어도 같은 PC에서</th><td><b>A · S급 GPU + 10G</b> · GPU 체급은 AI 기준으로</td></tr>
+      <tr><th scope="row">최신 IPC, 온보드 2.5G만</th><td>전용 GPU가 있으면 <b>High-End 하한</b>. 슬롯이 남으면 10G 카드 추가</td></tr>
+      <tr><th scope="row">소형 PC, 슬롯 없음</th><td>내장 GPU + 2.5G / 1G (<b>Low</b>) · 성능 저하를 감수</td></tr>
+      <tr><th scope="row">노트북 데모</th><td><b>Thunderbolt 10G 어댑터</b> · KB 예: QNAP QNA 시리즈 TB3 to 10GbE</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub">NIC 속도별 정리</h3>
+  <div class="nics">
+    <div class="nic best"><b>10G</b><span>풀 성능 기준. 전용 GPU가 있다면 다음 투자처</span></div>
+    <div class="nic"><b>5G · 2.5G</b><span>최신 IPC 온보드에 많음. 10G가 필요하면 애드인 카드 옵션 확인(KB)</span></div>
+    <div class="nic"><b>1G</b><span>동작은 함. Mid / Low 등급. 데모 · 정지 물체 위주 현장에서나</span></div>
+    <div class="nic bad"><b>USB 어댑터</b><span>속도와 관계없이 피하기. 느리고 들쭉날쭉, 간헐적 오류(KB)</span></div>
+    <div class="nic"><b>카메라 여러 대</b><span>카메라마다 포트를 따로. 스위치로 나누면 대역폭 공유(추정)</span></div>
+  </div>
+  <p class="note">KB 안에서도 표현이 다릅니다. System Requirements는 1G · 2.5G · 5G를 모두 "Reduced performance"로, Network Configuration은 5G · 2.5G를 "Good"으로 적습니다.</p>
+
+  <div class="card oneline"><span class="pill">한 줄 정리</span><p>"GPU는 <b>RTX 2000 Ada급이면 충분</b>합니다. 예산이 남으면 <b>10G 네트워크 카드에 먼저</b> 쓰세요. GPU를 더 좋은 것으로 바꾸는 건 그다음이고, 같은 PC에서 돌릴 AI 소프트웨어가 더 높은 사양을 요구할 때 하면 됩니다."</p></div>
+
+  <details class="more"><summary>GPU 종류 · 지원 OS · 산업용 PC 브랜드 (참고)</summary>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">GPU</th><th scope="col">지원</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">NVIDIA</th><td><b>권장</b> · CUDA (CUDA 12 이상 지원 드라이버)</td></tr>
+        <tr><th scope="row">Intel 내장</th><td><b>지원</b> · OpenCL · UHD 630 / 750 / 770</td></tr>
+        <tr><th scope="row">NVIDIA Jetson</th><td><b>지원</b> · Orin, Thor</td></tr>
+        <tr><th scope="row">AMD</th><td><b>지원 종료</b></td></tr>
+      </tbody>
+    </table></div>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col">OS (SDK 2.19)</th><th scope="col">버전</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows</th><td>10 / 11</td></tr>
+        <tr><th scope="row">Ubuntu</th><td>20.04 · 22.04 · 24.04 · 26.04 <small>(20.04 지원 종료 예고)</small></td></tr>
+        <tr><th scope="row">Jetson</th><td>Jetson Linux 36 (Ubuntu 22.04) · 39 (Ubuntu 24.04)</td></tr>
+      </tbody>
+    </table></div>
+    <p>모든 등급 공통 기본: Intel i5, 16 GB RAM. KB에 나온 산업용 PC 브랜드: Advantech, ADLINK, OnLogic, Vecow, Siemens</p>
+  </details>
+</section>
+
+<section aria-labelledby="q">
+  <h2 id="q">끝나면 할 수 있어야 해요</h2>
+  <div class="quiz">
+    <details><summary>물체가 1.2 m 거리, 보고 싶은 폭은 약 1 m. 어떤 모델부터 볼까요?</summary><p>1200 mm가 최적 거리 안에 드는 모델은 L100 · LR110(800–1400 mm)과 MR130(1000–1600 mm)입니다. 초점 거리 FOV를 보면 L100 · LR110이 약 1 m 폭입니다. 마지막으로 FOV Calculator에 1200 mm를 넣어 확인합니다.</p></details>
+    <details><summary>빈 벽 옆이 비어 보이는 이유는?</summary><p>baseline 때문에 벽 옆에 프로젝터 그림자나 카메라 사각이 생깁니다(occlusion). 두 칸이면 칸막이 위에 카메라를 두고 baseline을 칸막이와 나란히 하면 거의 없앨 수 있습니다.</p></details>
+    <details><summary>작업 범위 전체를 선명하게 보려면?</summary><p>작업 범위 전체가 DoF 안에 들어오게 합니다. 조리개를 조일수록(f 숫자가 클수록) DoF가 넓어집니다.</p></details>
+    <details><summary>예산이 정해져 있다면 어디에 먼저 쓰나요?</summary><p>전용 GPU(RTX 2000 Ada급) → 10G NIC → GPU 체급 순서입니다. KB 원문은 "A dedicated GPU provides better performance than a 10 GigE network card"이고, 둘 다 CPU · RAM 업그레이드보다 먼저입니다.</p></details>
+  </div>
+</section>
+
+<section aria-labelledby="kb">
+  <h3 id="kb">KB 페이지</h3>
+  <ul class="pages">
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/calculate-fov-and-imaging-distance.html">Calculate FOV and Imaging Distance</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/depth-of-focus.html">Depth of Field</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/calculate-occlusions.html">Calculate Occlusion</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/mechanical-installation/mechanical-interface.html">Mechanical Interface</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/mechanical-installation/positioning-correctly.html">Positioning Correctly</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/mechanical-installation/available-mounts.html">Mounting</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/mechanical-considerations-for-robot-mounting.html">Mechanical Considerations for Robot Mounting</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/approved-ethernet-cables.html">Data Cables</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/connectivity-and-power-supply.html">Connectivity and Power Supply</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/network-configuration.html">Network Configuration</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/software-installation/about-gpu.html">About GPU</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/recommended-industrial-pcs.html">Recommended Industrial PCs</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/user-guide/system-requirements.html">System Requirements</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/vision-engine.html">Vision Engine</a></li>
+  </ul>
+</section>
+
+<footer class="nav">
+  <a href="00-how-3d-cameras-see.html">← 0 · 3D 카메라는 무엇을, 어떻게 볼까요?</a>
+  <a href="index.html">교육 과정 · 기초 1 / 10</a>
+  <a href="02-install-and-first-capture.html">다음 → 2 · 설치하고 첫 캡처</a>
+</footer>
+<p class="note">출처: 위 KB 페이지(2026-11-23 확인). OS 표는 2026-12-07 SDK&nbsp;2.19 기준으로 갱신했고, Ubuntu 20.04 지원 종료 예고는 SDK&nbsp;2.19 Changelog 기준입니다. 바닥면 그림은 Zivid 3 도면을 옮긴 근사 그림이고, 배치 · 가림 · 연결 그림은 개념도입니다.</p>
+
+</div>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();sel(n);n.focus();}});
+  });
+})();
+</script>
+
+</body></html>

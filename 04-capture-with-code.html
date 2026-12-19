@@ -1,0 +1,630 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>4 · 코드로 캡처하기</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 교육 과정 4번 — 준비(언어·설치) → 코드 흐름(6단계·YML·File Camera) → 데이터(꺼내기·막히는 곳) */
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
+  --day2:#6a52c7; --day2-soft:#ece8fb;
+  --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,5vw,46px)} h2{font-size:clamp(21px,3.2vw,28px)} h3{font-size:17px}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:18px}
+.lead b{color:var(--fg)}
+header{display:flex;flex-direction:column;gap:8px}
+section{display:flex;flex-direction:column;gap:14px}
+.part{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--line);padding-bottom:6px}
+.step{display:flex;align-items:center;gap:12px}
+.step .n{font-family:var(--f-display);font-weight:700;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.step.ins .n{background:var(--warm)}
+.say{font-size:17px}
+.say b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:640px;width:100%;height:auto}
+svg text{font-family:var(--f-body)}
+.f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
+.f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
+.f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.card b{color:var(--fg)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.w{background:var(--warm-soft);color:var(--warm)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ex div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.ex b{font-family:var(--f-display)}
+.ex span{color:var(--muted)}
+.ex dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}
+.ex dt{color:var(--muted)} .ex dd{margin:0;font-variant-numeric:tabular-nums}
+.name{display:grid;grid-template-columns:1.3fr .8fr .8fr 1fr;gap:10px}
+.name .tok{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.name .big{font-family:var(--f-display);font-size:34px;font-weight:700;line-height:1}
+.name .tok:nth-child(2) .big{color:var(--accent)} .name .tok:nth-child(3) .big{color:var(--day2)} .name .tok:nth-child(4) .big{color:var(--warm)}
+.name .what{font-weight:700;font-size:15px}
+.name p{color:var(--muted);font-size:14px}
+.name p b{color:var(--fg)}
+.tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.tag.ok{background:var(--accent-soft);color:var(--accent)} .tag.inf{background:var(--warm-soft);color:var(--warm)}
+@media (max-width:700px){.name{grid-template-columns:1fr 1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--accent-soft);font-family:var(--f-display)}
+.tbl tbody th{white-space:nowrap}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl td{color:var(--muted)} .tbl td b{color:var(--fg)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tier h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tier h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:500}
+.tier span{color:var(--muted)}
+.tier.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+h3.sub{font-size:19px;margin-top:8px}
+.quiz{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+details p{margin-top:10px;color:var(--muted)}
+.pages{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.pages a{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg)}
+.pages a:hover,.pages a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.note{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--warm);border-color:var(--warm);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabpanel{display:flex;flex-direction:column;gap:12px}
+.tabpanel[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.big-card{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.big-card .pill{font-size:14px;padding:4px 12px}
+.big-card .tbl{border:0}
+.big-card .tbl table{min-width:0}
+details.more p{margin-top:10px;color:var(--muted);font-size:14px}
+details.more .tbl{margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+pre.code{margin:0;background:#1b252d;color:#e6eef3;border-radius:10px;padding:12px 14px;font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-x:auto;white-space:pre}
+pre.code .c{color:#8fa3b1}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--accent-soft);color:var(--fg);padding:1px 5px;border-radius:5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.flow span b{color:var(--accent)}
+.flow i{font-style:normal;color:var(--muted)}
+/* 3번 추가: 단계 목록 · 다이얼 · 필터 카드 · 시간 카드 */
+.f-day2{fill:var(--day2)} .f-day2s{fill:var(--day2-soft)}
+.ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.ol li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px}
+.ol li::before{content:counter(s);font-family:var(--f-display);font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-top:1px}
+.ol li span{color:var(--muted)}
+.ol li b{color:var(--fg)}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.dial h3{font-size:15.5px}
+.dial p{font-size:13.5px;line-height:1.5}
+.dial .up{color:var(--fg)}
+.dial .cost{color:var(--warm)}
+.dial .val{color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:auto;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.dials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.dials{grid-template-columns:1fr}}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.flt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.flt svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px;padding:6px;box-sizing:border-box}
+.flt h3{font-size:15px}
+.flt p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.flt p b{color:var(--fg)}
+.tm{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.tm img{width:180px;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.tm ul{flex:1;min-width:180px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.models{font-family:var(--f-display);font-weight:700;color:var(--muted);font-size:14px}
+.eg{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;margin-left:2px}
+.eg.ph{background:var(--line);color:var(--fg)}
+.eg.st{background:var(--accent-soft);color:var(--accent)}
+.eg.om{background:var(--warm-soft);color:var(--warm)}
+.eg.sg{background:var(--day2-soft);color:var(--day2)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times span{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.times b{color:var(--fg);font-weight:700}
+.tbl.eng td{text-align:center;font-size:15px}
+.tbl.eng td:last-child{text-align:left;font-size:14px}
+.tbl.eng thead th{text-align:center}
+.tbl.eng thead th:first-child,.tbl.eng thead th:last-child{text-align:left}
+.tbl.eng th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tbl.eng td.y{color:var(--accent)}
+.tbl.eng td.n{color:var(--line)}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lang{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.lang b{font-family:var(--f-display);font-size:18px}
+.lang span{font-size:13.5px;color:var(--muted)}
+.lang small{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+.lang.on{border:2px solid var(--accent)} .lang.on b{color:var(--accent)}
+@media (max-width:700px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card.lock{border-color:var(--warm)}
+pre.code{min-width:0;max-width:100%}
+.tbl.trb table{min-width:720px;font-size:13.5px}
+.tbl.trb td{color:var(--muted)}
+.tbl.trb td:first-child{color:var(--fg);font-weight:500;width:34%}
+.tbl.trb td:nth-child(2){width:24%}
+.tbl.trb code{font-size:12px;word-break:normal;overflow-wrap:anywhere}
+.tbl.trb tr.grp th{background:var(--bg);font-family:var(--f-display);font-size:13px;color:var(--accent);letter-spacing:.04em;padding:7px 12px}
+.src{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:1px}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.fixes{grid-template-columns:1fr}}
+.fix{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.fix h4{margin:0;font-family:var(--f-display);font-size:17px;line-height:1.35;color:var(--fg)}
+.fix p{margin:0;font-size:14.5px;line-height:1.55;color:var(--fg);display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
+.fix .tg{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.fix .why{background:var(--warm-soft);color:var(--warm)}
+.fix .how{background:var(--accent-soft);color:var(--accent)}
+.fix p.err{display:block;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-family:var(--f-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.fix code{font-size:12.5px}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap}
+.ltabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.ltabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ltabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lpanel{display:flex;flex-direction:column;gap:10px}
+.lpanel[hidden]{display:none}
+.flow span small{display:block;font-size:11.5px;color:var(--muted)}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.use{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.use b{font-family:var(--f-display);font-size:16px}
+.use span{font-size:14px;color:var(--muted);line-height:1.55}
+@media (max-width:640px){.uses{grid-template-columns:1fr}}
+.toback{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}.toback:hover{text-decoration:underline}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <a class="toback" href="index.html">← 교육 과정 전체 보기</a>
+  <span class="eyebrow">교육 과정 · 기초 4번 · 읽기 + 예제</span>
+  <h1>코드로 캡처하기</h1>
+  <p class="lead">Studio에서 하던 <b>연결 → 설정 → 캡처 → 저장</b>을 코드 몇 줄로 똑같이 합니다.</p>
+  <p class="lead">카메라가 없어도 <b>File Camera</b>로 같은 코드를 연습할 수 있습니다.</p>
+</header>
+
+<span class="part">준비</span>
+
+<!-- 1. 언어 -->
+<section aria-labelledby="s1">
+  <div class="step ins"><span class="n">1</span><h2 id="s1">언어 고르기</h2></div>
+  <p class="say">내가 쓸 언어로 시작합니다. 아래 설치와 코드는 <b>Python · C++ · C#</b> 탭으로 볼 수 있고, 한 곳에서 고르면 페이지 전체가 같이 바뀝니다.</p>
+  <div class="langs">
+    <div class="lang on"><b>Python</b><span>zivid-python · pip로 설치</span><small>샘플: zivid-python-samples</small></div>
+    <div class="lang on"><b>C++</b><span>SDK에 포함 · CMake</span><small>샘플: zivid-cpp-samples</small></div>
+    <div class="lang on"><b>C#</b><span>SDK에 포함 · Visual Studio</span><small>샘플: zivid-csharp-samples</small></div>
+    <div class="lang"><b>연동</b><span>HALCON · ROS · Isaac Sim</span><small>KB Integrations</small></div>
+  </div>
+</section>
+
+<!-- 2. 설치 -->
+<section aria-labelledby="s2">
+  <div class="step ins"><span class="n">2</span><h2 id="s2">개발 환경 준비</h2></div>
+  <p class="say">세 언어 모두 <b>Zivid SDK 설치</b>와 <b>Sample Data</b>가 먼저입니다. 이전 단계(2 · 설치하고 첫 캡처)에서 SDK는 이미 설치한 상태입니다.</p>
+  <div class="ltabs" role="tablist" aria-label="언어 선택">
+    <button role="tab" data-lang="py" id="t1-py" aria-selected="true" aria-controls="p1-py">Python</button>
+    <button role="tab" data-lang="cpp" id="t1-cpp" aria-selected="false" aria-controls="p1-cpp" tabindex="-1">C++</button>
+    <button role="tab" data-lang="cs" id="t1-cs" aria-selected="false" aria-controls="p1-cs" tabindex="-1">C#</button>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="py" id="p1-py" aria-labelledby="t1-py">
+<ol class="ol">
+    <li><div><b>zivid-python 설치</b> <span>· SDK가 최신이 아니면 SDK와 같은 버전을 지정(README "Versioning") · Python 3.7~3.9는 SDK&nbsp;2.19에서 지원 종료 예고가 있으니, 새로 설치하면 더 새 버전을 씁니다</span></div></li>
+    <li><div><b>버전 확인</b> <span>· 두 숫자가 SDK 버전과 맞는지</span></div></li>
+    <li><div><b>샘플 받고 필요한 패키지 설치</b></div></li>
+  </ol>
+<pre class="code">pip install zivid
+python -c &quot;import zivid; print(zivid.__version__, zivid.SDKVersion.full)&quot;
+
+git clone https://github.com/zivid/zivid-python-samples.git
+cd zivid-python-samples
+pip install -r requirements.txt</pre>
+  <p class="note">Windows는 <code>C:\Program Files\Zivid\bin</code>이 시스템 PATH에 있어야 합니다(zivid-python README).</p>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cpp" id="p1-cpp" aria-labelledby="t1-cpp" hidden>
+<ol class="ol">
+    <li><div><b>샘플 받기</b> <span>· zivid-cpp-samples</span></div></li>
+    <li><div><b>Windows</b> <span>· CMake로 구성 → Visual Studio에서 빌드 · 실행</span></div></li>
+    <li><div><b>Ubuntu</b> <span>· 아래 명령으로 빌드</span></div></li>
+  </ol>
+<pre class="code">git clone https://github.com/zivid/zivid-cpp-samples
+cd zivid-cpp-samples
+mkdir build
+cd build
+cmake ../source
+cmake --build .</pre>
+  <p class="note">Eigen 3 · OpenCV · PCL · HALCON을 쓰지 않으면 <code>-DUSE_EIGEN3=OFF</code> 같은 옵션으로 해당 샘플을 끕니다(README). C++ 라이브러리는 SDK에 들어 있습니다.</p>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cs" id="p1-cs" aria-labelledby="t1-cs" hidden>
+<ol class="ol">
+    <li><div><b>샘플 받기</b> <span>· zivid-csharp-samples</span></div></li>
+    <li><div><b>Visual Studio에서 ZividNETSamples.sln 열기</b> <span>· 빌드 · 실행</span></div></li>
+    <li><div><b>외부 패키지는 자동</b> <span>· MathNet.Numerics 등은 빌드할 때 NuGet으로 설치</span></div></li>
+  </ol>
+<pre class="code">git clone https://github.com/zivid/zivid-csharp-samples</pre>
+  <p class="note">Zivid.NET 라이브러리는 설치한 Zivid SDK에 들어 있습니다. 처음이면 KB "Build C# Samples using Visual Studio"를 따라 합니다.</p>
+  </div>
+</section>
+
+<span class="part">코드 흐름</span>
+
+<!-- 3. 6단계 -->
+<section aria-labelledby="s3">
+  <div class="step"><span class="n">3</span><h2 id="s3">캡처 코드는 6단계</h2></div>
+  <p class="say">KB Quick Capture Tutorial의 순서입니다. <b>Studio에서 누르던 버튼</b>이 코드 한 줄씩으로 바뀝니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 176" role="img" aria-label="캡처 코드 6단계. Initialize Application(), Connect connect_camera(), Configure Settings, Capture capture_2d_3d(), Save save(), Utilize copy_data().">
+    <defs><marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-mu"/></marker></defs>
+    <g font-size="13">
+      <rect x="6" y="20" width="106" height="112" rx="10" class="f-acs"/>
+      <rect x="126" y="20" width="106" height="112" rx="10" class="f-acs"/>
+      <rect x="246" y="20" width="106" height="112" rx="10" class="f-acs"/>
+      <rect x="366" y="20" width="106" height="112" rx="10" class="f-wms"/>
+      <rect x="486" y="20" width="106" height="112" rx="10" class="f-acs"/>
+      <rect x="606" y="20" width="106" height="112" rx="10" class="f-acs"/>
+    </g>
+    <g class="s-mu" stroke-width="1.5" marker-end="url(#ar6)"><path d="M112 76 H124"/><path d="M232 76 H244"/><path d="M352 76 H364"/><path d="M472 76 H484"/><path d="M592 76 H604"/></g>
+    <g font-size="12" font-weight="700" text-anchor="middle" fill="#fff">
+      <circle cx="26" cy="38" r="10" class="f-ac"/><text x="26" y="42">1</text>
+      <circle cx="146" cy="38" r="10" class="f-ac"/><text x="146" y="42">2</text>
+      <circle cx="266" cy="38" r="10" class="f-ac"/><text x="266" y="42">3</text>
+      <circle cx="386" cy="38" r="10" class="f-wm"/><text x="386" y="42">4</text>
+      <circle cx="506" cy="38" r="10" class="f-ac"/><text x="506" y="42">5</text>
+      <circle cx="626" cy="38" r="10" class="f-ac"/><text x="626" y="42">6</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="59" y="66" class="f-fg" font-size="13" font-weight="700">Initialize</text><text x="59" y="84" class="f-mu" font-size="12">시작</text>
+      <text x="179" y="66" class="f-fg" font-size="13" font-weight="700">Connect</text><text x="179" y="84" class="f-mu" font-size="12">연결</text>
+      <text x="299" y="66" class="f-fg" font-size="13" font-weight="700">Configure</text><text x="299" y="84" class="f-mu" font-size="12">설정</text>
+      <text x="419" y="66" class="f-fg" font-size="13" font-weight="700">Capture</text><text x="419" y="84" class="f-mu" font-size="12">캡처</text>
+      <text x="539" y="66" class="f-fg" font-size="13" font-weight="700">Save</text><text x="539" y="84" class="f-mu" font-size="12">저장</text>
+      <text x="659" y="66" class="f-fg" font-size="13" font-weight="700">Utilize</text><text x="659" y="84" class="f-mu" font-size="12">활용</text>
+    </g>
+    <g class="f-sf"><rect x="12" y="98" width="94" height="24" rx="5"/><rect x="132" y="98" width="94" height="24" rx="5"/><rect x="252" y="98" width="94" height="24" rx="5"/><rect x="372" y="98" width="94" height="24" rx="5"/><rect x="492" y="98" width="94" height="24" rx="5"/><rect x="612" y="98" width="94" height="24" rx="5"/></g>
+    <g text-anchor="middle" font-size="9.5" class="f-fg" font-family="ui-monospace,Consolas,monospace">
+      <text x="59" y="114">Application()</text><text x="179" y="114">connect_camera()</text><text x="299" y="114">Settings(...)</text><text x="419" y="114">capture_2d_3d()</text><text x="539" y="114">save("….zdf")</text><text x="659" y="114">copy_data()</text>
+    </g>
+    <g text-anchor="middle" font-size="11" class="f-mu">
+      <text x="179" y="156">Studio: Connect</text><text x="299" y="156">Studio: Preset · 설정</text><text x="419" y="156">Studio: Capture</text><text x="539" y="156">Studio: File › Save</text>
+    </g>
+  </svg>
+  </div>
+</section>
+
+<!-- 4. 가장 짧은 코드 -->
+<section aria-labelledby="s4">
+  <div class="step"><span class="n">4</span><h2 id="s4">가장 짧은 캡처 코드</h2></div>
+  <p class="say">공식 샘플 <code>capture.py</code> · <code>Capture.cpp</code> · <code>Capture.cs</code>를 줄인 것입니다. 번호는 위 6단계와 같습니다.</p>
+  <div class="ltabs" role="tablist" aria-label="언어 선택">
+    <button role="tab" data-lang="py" id="t2-py" aria-selected="true" aria-controls="p2-py">Python</button>
+    <button role="tab" data-lang="cpp" id="t2-cpp" aria-selected="false" aria-controls="p2-cpp" tabindex="-1">C++</button>
+    <button role="tab" data-lang="cs" id="t2-cs" aria-selected="false" aria-controls="p2-cs" tabindex="-1">C#</button>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="py" id="p2-py" aria-labelledby="t2-py">
+<pre class="code">import zivid
+
+app = zivid.Application()                <span class="c"># 1 Initialize · 가장 먼저 만들고 끝까지 유지</span>
+camera = app.connect_camera()            <span class="c"># 2 Connect · 찾은 첫 번째 카메라</span>
+
+settings = zivid.Settings(               <span class="c"># 3 Configure · 기본 설정</span>
+    acquisitions=[zivid.Settings.Acquisition()],
+    color=zivid.Settings2D(acquisitions=[zivid.Settings2D.Acquisition()]),
+)
+
+frame = camera.capture_2d_3d(settings)   <span class="c"># 4 Capture · 2D + 3D</span>
+
+frame.frame_2d().image_rgba_srgb().save(&quot;ImageRGBA.png&quot;)   <span class="c"># 5 Save · 색상(RGB) 이미지</span>
+frame.save(&quot;Frame.zdf&quot;)                  <span class="c">#        Zivid 형식</span>
+frame.save(&quot;PointCloud.ply&quot;)             <span class="c">#        확장자로 형식이 정해짐</span>
+
+xyz = frame.point_cloud().copy_data(&quot;xyz&quot;)   <span class="c"># 6 Utilize · 아래 7번</span></pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cpp" id="p2-cpp" aria-labelledby="t2-cpp" hidden>
+<pre class="code">#include &lt;Zivid/Zivid.h&gt;
+
+Zivid::Application zivid;                          <span class="c">// 1 Initialize</span>
+auto camera = zivid.connectCamera();               <span class="c">// 2 Connect</span>
+
+const auto settings = Zivid::Settings{             <span class="c">// 3 Configure</span>
+    Zivid::Settings::Acquisitions{ Zivid::Settings::Acquisition{} },
+    Zivid::Settings::Color{ Zivid::Settings2D{
+        Zivid::Settings2D::Acquisitions{ Zivid::Settings2D::Acquisition{} } } } };
+
+const auto frame = camera.capture2D3D(settings);   <span class="c">// 4 Capture</span>
+
+frame.frame2D()-&gt;imageRGBA_SRGB().save(&quot;ImageRGB.png&quot;);   <span class="c">// 5 Save (샘플은 has_value() 확인)</span>
+frame.save(&quot;Frame.zdf&quot;);
+frame.save(&quot;PointCloud.ply&quot;);
+
+const auto data = frame.pointCloud().copyData&lt;Zivid::PointXYZColorRGBA_SRGB&gt;();   <span class="c">// 6 Utilize</span></pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cs" id="p2-cs" aria-labelledby="t2-cs" hidden>
+<pre class="code">var zivid = new Zivid.NET.Application();           <span class="c">// 1 Initialize</span>
+var camera = zivid.ConnectCamera();                <span class="c">// 2 Connect</span>
+
+var settings = new Zivid.NET.Settings             <span class="c">// 3 Configure</span>
+{
+    Acquisitions = { new Zivid.NET.Settings.Acquisition { } },
+    Color = new Zivid.NET.Settings2D { Acquisitions = { new Zivid.NET.Settings2D.Acquisition { } } }
+};
+
+using (var frame = camera.Capture2D3D(settings))   <span class="c">// 4 Capture</span>
+{
+    frame.Frame2D.ImageRGBA_SRGB().Save(&quot;ImageRGB.png&quot;);   <span class="c">// 5 Save</span>
+    frame.Save(&quot;Frame.zdf&quot;);
+    frame.Save(&quot;PointCloud.ply&quot;);
+
+    var data = frame.PointCloud.CopyPointsXYZColorsRGBA_SRGB();   <span class="c">// 6 Utilize</span>
+}</pre>
+  </div>
+
+  <div class="cards">
+    <div class="card"><span class="pill">캡처 함수 3가지</span><p><code>capture_2d_3d()</code> 색상 + 포인트 클라우드 · <code>capture_3d()</code> 포인트 클라우드만 · <code>capture_2d()</code> 색상 이미지만</p></div>
+    <div class="card"><span class="pill">IP로 연결</span><p>카메라가 여러 대면 <code>app.connect_camera(serial_number=...)</code>나 IP 주소로 고릅니다. 공식 샘플 <code>connect.py</code></p></div>
+  </div>
+</section>
+
+<!-- 5. YML -->
+<section aria-labelledby="s5">
+  <div class="step"><span class="n">5</span><h2 id="s5">Studio에서 맞춘 설정 그대로 쓰기</h2></div>
+  <p class="say">3번에서 Studio로 맞춘 설정을 <b>.yml로 내보내면</b> 코드가 그대로 읽습니다. 설정을 코드에 하나씩 적을 필요가 없습니다.</p>
+  <div class="flow" aria-label="Studio 설정을 코드로 옮기는 순서"><span>Studio에서 설정 맞추기</span><i>→</i><span>File › <b>Export Capture Settings</b></span><i>→</i><span>settings.yml</span><i>→</i><span><b>zivid.Settings.load()</b></span></div>
+  <div class="ltabs" role="tablist" aria-label="언어 선택">
+    <button role="tab" data-lang="py" id="t3-py" aria-selected="true" aria-controls="p3-py">Python</button>
+    <button role="tab" data-lang="cpp" id="t3-cpp" aria-selected="false" aria-controls="p3-cpp" tabindex="-1">C++</button>
+    <button role="tab" data-lang="cs" id="t3-cs" aria-selected="false" aria-controls="p3-cs" tabindex="-1">C#</button>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="py" id="p3-py" aria-labelledby="t3-py">
+<pre class="code">settings = zivid.Settings.load(&quot;settings.yml&quot;)   <span class="c"># Studio에서 내보낸 파일</span>
+frame = camera.capture_2d_3d(settings)</pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cpp" id="p3-cpp" aria-labelledby="t3-cpp" hidden>
+<pre class="code">const auto settings = Zivid::Settings(&quot;settings.yml&quot;);   <span class="c">// Studio에서 내보낸 파일</span>
+const auto frame = camera.capture2D3D(settings);</pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cs" id="p3-cs" aria-labelledby="t3-cs" hidden>
+<pre class="code">var settings = new Zivid.NET.Settings(&quot;settings.yml&quot;);   <span class="c">// Studio에서 내보낸 파일</span>
+using (var frame = camera.Capture2D3D(settings)) { /* ... */ }</pre>
+  </div>
+
+  <p class="note">공식 샘플 <code>capture_with_settings_from_yml.py</code>는 카메라 모델을 읽어 맞는 Preset .yml을 고릅니다. 모델마다 설정이 다르므로 값을 코드에 고정하지 않는 편이 안전합니다.</p>
+</section>
+
+<!-- 6. File Camera -->
+<section aria-labelledby="s6">
+  <div class="step"><span class="n">6</span><h2 id="s6">카메라 없이 연습: File Camera</h2></div>
+  <p class="say">File Camera는 <b>미리 캡처한 센서 데이터를 다시 재생하는 가상 카메라</b>입니다. 카메라 대신 파일을 열 뿐, 나머지 코드는 같습니다.</p>
+  <div class="flow" aria-label="File Camera 만드는 흐름"><span>진짜 카메라로 캡처<br><small>Diagnostics 켜기</small></span><i>→</i><span>Frame.zdf</span><i>→</i><span><b>File Camera</b>로 열기</span><i>→</i><span>같은 코드로 다시 캡처</span></div>
+  <p class="note">처음 연습할 때는 Zivid Sample Data에 있는 모델별 .zfc 파일(Zivid 3 · 2+ R · 2+ · 2)을 바로 씁니다.</p>
+  <h3 class="sub">이럴 때 씁니다</h3>
+  <div class="uses">
+    <div class="use"><b>카메라 없이 코드 만들기</b><span>카메라가 도착하기 전, 또는 다른 팀이 카메라를 쓰는 동안에도 개발 · 테스트를 계속합니다.</span></div>
+    <div class="use"><b>필터 · 색상 설정 비교</b><span>같은 장면에 필터와 Color 설정만 바꿔 가며 차이를 봅니다. 장면이 바뀌지 않아 비교가 정확합니다.</span></div>
+    <div class="use"><b>현장 장면을 사무실에서 재현</b><span>현장에서 Diagnostics를 켜고 캡처한 .zdf를 받아 File Camera로 열면, 같은 장면으로 설정을 맞춰 볼 수 있습니다. Studio&nbsp;2.19는 Preferences에서 켜면 캡처할 때마다 .zdf로 자동 저장합니다.</span></div>
+    <div class="use"><b>연습 · 데모</b><span>카메라 없이도 Studio와 코드로 포인트 클라우드를 열어 보며 연습하거나, 다른 사람에게 보여 줄 수 있습니다.</span></div>
+  </div>
+  <p class="note">위 1·2·4는 KB File Camera 페이지의 용도이고, 3은 KB가 권하는 "Diagnostics를 켠 프레임으로 File Camera 만들기"를 현장 장면 재현에 적용한 것입니다.</p>
+  <div class="ltabs" role="tablist" aria-label="언어 선택">
+    <button role="tab" data-lang="py" id="t4-py" aria-selected="true" aria-controls="p4-py">Python</button>
+    <button role="tab" data-lang="cpp" id="t4-cpp" aria-selected="false" aria-controls="p4-cpp" tabindex="-1">C++</button>
+    <button role="tab" data-lang="cs" id="t4-cs" aria-selected="false" aria-controls="p4-cs" tabindex="-1">C#</button>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="py" id="p4-py" aria-labelledby="t4-py">
+<pre class="code">camera = app.create_file_camera(&quot;FileCameraZivid2PlusMR60.zfc&quot;)   <span class="c"># Sample Data 안의 파일</span>
+
+settings = zivid.Settings()
+settings.acquisitions.append(zivid.Settings.Acquisition())
+settings.processing.filters.reflection.removal.enabled = True     <span class="c"># 처리 설정은 바꿀 수 있음</span>
+settings.color = zivid.Settings2D(acquisitions=[zivid.Settings2D.Acquisition()])
+
+frame = camera.capture_2d_3d(settings)</pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cpp" id="p4-cpp" aria-labelledby="t4-cpp" hidden>
+<pre class="code">auto camera = zivid.createFileCamera(&quot;FileCameraZivid2PlusMR60.zfc&quot;);   <span class="c">// Sample Data 안의 파일</span>
+
+Zivid::Settings settings{
+    Zivid::Settings::Acquisitions{ Zivid::Settings::Acquisition{} },
+    Zivid::Settings::Processing::Filters::Reflection::Removal::Enabled::yes,   <span class="c">// 처리 설정은 바꿀 수 있음</span>
+};
+settings.color() = Zivid::Settings::Color{
+    Zivid::Settings2D{ Zivid::Settings2D::Acquisitions{ Zivid::Settings2D::Acquisition{} } } };
+
+const auto frame = camera.capture2D3D(settings);</pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cs" id="p4-cs" aria-labelledby="t4-cs" hidden>
+<pre class="code">var camera = zivid.CreateFileCamera(&quot;FileCameraZivid2PlusMR60.zfc&quot;);   <span class="c">// Sample Data 안의 파일</span>
+
+var settings = new Zivid.NET.Settings
+{
+    Acquisitions = { new Zivid.NET.Settings.Acquisition { } },
+    Processing = { Filters = { Reflection = { Removal = { Enabled = true } } } }   <span class="c">// 처리 설정은 바꿀 수 있음</span>
+};
+settings.Color = new Zivid.NET.Settings2D { Acquisitions = { new Zivid.NET.Settings2D.Acquisition { } } };
+
+using (var frame = camera.Capture2D3D(settings)) { /* ... */ }</pre>
+  </div>
+
+  <div class="two">
+    <div class="card lock"><span class="pill w">고정됨 · 파일에 저장된 값</span><ul>
+      <li>3D · 2D Acquisition (노출 4가지)</li>
+      <li>Engine</li>
+      <li>Sampling Pixel · 2D Sampling Color</li>
+    </ul></div>
+    <div class="card"><span class="pill">바꿀 수 있음 · 처리 설정</span><ul>
+      <li>3D Filters · Resampling</li>
+      <li>2D Color Balance · Gamma</li>
+      <li>Region of Interest</li>
+    </ul></div>
+  </div>
+  <p class="note">모델별 File Camera가 Zivid Sample Data에 있습니다(Zivid 3 · 2+ R · 2+ · 2). 내 카메라로 Diagnostics를 켜고 캡처한 .zdf로도 만들 수 있고, Studio에서는 Cameras ⋯ › <b>Open ZDF file as file camera</b>로 엽니다.</p>
+</section>
+
+<span class="part">데이터 쓰기</span>
+
+<!-- 7. Utilize -->
+<section aria-labelledby="s7">
+  <div class="step"><span class="n">7</span><h2 id="s7">포인트 클라우드 꺼내기</h2></div>
+  <p class="say">포인트 클라우드는 <b>센서 픽셀과 같은 격자</b>로 들어 있습니다(0번 "픽셀 하나 = 포인트 하나"). 원하는 값을 배열로 꺼냅니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 220" role="img" aria-label="H x W 격자의 각 칸이 포인트 하나. copy_data xyz는 H, W, 3 배열로 X Y Z 밀리미터, rgba_srgb는 색상, snr은 SNR. 빈 포인트는 NaN.">
+    <defs>
+      <pattern id="cell" width="24" height="24" patternUnits="userSpaceOnUse" x="40" y="26"><rect x="1" y="1" width="22" height="22" rx="3" class="f-acs"/></pattern>
+      <marker id="arU" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-ac"/></marker>
+    </defs>
+    <rect x="40" y="26" width="192" height="144" fill="url(#cell)"/>
+    <rect x="161" y="75" width="22" height="22" rx="3" class="f-ac"/>
+    <g class="f-bg s-ln" stroke-width="1"><rect x="41" y="123" width="22" height="22" rx="3"/><rect x="65" y="123" width="22" height="22" rx="3"/><rect x="65" y="147" width="22" height="22" rx="3"/></g>
+    <text x="64" y="160" text-anchor="middle" class="f-mu" font-size="9">NaN</text>
+    <text x="136" y="194" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">H × W 격자 · 칸 = 포인트</text>
+    <text x="136" y="212" text-anchor="middle" class="f-mu" font-size="11">해상도는 Sampling에 따라 다름(3번)</text>
+    <path d="M184 86 C230 86 240 66 290 66" class="s-ac" stroke-width="2" fill="none" marker-end="url(#arU)"/>
+    <rect x="296" y="26" width="404" height="166" rx="10" class="f-sf s-ln" stroke-width="1.5"/>
+    <g font-size="13">
+      <text x="314" y="56"><tspan class="f-ac" font-weight="700" font-family="ui-monospace,Consolas,monospace">copy_data("xyz")</tspan><tspan class="f-fg"> → [H, W, 3] · X Y Z (mm)</tspan></text>
+      <text x="314" y="90"><tspan class="f-ac" font-weight="700" font-family="ui-monospace,Consolas,monospace">copy_data("rgba_srgb")</tspan><tspan class="f-fg"> → [H, W, 4] · 색상(RGB)</tspan></text>
+      <text x="314" y="124"><tspan class="f-ac" font-weight="700" font-family="ui-monospace,Consolas,monospace">copy_data("snr")</tspan><tspan class="f-fg"> → SNR</tspan></text>
+      <text x="314" y="166" class="f-wm" font-weight="700">빈 포인트는 NaN · 계산 전에 걸러내기</text>
+    </g>
+  </svg>
+  </div>
+  <div class="ltabs" role="tablist" aria-label="언어 선택">
+    <button role="tab" data-lang="py" id="t5-py" aria-selected="true" aria-controls="p5-py">Python</button>
+    <button role="tab" data-lang="cpp" id="t5-cpp" aria-selected="false" aria-controls="p5-cpp" tabindex="-1">C++</button>
+    <button role="tab" data-lang="cs" id="t5-cs" aria-selected="false" aria-controls="p5-cs" tabindex="-1">C#</button>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="py" id="p5-py" aria-labelledby="t5-py">
+<pre class="code">point_cloud = frame.point_cloud()
+xyz = point_cloud.copy_data(&quot;xyz&quot;)       <span class="c"># [H, W, 3] · 단위 mm</span>
+snr = point_cloud.copy_data(&quot;snr&quot;)
+
+metrics = frame.info.metrics             <span class="c"># 3번 9절의 캡처 시간을 코드로</span>
+print(metrics.acquisition_time.total_seconds() * 1000, &quot;ms&quot;)
+print(metrics.capture_time.total_seconds() * 1000, &quot;ms&quot;)
+print(metrics.transfer_time)              <span class="c"># 전송 시간 (SDK 2.19+)</span></pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cpp" id="p5-cpp" aria-labelledby="t5-cpp" hidden>
+<pre class="code">const auto pointCloud = frame.pointCloud();
+const auto data = pointCloud.copyData&lt;Zivid::PointXYZColorRGBA_SRGB&gt;();   <span class="c">// data(i, j).point.x · mm</span>
+const auto snr = pointCloud.copySNRs();
+
+const auto metrics = frame.info().metrics();                             <span class="c">// 캡처 시간</span>
+std::cout &lt;&lt; std::chrono::duration_cast&lt;std::chrono::milliseconds&gt;(
+                 metrics.acquisitionTime().value()).count() &lt;&lt; &quot; ms&quot; &lt;&lt; std::endl;</pre>
+  </div>
+  <div class="lpanel" role="tabpanel" data-lang="cs" id="p5-cs" aria-labelledby="t5-cs" hidden>
+<pre class="code">var pointCloud = frame.PointCloud;
+var data = pointCloud.CopyPointsXYZColorsRGBA_SRGB();   <span class="c">// data[i, j].point.x · mm</span>
+var snr = pointCloud.CopySNRs();
+
+var metrics = frame.Info.Metrics;                      <span class="c">// 캡처 시간</span>
+Console.WriteLine(metrics.AcquisitionTime.Milliseconds + &quot; ms&quot;);
+Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
+  </div>
+
+  <p class="note">그림의 함수 이름은 Python 기준입니다. 캡처 시간 코드는 공식 샘플 <code>frame_info</code>(.py · .cpp · .cs), 포인트 복사는 <code>ReadIterateZDF</code>(.cpp · .cs) 기준입니다. 포인트 클라우드를 다루는 방법(변환 · 다운샘플 · 좌표)은 5번에서 이어집니다.</p>
+</section>
+
+<!-- 8. 막혔을 때 -->
+<section aria-labelledby="s8">
+  <div class="step"><span class="n">8</span><h2 id="s8">막혔을 때</h2></div>
+  <p class="say">처음 쓸 때 가장 많이 막히는 것들입니다. <b>내 상황과 같은 카드</b>를 찾아 <b>이렇게!</b>를 해 봅니다.</p>
+  <h3 class="sub">설치할 때</h3>
+  <div class="fixes">
+      <div class="fix"><h4><code>import zivid</code>가 안 돼요</h4><p><span class="tg why">왜?</span><span>SDK와 zivid-python 버전이 서로 달라요</span></p><p><span class="tg how">이렇게!</span><span>두 버전을 똑같이 맞춰요<br><code>pip install zivid==SDK버전</code></span></p><p class="err">OSError: [WinError 127]</p></div>
+      <div class="fix"><h4>zividsamples가 없대요</h4><p><span class="tg why">왜?</span><span>샘플용 도구는 따로 설치해요</span></p><p><span class="tg how">이렇게!</span><span>샘플 폴더에서<br><code>pip install -r requirements.txt</code></span></p><p class="err">ModuleNotFoundError</p></div>
+  </div>
+  <h3 class="sub">연결할 때</h3>
+  <div class="fixes">
+      <div class="fix"><h4>카메라를 못 찾아요</h4><p><span class="tg why">왜?</span><span>선이 헐겁거나, PC와 카메라 IP가 달라요</span></p><p><span class="tg how">이렇게!</span><span>LED 확인 → 카메라를 다시 켜면 1분쯤 IP를 비춰 줘요 → PC IP 맞추기(2번)</span></p><p class="err">Studio: No cameras found</p></div>
+      <div class="fix"><h4>처음 연결이 느려요</h4><p><span class="tg why">왜?</span><span>처음 한 번은 GPU가 준비 운동을 해요</span></p><p><span class="tg how">이렇게!</span><span>프로그램을 켜 둔 채로 쓰면 다음부터 빨라요</span></p></div>
+      <div class="fix"><h4>끊겼다 붙었다 해요</h4><p><span class="tg why">왜?</span><span>케이블이나 단자가 살짝 불량이에요</span></p><p><span class="tg how">이렇게!</span><span>케이블 바꾸기, 스위치 없이 바로 연결</span></p></div>
+      <div class="fix"><h4>가끔 멈추고 속도가 들쭉날쭉해요</h4><p><span class="tg why">왜?</span><span>USB 랜 어댑터를 쓰고 있어요</span></p><p><span class="tg how">이렇게!</span><span>PCIe 10G 카드나 Thunderbolt 어댑터로</span></p></div>
+  </div>
+  <h3 class="sub">코드를 돌릴 때</h3>
+  <div class="fixes">
+      <div class="fix"><h4>여러 번 찍다가 멈춰요</h4><p><span class="tg why">왜?</span><span>찍을 때마다 <code>Application</code>을 새로 만들었어요</span></p><p><span class="tg how">이렇게!</span><span><code>Application</code>은 맨 처음 한 번만 만들어요</span></p><p class="err">Failed to enqueue kernel</p></div>
+      <div class="fix"><h4>ZDF 파일이 안 열려요</h4><p><span class="tg why">왜?</span><span>파일보다 오래된 SDK예요</span></p><p><span class="tg how">이렇게!</span><span>SDK를 새 버전으로 올려요</span></p><p class="err">Failed to load frame from file</p></div>
+  </div>
+  <h3 class="sub">속도 · 데이터를 볼 때</h3>
+  <div class="fixes">
+      <div class="fix"><h4>쉬었다 찍으면 느려요</h4><p><span class="tg why">왜?</span><span>GPU가 절전 모드로 쉬어요 (Windows + NVIDIA)</span></p><p><span class="tg how">이렇게!</span><span><code>nvidia-smi</code>로 GPU 속도를 고정해요</span></p></div>
+      <div class="fix"><h4>거리가 1000배 이상해요</h4><p><span class="tg why">왜?</span><span>XYZ 단위는 mm예요</span></p><p><span class="tg how">이렇게!</span><span>로봇이 m를 쓰면 1000으로 나눠요</span></p></div>
+      <div class="fix"><h4>평균이 <code>nan</code>으로 나와요</h4><p><span class="tg why">왜?</span><span>못 찍은 곳은 빈 값(NaN)이에요</span></p><p><span class="tg how">이렇게!</span><span>빈 값을 빼고 계산해요</span></p></div>
+      <div class="fix"><h4>다른 카메라에선 결과가 나빠요</h4><p><span class="tg why">왜?</span><span>카메라마다 좋은 설정이 달라요</span></p><p><span class="tg how">이렇게!</span><span>카메라별 .yml 설정을 써요</span></p></div>
+      <div class="fix"><h4>그래도 안 풀리면</h4><p><span class="tg why">왜?</span><span>Zivid 지원팀이 직접 봐야 하는 문제예요</span></p><p><span class="tg how">이렇게!</span><span>Studio <b>Help</b> › <b style="white-space:nowrap">Create Support Bundle</b>로 로그 · 프레임 · 카메라 정보를 한 파일로 모아 지원팀에 보내요 (SDK&nbsp;2.19)</span></p></div>
+  </div>
+  <p class="note">카드 아래 작은 글씨는 실제로 보이는 에러 메시지입니다. 내용은 KB Troubleshooting과 zivid-python-samples README를 바탕으로 했습니다.</p>
+</section>
+
+<section aria-labelledby="q">
+  <h2 id="q">끝나면 할 수 있어야 해요</h2>
+  <div class="quiz">
+    <details><summary>Studio의 Connect · Capture · Save는 코드에서 무엇인가요?</summary><p><code>app.connect_camera()</code> · <code>camera.capture_2d_3d(settings)</code> · <code>frame.save("Frame.zdf")</code>입니다.</p></details>
+    <details><summary>Studio에서 맞춘 설정을 코드에서 쓰려면?</summary><p>File › Export Capture Settings로 .yml을 내보내고 <code>zivid.Settings.load("settings.yml")</code>로 읽습니다.</p></details>
+    <details><summary>카메라 없이 코드를 시험하려면?</summary><p>Sample Data의 .zfc로 <code>app.create_file_camera(...)</code>를 만듭니다. 노출 등 Acquisition은 고정이고 처리 설정만 바뀝니다.</p></details>
+    <details><summary><code>copy_data("xyz")</code> 결과의 단위와 빈 값은?</summary><p>단위는 mm, 못 잡은 포인트는 NaN입니다.</p></details>
+  </div>
+</section>
+
+<section aria-labelledby="kb">
+  <h3 id="kb">KB · GitHub</h3>
+  <ul class="pages">
+    <li><a href="https://support.zivid.com/en/latest/camera/getting-started/quick-capture-tutorial.html">Quick Capture Tutorial</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/capture-tutorial.html">Capture Tutorial</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/file-camera.html">File Camera</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/api-reference/samples/sample-data.html">Sample Data</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/api-reference/benchmarks.html">Capture Speed</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/support/troubleshooting.html">Troubleshooting</a></li>
+    <li><a href="https://github.com/zivid/zivid-python-samples">zivid-python-samples</a></li>
+    <li><a href="https://github.com/zivid/zivid-python">zivid-python</a></li>
+    <li><a href="https://github.com/zivid/zivid-cpp-samples">zivid-cpp-samples</a></li>
+    <li><a href="https://github.com/zivid/zivid-csharp-samples">zivid-csharp-samples</a></li>
+  </ul>
+</section>
+
+<footer class="nav">
+  <a href="03-capture-settings.html">← 3 · 캡처 설정</a>
+  <a href="index.html">교육 과정 · 기초 4 / 10</a>
+  <a href="05-point-cloud-and-coordinates.html">다음 → 5 · 포인트 클라우드 처리 · 좌표</a>
+</footer>
+<p class="note">출처: 위 KB 페이지와 zivid-python-samples(SDK 2.18.0, 2026-12-03 SDK&nbsp;2.19 master에서 경로 확인)의 capture.py · capture_with_settings_from_yml.py · capture_from_file_camera.py · frame_info.py, zivid-python README(2026-11-24 확인). <code>transfer_time</code> · Support Bundle · ZDF 자동 저장 · Python 지원 종료 예고는 <a href="https://support.zivid.com/en/latest/camera/api-reference/changelog.html">SDK Changelog</a> 2.19.0 기준입니다(2026-12-07). 6단계 그림과 격자 그림은 개념도입니다.</p>
+
+</div>
+<script>
+(function(){
+  var all=[].slice.call(document.querySelectorAll('.ltabs [role="tab"]'));
+  function pick(lang){
+    all.forEach(function(b){var on=b.getAttribute('data-lang')===lang;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
+  }
+  all.forEach(function(b){
+    b.addEventListener('click',function(){pick(b.getAttribute('data-lang'));});
+    b.addEventListener('keydown',function(e){var sib=[].slice.call(b.parentNode.children),i=sib.indexOf(b),n=null;if(e.key==='ArrowRight')n=sib[(i+1)%sib.length];if(e.key==='ArrowLeft')n=sib[(i-1+sib.length)%sib.length];if(n){e.preventDefault();pick(n.getAttribute('data-lang'));n.focus();}});
+  });
+})();
+</script>
+
+</body></html>

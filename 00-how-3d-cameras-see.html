@@ -1,0 +1,357 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>0 · 3D 카메라는 무엇을, 어떻게 볼까요?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 교육 과정 0번 — 큰 그림 하나에 짧은 문장, 위에서 아래로 여섯 장면 */
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
+  --day2:#6a52c7; --day2-soft:#ece8fb;
+  --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
+h1{font-size:clamp(30px,5vw,46px)} h2{font-size:clamp(21px,3.2vw,28px)} h3{font-size:17px}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:18px;max-width:60ch}
+.lead b{color:var(--fg)}
+header{display:flex;flex-direction:column;gap:12px}
+section{display:flex;flex-direction:column;gap:14px}
+.step{display:flex;align-items:center;gap:12px}
+.step .n{font-family:var(--f-display);font-weight:700;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.say{font-size:17px;max-width:62ch}
+.say b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:640px;width:100%;height:auto}
+svg text{font-family:var(--f-body)}
+.f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
+.f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
+.f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
+.f-d2{fill:var(--day2)} .f-d2s{fill:var(--day2-soft)}
+.mono{font-family:var(--f-mono)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.card .pic svg{width:100%;height:auto;display:block;max-height:110px}
+.card.me{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.bar-row b{font-family:var(--f-display)}
+.bar{height:28px;border-radius:6px;background:var(--accent);color:var(--surface);font-size:13px;font-weight:700;display:flex;align-items:center;padding-left:10px;white-space:nowrap;min-width:max-content}
+.code{display:flex;flex-wrap:wrap;gap:6px}
+.code span{font-family:var(--f-mono);font-size:12.5px;padding:3px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.fmt div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.fmt b{font-family:var(--f-mono);font-size:16px;color:var(--accent)}
+.fmt span{color:var(--muted)}
+.quiz{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+details p{margin-top:10px;color:var(--muted)}
+.pages{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.pages a{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg)}
+.pages a:hover,.pages a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.note{font-size:13px;color:var(--muted)}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.toback{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}.toback:hover{text-decoration:underline}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+</style>
+
+<div class="wrap">
+
+<header>
+  <a class="toback" href="index.html">← 교육 과정 전체 보기</a>
+  <span class="eyebrow">교육 과정 · 기초 0번 · 읽기</span>
+  <h1>3D 카메라는 무엇을, 어떻게 볼까요?</h1>
+  <p class="lead">사진은 <b>색상(RGB)</b>만 담지만, 3D 카메라는 포인트마다 <b>실제 거리</b>를 담습니다.<br>이 장에서는 그 차이와, Zivid가 거리를 재는 방법을 그림으로 봅니다.</p>
+</header>
+
+<!-- 1. 사진 vs 포인트 클라우드 -->
+<section aria-labelledby="s1">
+  <div class="step"><span class="n">1</span><h2 id="s1">사진과 포인트 클라우드</h2></div>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 260" role="img" aria-label="같은 상자를 2D 사진은 RGB만, 3D 포인트 클라우드는 포인트마다 RGB, X·Y·Z, SNR을 담는다">
+    <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" class="f-ac"/></pattern></defs>
+    <text x="155" y="24" text-anchor="middle" class="f-mu" font-size="13" font-weight="700">2D 사진</text>
+    <rect x="30" y="36" width="250" height="170" rx="6" class="f-ln"/>
+    <path d="M110 100 L155 85 L200 100 L155 115 Z" class="f-mu" opacity=".55"/>
+    <path d="M110 100 L155 115 L155 170 L110 155 Z" class="f-mu" opacity=".85"/>
+    <path d="M155 115 L200 100 L200 155 L155 170 Z" class="f-mu"/>
+    <text x="155" y="232" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">RGB(색상)만 · 거리 없음</text>
+
+    <path d="M300 121 h52" class="s-fg" stroke-width="2.5"/><path d="M346 114 l8 7 -8 7" class="s-fg" stroke-width="2.5" fill="none"/>
+    <text x="326" y="108" text-anchor="middle" class="f-mu" font-size="12">3D 캡처</text>
+
+    <text x="555" y="24" text-anchor="middle" class="f-mu" font-size="13" font-weight="700">3D 포인트 클라우드</text>
+    <path d="M465 90 L555 60 L645 90 L555 120 Z" class="f-acs"/><path d="M465 90 L555 60 L645 90 L555 120 Z" fill="url(#dots)"/>
+    <path d="M465 90 L555 120 L555 200 L465 170 Z" class="f-ac" opacity=".28"/><path d="M465 90 L555 120 L555 200 L465 170 Z" fill="url(#dots)" opacity=".8"/>
+    <path d="M555 120 L645 90 L645 170 L555 200 Z" class="f-ac" opacity=".5"/><path d="M555 120 L645 90 L645 170 L555 200 Z" fill="url(#dots)" opacity=".6"/>
+    <path d="M465 90 L555 60 L645 90 L645 170 L555 200 L465 170 Z M465 90 L555 120 L645 90 M555 120 V200" class="s-ac" stroke-width="1.2" fill="none" opacity=".7"/>
+    <circle cx="600" cy="140" r="6" class="f-wm"/>
+    <path d="M606 136 L676 108" class="s-wm" stroke-width="1.5"/>
+    <text x="676" y="96" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">X · Y · Z</text>
+    <text x="676" y="74" text-anchor="middle" class="f-wm" font-size="11">포인트 하나</text>
+    <g stroke-width="2" stroke-linecap="round"><path d="M410 205 h36" class="s-wm"/><path d="M410 205 v-36" class="s-ac"/><path d="M410 205 l-22 16" class="s-fg"/></g>
+    <g font-size="11" font-weight="700"><text x="450" y="209" class="f-wm">X</text><text x="406" y="163" class="f-ac">Y</text><text x="378" y="232" class="f-fg">Z</text></g>
+    <text x="555" y="232" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">포인트마다 RGB + X·Y·Z (mm) + SNR</text>
+  </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="pill">2D가 잘하는 일</span><p>바코드 인식, 물체 유무 확인, 표면 결함 검사</p></div>
+    <div class="card"><span class="pill">3D가 필요한 일</span><p>빈 피킹, 로봇 가이드, 조립, 치수 측정. 물체가 <b>어디에, 어느 방향으로, 얼마나 크게</b> 있는지 알아야&nbsp;할&nbsp;때</p></div>
+    <div class="card"><span class="pill">Zivid는 둘 다</span><p>3D 포인트 클라우드와 정렬된 2D 컬러 이미지를 함께 줍니다.</p></div>
+  </div>
+</section>
+
+<!-- 2. 거리를 재는 방법 -->
+<section aria-labelledby="s2">
+  <div class="step"><span class="n">2</span><h2 id="s2">거리는 어떻게 재나요? 구조광</h2></div>
+  <p class="say">프로젝터가 <b>줄무늬 패턴을 순서대로</b> 투사하면, 카메라가 투사된 패턴을 촬영합니다. 물체가 튀어나온 곳에서는 줄무늬가 <b>옆으로 밀려 찍히고</b>, 밀린 정도로 높이를 계산합니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 -8 720 430" role="img" aria-label="위에서 본 Zivid 카메라. 앞면의 프로젝터가 줄무늬 패턴을 투사하고 옆의 카메라가 투사된 패턴을 촬영하면, 상자 위에서 줄무늬가 어긋나 보인다">
+    <defs>
+      <clipPath id="boxclip"><rect x="572" y="96" width="84" height="66"/></clipPath>
+      <clipPath id="frameclip"><rect x="512" y="40" width="190" height="150"/></clipPath>
+    </defs>
+    <!-- 위에서 본 모습: Zivid 2+ M130 윤곽선·방열판 선과 광학 중심 위치는 KB Camera Coordinate System 페이지의 그림(camera-angles-vs-zivid-two-plus-m130-housing.png)에서 자동 추출 -->
+    <text x="20" y="20" class="f-mu" font-size="13" font-weight="700">위에서 보면</text>
+    <path d="M217.12 49.81 L60 370 L440 370 Z" class="f-wm" fill-opacity=".16"/>
+    <path d="M269.62 49.34 L120 370 L460 370 Z" class="f-ac" fill-opacity=".12"/>
+    <path d="M269.62 49.34 L120 370 M269.62 49.34 L460 370" class="s-ac" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <defs><symbol id="zkbtop" viewBox="0 0 515 379"><path d="M498 24 L490 21 L466 17 L433 17 L432 14 L428 12 L430 3 L425 1 L407 2 L406 6 L402 8 L415 7 L415 12 L390 12 L388 17 L339 17 L296 12 L206 12 L178 14 L163 17 L105 17 L104 9 L97 7 L95 3 L85 2 L82 4 L81 2 L71 3 L72 6 L81 8 L79 13 L62 14 L60 17 L35 17 L10 22 L1 114 L1 352 L32 363 L78 375 L302 377 L316 375 L423 375 L470 363 L505 351 L508 348 L513 287 L513 195 L508 110 Z" fill="#3a434a" stroke="#66737b" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M4 342 L140 336 M356 338 L436 341 L508 346" fill="none" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M99 53 L91 64 L87 78 L81 134 L79 195 L93 291 L116 321 L206 364 L285 364 L384 321 L410 297 L417 278 L421 246 L421 167 L416 100 L409 63 L386 41 L363 34 L295 28 L215 28 L150 34 L123 41 Z" fill="#30383e" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M220 34 L221 292 L222 316 L230 358 M231 34 L232 292 L234 328 L238 358 M243 34 L244 322 L246 358 M255 34 L256 316 L253 358 M266 34 L268 64 L268 286 L266 328 L261 358 M277 34 L279 52 L280 118 L279 316 L269 358 M289 34 L291 64 L291 310 L287 328 L277 358 M151 40 L151 76 L149 88 L148 118 L148 250 L151 298 L150 304 L153 316 L159 328 M163 40 L160 160 L161 250 L163 280 L162 298 L165 316 L171 328 M175 40 L175 70 L173 94 L173 232 L175 268 L174 292 L177 316 L185 334 M186 40 L187 64 L185 88 L185 238 L187 310 L192 328 L207 358 M198 40 L198 304 L201 322 L215 358 M209 40 L210 70 L208 118 L208 208 L210 310 L213 328 L222 358 M301 40 L303 88 L302 304 L301 316 L295 334 L284 358 M313 40 L315 106 L314 298 L312 316 L308 328 L299 346 M324 40 L327 112 L326 280 L323 316 L315 334 M335 40 L339 112 L339 238 L337 304 L333 322 M347 40 L351 100 L352 220 L350 298 L347 316 L341 328 M362 40 L359 46 L362 76 L364 124 L364 262 L362 304 L357 322 M127 46 L122 154 L122 244 L125 304 L129 316 M139 46 L136 106 L135 232 L137 298 L143 322 M370 46 L374 76 L377 136 L377 262 L376 292 L371 316 M383 46 L390 136 L391 226 L389 286 L386 304 L381 316 M115 52 L109 148 L109 250 L112 298 L119 316 M102 58 L96 154 L96 256 L100 292 M395 58 L401 112 L404 178 L404 238 L402 280 L396 304 M98 64 L94 76 L89 118 L85 190 M402 64 L405 70 L410 106 L415 178 L415 238 L413 262 L406 292" fill="none" stroke="#6a767e" stroke-width=".8" vector-effect="non-scaling-stroke"/></symbol></defs><use href="#zkbtop" x="205.0" y="6" width="80" height="58.87"/>
+    <g stroke-width="1.2" stroke-dasharray="1.9 1.52"><circle cx="217.12" cy="49.81" r="4.18" class="f-wm s-wm" fill-opacity=".35"/><circle cx="269.62" cy="49.34" r="3.8" class="f-ac s-ac" fill-opacity=".35"/></g>
+    <text x="20" y="40" class="f-mu" font-size="11">Zivid 2+ 윗면(방열판)</text>
+    <text x="20" y="54" class="f-mu" font-size="11">점선 원 = 광학 중심</text>
+    <text x="197.0" y="53.81" text-anchor="end" class="f-wm" font-size="12" font-weight="700">프로젝터</text>
+    <text x="293.0" y="53.34" class="f-ac" font-size="12" font-weight="700">카메라</text>
+    <path d="M40 370 H470" class="s-fg" stroke-width="2"/>
+    <text x="470" y="386" text-anchor="end" class="f-mu" font-size="11">뒤쪽 벽</text>
+    <rect x="210" y="320" width="110" height="50" class="f-wms s-wm" stroke-width="2"/>
+    <g class="f-fg" opacity=".8"><rect x="214" y="320" width="8" height="4"/><rect x="234" y="320" width="8" height="4"/><rect x="254" y="320" width="8" height="4"/><rect x="274" y="320" width="8" height="4"/><rect x="294" y="320" width="8" height="4"/></g>
+    <text x="265" y="350" text-anchor="middle" class="f-wm" font-size="11.5" font-weight="700">상자</text>
+    <text x="250" y="396" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">패턴 1, 2, 3 …을 차례로 투사</text>
+    <text x="250" y="413" text-anchor="middle" class="f-mu" font-size="11">Temporal Structured Light</text>
+    <g transform="translate(0 95)"><!-- 카메라가 보는 모습 -->
+    <text x="607" y="30" text-anchor="middle" class="f-mu" font-size="13" font-weight="700">카메라가 보면</text>
+    <rect x="512" y="40" width="190" height="150" class="f-sf s-fg" stroke-width="1.5"/>
+    <g clip-path="url(#frameclip)" class="f-fg" opacity=".75">
+      <rect x="516" y="40" width="10" height="150"/><rect x="536" y="40" width="10" height="150"/><rect x="556" y="40" width="10" height="150"/><rect x="576" y="40" width="10" height="150"/><rect x="596" y="40" width="10" height="150"/><rect x="616" y="40" width="10" height="150"/><rect x="636" y="40" width="10" height="150"/><rect x="656" y="40" width="10" height="150"/><rect x="676" y="40" width="10" height="150"/><rect x="696" y="40" width="10" height="150"/>
+    </g>
+    <rect x="572" y="96" width="84" height="66" class="f-wms"/>
+    <g clip-path="url(#boxclip)" class="f-fg" opacity=".85">
+      <rect x="566" y="96" width="10" height="66"/><rect x="586" y="96" width="10" height="66"/><rect x="606" y="96" width="10" height="66"/><rect x="626" y="96" width="10" height="66"/><rect x="646" y="96" width="10" height="66"/>
+    </g>
+    <rect x="572" y="96" width="84" height="66" class="s-wm" fill="none" stroke-width="2.5"/>
+    <text x="607" y="216" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">상자 위 무늬가 옆으로 밀림</text>
+    <text x="607" y="234" text-anchor="middle" class="f-mu" font-size="11">밀린 양 → 높이(거리)</text>
+  </g>
+  </svg>
+  </div>
+  <div class="cards">
+    <div class="card me"><span class="pill">Zivid</span><h3>구조광</h3>
+      <div class="pic"><svg viewBox="0 0 160 120" role="img" aria-label="위에서 본 Zivid 카메라. 앞면의 프로젝터와 카메라"><path d="M66.06 25.9 L14 112 L100 112 Z" class="f-wm" fill-opacity=".16"/><path d="M92.31 25.67 L56 112 L146 112 Z" class="f-ac" fill-opacity=".12"/><path d="M92.31 25.67 L56 112 M92.31 25.67 L146 112" class="s-ac" stroke-dasharray="3 3"/><use href="#zkbtop" x="60.0" y="4" width="40" height="29.44"/><g stroke-width="0.9" stroke-dasharray="1.1 0.88"><circle cx="66.06" cy="25.9" r="2.42" class="f-wm s-wm" fill-opacity=".35"/><circle cx="92.31" cy="25.67" r="2.2" class="f-ac s-ac" fill-opacity=".35"/></g><path d="M8 112 H152" class="s-fg" stroke-width="1.2"/><g class="f-fg" opacity=".7"><rect x="26" y="106" width="6" height="6"/><rect x="40" y="106" width="6" height="6"/><rect x="54" y="106" width="6" height="6"/><rect x="68" y="106" width="6" height="6"/><rect x="82" y="106" width="6" height="6"/></g></svg></div>
+      <p>패턴을 투사하고, 투사된 패턴을 촬영해 그 변화로 계산. 무늬 없는 매끈한 면도 촘촘하고 정확하게.</p></div>
+    <div class="card"><span class="pill">비교</span><h3>스테레오</h3>
+      <div class="pic"><svg viewBox="0 0 160 90" role="img" aria-label="카메라 두 대">
+        <rect x="30" y="8" width="100" height="16" rx="4" class="f-fg"/><circle cx="46" cy="16" r="5" class="f-ac"/><circle cx="114" cy="16" r="5" class="f-ac"/>
+        <path d="M46 24 L80 78 M114 24 L80 78" class="s-mu" stroke-dasharray="3 3"/><rect x="40" y="78" width="80" height="4" class="f-mu"/>
+        <text x="80" y="72" text-anchor="middle" class="f-mu" font-size="14" font-weight="700">?</text></svg></div>
+      <p>사람의 두 눈처럼 카메라 두 대가 찍은 이미지에서 같은 지점을 찾아, 두 이미지에서 위치가 다른 정도로 거리를 계산. 같은 지점을 알아보려면 표면에 글자·모서리·결·얼룩 같은 특징(텍스처)이 있어야 해서, 흰 벽이나 매끈한 금속처럼 밋밋한 면은 어려움.</p></div>
+    <div class="card"><span class="pill">비교</span><h3>ToF (Time-of-Flight)</h3>
+      <div class="pic"><svg viewBox="0 0 160 90" role="img" aria-label="빛이 갔다 오는 시간">
+        <rect x="56" y="8" width="48" height="16" rx="4" class="f-fg"/><circle cx="80" cy="16" r="5" class="f-ac"/>
+        <path d="M70 26 V74" class="s-wm" stroke-width="2"/><path d="M66 68 l4 7 4 -7" class="s-wm" stroke-width="2" fill="none"/>
+        <path d="M90 74 V26" class="s-ac" stroke-width="2"/><path d="M86 32 l4 -7 4 7" class="s-ac" stroke-width="2" fill="none"/>
+        <rect x="40" y="78" width="80" height="4" class="f-mu"/></svg></div>
+      <p>빛이 갔다 돌아오는 시간을 픽셀마다 잼.</p></div>
+  </div>
+</section>
+
+<!-- 3. 픽셀 하나 = 포인트 하나 -->
+<section aria-labelledby="s3">
+  <div class="step"><span class="n">3</span><h2 id="s3">픽셀 하나 = 포인트 하나</h2></div>
+  <p class="say">Zivid 포인트 클라우드는 <b>이미지처럼 행×열로 정렬</b>되어 나옵니다(organized). 그래서 2D 이미지의 픽셀과 3D 포인트가 1:1로 맞습니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 220" role="img" aria-label="행렬 격자의 한 칸이 X, Y, Z, RGB, SNR 값을 가진다">
+    <g class="s-ln" stroke-width="1.5">
+      <g class="f-acs">
+        <rect x="30" y="30" width="22" height="22"/><rect x="52" y="30" width="22" height="22"/><rect x="74" y="30" width="22" height="22"/><rect x="96" y="30" width="22" height="22"/><rect x="118" y="30" width="22" height="22"/><rect x="140" y="30" width="22" height="22"/><rect x="162" y="30" width="22" height="22"/><rect x="184" y="30" width="22" height="22"/>
+        <rect x="30" y="52" width="22" height="22"/><rect x="52" y="52" width="22" height="22"/><rect x="74" y="52" width="22" height="22"/><rect x="96" y="52" width="22" height="22"/><rect x="118" y="52" width="22" height="22"/><rect x="140" y="52" width="22" height="22"/><rect x="162" y="52" width="22" height="22"/><rect x="184" y="52" width="22" height="22"/>
+        <rect x="30" y="74" width="22" height="22"/><rect x="52" y="74" width="22" height="22"/><rect x="74" y="74" width="22" height="22"/><rect x="96" y="74" width="22" height="22"/><rect x="140" y="74" width="22" height="22"/><rect x="162" y="74" width="22" height="22"/><rect x="184" y="74" width="22" height="22"/>
+        <rect x="30" y="96" width="22" height="22"/><rect x="52" y="96" width="22" height="22"/><rect x="96" y="96" width="22" height="22"/><rect x="118" y="96" width="22" height="22"/><rect x="140" y="96" width="22" height="22"/><rect x="162" y="96" width="22" height="22"/><rect x="184" y="96" width="22" height="22"/>
+        <rect x="30" y="118" width="22" height="22"/><rect x="52" y="118" width="22" height="22"/><rect x="74" y="118" width="22" height="22"/><rect x="96" y="118" width="22" height="22"/><rect x="118" y="118" width="22" height="22"/><rect x="140" y="118" width="22" height="22"/><rect x="162" y="118" width="22" height="22"/><rect x="184" y="118" width="22" height="22"/>
+        <rect x="30" y="140" width="22" height="22"/><rect x="52" y="140" width="22" height="22"/><rect x="74" y="140" width="22" height="22"/><rect x="96" y="140" width="22" height="22"/><rect x="118" y="140" width="22" height="22"/><rect x="140" y="140" width="22" height="22"/><rect x="162" y="140" width="22" height="22"/><rect x="184" y="140" width="22" height="22"/>
+      </g>
+      <rect x="74" y="96" width="22" height="22" class="f-bg" stroke-dasharray="3 2"/>
+      <rect x="118" y="74" width="22" height="22" class="f-wm" stroke="var(--warm)"/>
+    </g>
+    <text x="85" y="111" text-anchor="middle" class="f-mu" font-size="8">NaN</text>
+    <text x="118" y="190" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">행(row) × 열(column)</text>
+    <text x="118" y="208" text-anchor="middle" class="f-mu" font-size="11">빈칸 = 값이 없는 포인트(NaN)</text>
+    <path d="M140 85 C230 85 240 60 300 60" class="s-wm" stroke-width="2" fill="none"/>
+    <rect x="300" y="24" width="390" height="150" rx="10" class="f-sf s-wm" stroke-width="2"/>
+    <text x="320" y="52" class="f-mu" font-size="12" font-weight="700">이 포인트 하나에 들어 있는 것 (예시 값)</text>
+    <g font-size="14">
+      <text x="320" y="84" class="f-fg"><tspan font-weight="700">XYZ</tspan><tspan class="mono" x="380">312.4,  -45.0,  1021.7  mm</tspan></text>
+      <text x="320" y="114" class="f-fg"><tspan font-weight="700">RGB</tspan><tspan class="mono" x="380">R 182  G 140  B 96</tspan></text>
+      <text x="320" y="144" class="f-fg"><tspan font-weight="700">SNR</tspan><tspan x="380">신호 대 노이즈 비. 클수록 믿을 만한 포인트</tspan></text>
+    </g>
+  </svg>
+  </div>
+  <p class="say">포인트의 개수 = 센서 픽셀 수입니다.</p>
+  <div class="bars" role="img" aria-label="모델별 포인트 개수: Zivid 3 약 8백만, Zivid 2+ 약 5백만, Zivid 2 약 2.3백만">
+    <div class="bar-row"><b>Zivid 3</b><div class="bar" style="width:100%">2816 × 2816 · 약 800만 포인트</div></div>
+    <div class="bar-row"><b>Zivid 2+</b><div class="bar" style="width:63%">2448 × 2048 · 약 500만 포인트</div></div>
+    <div class="bar-row"><b>Zivid 2</b><div class="bar" style="width:29%">1944 × 1200 · 약 230만 포인트</div></div>
+  </div>
+  <p class="note">NaN 포인트를 빼고 1줄 목록으로 만든 것이 unorganized 포인트 클라우드입니다. 파일이 작아지고 여러 개를 합치기 쉽습니다.</p>
+</section>
+
+<!-- 4. 캡처하면 일어나는 일 -->
+<section aria-labelledby="s4">
+  <div class="step"><span class="n">4</span><h2 id="s4">캡처 버튼을 누르면</h2></div>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 180" role="img" aria-label="취득, GPU 처리, CPU로 복사, 앱에서 사용의 네 단계">
+    <g>
+      <rect x="10" y="24" width="160" height="78" rx="10" class="f-wms s-wm" stroke-width="2"/>
+      <text x="90" y="52" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">① 취득</text>
+      <text x="90" y="72" text-anchor="middle" class="f-mu" font-size="12">무늬 사진 찍기</text>
+      <text x="90" y="92" text-anchor="middle" class="f-fg mono" font-size="11">capture_2d_3d()</text>
+      <rect x="190" y="24" width="160" height="78" rx="10" class="f-acs"/>
+      <text x="270" y="52" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">② GPU 처리</text>
+      <text x="270" y="72" text-anchor="middle" class="f-mu" font-size="12">자동으로 시작</text>
+      <text x="270" y="92" text-anchor="middle" class="f-fg mono" font-size="11">point_cloud()</text>
+      <rect x="370" y="24" width="160" height="78" rx="10" class="f-acs"/>
+      <text x="450" y="52" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">③ CPU로 복사</text>
+      <text x="450" y="72" text-anchor="middle" class="f-mu" font-size="12">끝날 때까지 기다림</text>
+      <text x="450" y="92" text-anchor="middle" class="f-fg mono" font-size="11">copy_data("xyz")</text>
+      <rect x="550" y="24" width="160" height="78" rx="10" class="f-sf s-ac" stroke-width="2"/>
+      <text x="630" y="52" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">④ 애플리케이션에서 활용</text>
+      <text x="630" y="72" text-anchor="middle" class="f-mu" font-size="12">검출 · 피킹 · 측정</text>
+    </g>
+    <g class="s-mu" stroke-width="2" fill="none"><path d="M172 63 h14"/><path d="M352 63 h14"/><path d="M532 63 h14"/></g>
+    <path d="M180 108 V130" class="s-wm" stroke-width="2"/><circle cx="180" cy="134" r="4" class="f-wm"/>
+    <text x="192" y="139" class="f-wm" font-size="13" font-weight="700">여기서부터 로봇·물체가 움직여도 됩니다</text>
+    <text x="192" y="160" class="f-mu" font-size="12">capture API는 취득이 끝나면 바로 돌아옵니다. 처리는 그 뒤에 진행됩니다.</text>
+  </svg>
+  </div>
+</section>
+
+<!-- 5. 정확도 말하는 법 -->
+<section aria-labelledby="s5">
+  <div class="step"><span class="n">5</span><h2 id="s5">"정확하다"를 두 가지로 나눠 말해요</h2></div>
+  <p class="say"><b>Precision</b>은 같은 곳을 여러 번 쟀을 때 얼마나 <b>안 흔들리는지</b>, <b>Trueness</b>는 평균이 <b>참값과 얼마나 맞는지</b>입니다. 둘을 합쳐 Accuracy라고 합니다.</p>
+  <div class="panel scroll">
+  <svg viewBox="0 0 720 380" role="img" aria-label="가로축 Precision, 세로축 Trueness인 2차원 그래프. 오른쪽 위가 정확함, 왼쪽 위는 평균은 맞지만 흔들림, 오른쪽 아래는 깨끗하지만 어긋남, 왼쪽 아래는 둘 다 부족.">
+    <defs><g id="tgt"><circle r="44" class="f-sf s-ln" stroke-width="2"/><circle r="30" class="f-acs"/><circle r="15" class="f-sf s-ac" stroke-width="1.5"/><circle r="3.5" class="f-ac"/></g></defs>
+    <!-- 사분면 -->
+    <rect x="400" y="30" width="280" height="150" class="f-acs" opacity=".55"/>
+    <path d="M400 30 V330 M120 180 H680" class="s-ln" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <!-- 축 -->
+    <g class="s-fg" stroke-width="2" fill="none"><path d="M120 330 H690"/><path d="M682 324 l8 6 -8 6"/><path d="M120 330 V22"/><path d="M114 30 l6 -8 6 8"/></g>
+    <text x="405" y="356" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">Precision →</text>
+    <text x="405" y="374" text-anchor="middle" class="f-mu" font-size="11">반복해서 잴 때 흔들림이 작을수록 오른쪽</text>
+    <text x="126" y="350" class="f-mu" font-size="11">낮음</text><text x="690" y="350" text-anchor="end" class="f-mu" font-size="11">높음</text>
+    <g transform="translate(70 180) rotate(-90)"><text text-anchor="middle" class="f-fg" font-size="14" font-weight="700">Trueness →</text><text y="18" text-anchor="middle" class="f-mu" font-size="11">참값에 가까울수록 위쪽</text></g>
+    <text x="112" y="326" text-anchor="end" class="f-mu" font-size="11">낮음</text><text x="112" y="40" text-anchor="end" class="f-mu" font-size="11">높음</text>
+    <!-- 과녁 -->
+    <use href="#tgt" x="195" y="105"/><use href="#tgt" x="475" y="105"/><use href="#tgt" x="195" y="255"/><use href="#tgt" x="475" y="255"/>
+    <g class="f-wm">
+      <circle cx="170" cy="91" r="3.5"/><circle cx="218" cy="97" r="3.5"/><circle cx="186" cy="129" r="3.5"/><circle cx="210" cy="121" r="3.5"/><circle cx="192" cy="83" r="3.5"/>
+      <circle cx="472" cy="103" r="3.5"/><circle cx="478" cy="107" r="3.5"/><circle cx="475" cy="101" r="3.5"/><circle cx="471" cy="108" r="3.5"/><circle cx="479" cy="102" r="3.5"/>
+      <circle cx="202" cy="219" r="3.5"/><circle cx="236" cy="243" r="3.5"/><circle cx="210" cy="249" r="3.5"/><circle cx="230" cy="217" r="3.5"/><circle cx="220" cy="233" r="3.5"/>
+      <circle cx="496" cy="233" r="3.5"/><circle cx="502" cy="237" r="3.5"/><circle cx="499" cy="231" r="3.5"/><circle cx="495" cy="239" r="3.5"/><circle cx="503" cy="232" r="3.5"/>
+    </g>
+    <!-- 이름표 -->
+    <g font-size="13" font-weight="700" class="f-fg">
+      <text x="250" y="98">평균은 맞지만</text><text x="250" y="119">흔들림</text>
+      <text x="530" y="100" class="f-ac">정확함</text>
+      <text x="250" y="250">둘 다 부족</text>
+      <text x="530" y="250">깨끗하지만 어긋남</text>
+    </g>
+    <g font-size="11" class="f-mu">
+      <text x="250" y="140">노이즈가 많음</text>
+      <text x="530" y="118">목표</text>
+      <text x="250" y="268">노이즈 + 어긋남</text>
+      <text x="530" y="268" class="f-wm">"보이는데 못 집는" 상황</text>
+    </g>
+  </svg>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="pill">Point precision</span><p>같은 포인트를 연속으로 쟀을 때 위치가 흔들리는 정도(1σ). 작을수록 표면이 깨끗합니다.</p></div>
+    <div class="card"><span class="pill">Dimension trueness error</span><p>카메라가 잰 길이가 실제와 다른 정도를 %로 표시합니다. 예: 0.2%면 300 mm 물체를 ±0.6 mm 차이로 잽니다. Infield Correction으로 현장에서 확인·보정합니다(6번).</p></div>
+    <div class="card"><span class="pill">Z 해상도는?</span><p>정의가 제각각이라 Zivid는 쓰지 않습니다. 대신 Point precision으로 말합니다.</p></div>
+  </div>
+  <div class="panel scroll">
+  <svg viewBox="0 -34 720 184" role="img" aria-label="Spatial resolution: 작업 거리에서 픽셀 하나가 덮는 실제 표면 넓이. 가까우면 좁고 멀면 넓다.">
+    <text x="14" y="-12" class="f-fg" font-size="14"><tspan font-weight="700" class="f-ac">Spatial resolution</tspan><tspan> = 그 작업 거리에서 픽셀 하나가 덮는 실제 표면 넓이</tspan></text>
+        <path d="M38 75 L700 20 L700 130 Z" class="f-acs"/>
+    <path d="M38 75 L230 68 L230 82 Z" class="f-wm" opacity=".5"/><rect x="226" y="68" width="8" height="14" class="f-wm"/>
+    <path d="M38 75 L600 56 L600 94 Z" class="f-wm" opacity=".25"/><rect x="592" y="56" width="16" height="38" class="f-wm"/><g transform="translate(38 75) rotate(-90) scale(0.0777) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.10 0.88"><circle cx="38.23" cy="101.25" r="2.42" class="f-wm s-wm" fill-opacity=".35"/><circle cx="38" cy="75" r="2.2" class="f-ac s-ac" fill-opacity=".35"/></g>
+    <text x="230" y="112" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">가까이: 한 픽셀이 좁은 면적</text>
+    <text x="560" y="122" text-anchor="middle" class="f-fg" font-size="12" font-weight="700">멀리: 한 픽셀이 넓은 면적</text>
+    <text x="560" y="140" text-anchor="middle" class="f-mu" font-size="11">작은 특징이 포인트 몇 개로만 잡힘</text>  </svg>
+  </div>
+</section>
+
+<!-- 6. 파일 -->
+<section aria-labelledby="s6">
+  <div class="step"><span class="n">6</span><h2 id="s6">저장하면 이런 파일이 됩니다</h2></div>
+  <div class="fmt">
+    <div><b>.zdf</b><span>Zivid 기본 형식. Zivid Studio에서 바로 엽니다.</span></div>
+    <div><b>.ply</b><span>Stanford 형식. RGB·법선(normals)을 넣어 내보낼 수 있습니다.</span></div>
+    <div><b>.pcd</b><span>Point Cloud Library(PCL) 형식.</span></div>
+    <div><b>.xyz</b><span>텍스트(ASCII). 한 줄에 포인트 하나, XYZ와 RGB.</span></div>
+  </div>
+  <p class="note">가장 쉬운 확인 방법은 .zdf를 Zivid Studio로 여는 것입니다. 다른 도구를 쓰려면 PLY로 바꿔 MeshLab이나 CloudCompare에서 엽니다.</p>
+</section>
+
+<!-- 확인 -->
+<section aria-labelledby="q">
+  <h2 id="q">끝나면 말할 수 있어야 해요</h2>
+  <div class="quiz">
+    <details><summary>포인트 클라우드가 뭔가요?</summary><p>포인트마다 실제 X·Y·Z(mm), 색상(RGB), SNR을 가진 포인트들의 모음입니다. Zivid는 센서 픽셀마다 포인트 하나를 이미지처럼 행×열로 정렬해서 줍니다.</p></details>
+    <details><summary>구조광은 스테레오·ToF와 뭐가 다른가요?</summary><p>구조광은 프로젝터로 무늬를 차례로 비추고 그 변형을 봅니다. 그래서 무늬 없는 면에서도 정확합니다. 스테레오는 표면 텍스처에 기대고, ToF는 빛의 왕복 시간을 잽니다.</p></details>
+    <details><summary>Precision과 Trueness는 어떻게 다른가요?</summary><p>Precision은 반복해서 쟀을 때 흔들림, Trueness는 참값과의 체계적인 차이입니다. Trueness가 나쁘면 깨끗하게 보여도 엉뚱한 곳을 집습니다.</p></details>
+    <details><summary>캡처 후 언제 로봇을 움직여도 되나요?</summary><p>capture API가 돌아오면(취득 완료) 바로 움직여도 됩니다. 포인트 클라우드 처리는 그 뒤에 GPU에서 진행됩니다.</p></details>
+  </div>
+</section>
+
+<section aria-labelledby="kb">
+  <h3 id="kb">KB 페이지</h3>
+  <ul class="pages">
+    <li><a href="https://support.zivid.com/en/latest/camera/support/faq.html#getting-started-with-3d">FAQ › Getting started with 3D</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/academy/camera/point-cloud-capture-process.html">Point Cloud Capture Process</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/point-cloud-structure-and-output-formats.html">Point Cloud Structure and Output Formats</a></li>
+    <li><a href="https://support.zivid.com/en/latest/camera/reference-articles/specs_terminology.html">Zivid Specs Terminology</a></li>
+  </ul>
+</section>
+
+<footer class="nav">
+  <span></span>
+  <a href="index.html">교육 과정 · 기초 0 / 10</a>
+  <a href="01-choose-and-mount-camera.html">다음 → 1 · 모델 고르고 설치하기</a>
+</footer>
+<p class="note">출처: 위 KB 페이지 4개(2026-11-23 확인). 상자·과녁·격자 그림과 포인트 값은 설명용 예시입니다.</p>
+
+</div>
+
+</body></html>

@@ -9,6 +9,7 @@
   --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
   --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
   --day2:#6a52c7; --day2-soft:#ece8fb;
+  --ax-x:#d32f2f; --ax-y:#1b8447; --ax-z:#2563eb; /* XYZ 축 = RGB */
   --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
   --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -16,11 +17,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:1000px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
@@ -33,6 +34,7 @@ a{color:inherit}
 header{display:flex;flex-direction:column;gap:12px}
 section{display:flex;flex-direction:column;gap:16px}
 svg text{font-family:var(--f-body)}
+.f-axx{fill:var(--ax-x)} .s-axx{stroke:var(--ax-x)} .f-axy{fill:var(--ax-y)} .s-axy{stroke:var(--ax-y)} .f-axz{fill:var(--ax-z)} .s-axz{stroke:var(--ax-z)}
 .f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)}
 .f-acs{fill:var(--accent-soft)} .f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
 .f-d2{fill:var(--day2)} .s-d2{stroke:var(--day2)} .f-d2s{fill:var(--day2-soft)}
@@ -366,8 +368,8 @@ details.more>summary:focus-visible{outline:2px solid var(--accent);outline-offse
 
   <article class="stop d2">
     <div class="pic"><svg viewBox="0 0 200 140" role="img" aria-label="좌표축과 변환 행렬">
-      <g stroke-width="3" stroke-linecap="round"><path d="M40 100 L40 40" class="s-ac"/><path d="M40 100 L100 100" class="s-wm"/><path d="M40 100 L14 120" class="s-d2"/></g>
-      <text x="44" y="38" class="f-ac" font-size="12" font-weight="700">Z</text><text x="104" y="104" class="f-wm" font-size="12" font-weight="700">X</text><text x="6" y="132" class="f-d2" font-size="12" font-weight="700">Y</text>
+      <g stroke-width="3" stroke-linecap="round"><path d="M40 100 L40 40" class="s-axz"/><path d="M40 100 L100 100" class="s-axx"/><path d="M40 100 L14 120" class="s-axy"/></g>
+      <text x="44" y="38" class="f-axz" font-size="12" font-weight="700">Z</text><text x="104" y="104" class="f-axx" font-size="12" font-weight="700">X</text><text x="6" y="132" class="f-axy" font-size="12" font-weight="700">Y</text>
       <g font-family="monospace" font-size="11" class="f-fg"><rect x="116" y="30" width="74" height="74" rx="6" class="f-d2s"/>
       <text x="124" y="50">R  R  R  t</text><text x="124" y="66">R  R  R  t</text><text x="124" y="82">R  R  R  t</text><text x="124" y="98">0  0  0  1</text></g>
       <text x="153" y="124" text-anchor="middle" class="f-mu" font-size="11">4×4 Transform</text>

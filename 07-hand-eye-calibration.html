@@ -9,6 +9,7 @@
   --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
   --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
   --day2:#6a52c7; --day2-soft:#ece8fb;
+  --ax-x:#d32f2f; --ax-y:#1b8447; --ax-z:#2563eb; /* XYZ 축 = RGB */
   --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
   --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -16,11 +17,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
@@ -42,6 +43,7 @@ section{display:flex;flex-direction:column;gap:14px}
 .scroll{overflow-x:auto}
 .scroll svg{display:block;min-width:640px;width:100%;height:auto}
 svg text{font-family:var(--f-body)}
+.f-axx{fill:var(--ax-x)} .s-axx{stroke:var(--ax-x)} .f-axy{fill:var(--ax-y)} .s-axy{stroke:var(--ax-y)} .f-axz{fill:var(--ax-z)} .s-axz{stroke:var(--ax-z)}
 .f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
 .f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
 .f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
@@ -353,9 +355,9 @@ h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:4
     
     <path d="M150 62 L95 250 L265 250 Z" class="f-ac" fill-opacity=".10"/><path d="M150 62 L95 250 M150 62 L265 250" class="s-ac" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
     <g transform="translate(150 62) rotate(0) scale(0.0932) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.3 1.04"><circle cx="118.5" cy="62.28" r="2.86" class="f-wm s-wm" fill-opacity=".35"/><circle cx="150" cy="62" r="2.6" class="f-ac s-ac" fill-opacity=".35"/></g>
-    <g class="s-ac" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M230 96 h28 M230 96 v28"/></g>
-    <text x="262" y="100" class="f-ac" font-size="12" font-weight="700">X</text>
-    <text x="226" y="138" class="f-ac" font-size="12" font-weight="700">Y</text>
+    <g stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M230 96 h28" class="s-axx"/><path d="M230 96 v28" class="s-axy"/></g>
+    <text x="262" y="100" class="f-axx" font-size="12" font-weight="700">X</text>
+    <text x="226" y="138" class="f-axy" font-size="12" font-weight="700">Y</text>
     <text x="232" y="160" class="f-ac" font-size="12.5" font-weight="700">카메라 기준</text>
     <rect x="160" y="212" width="40" height="50" rx="6" fill="#e0507a"/>
     <path d="M200 222 q18 0 18 14 q0 14 -18 14" fill="none" stroke="#e0507a" stroke-width="6"/>
@@ -363,9 +365,9 @@ h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:4
     <path class="rk" d="M510 236 L510 160 L440 118 L412 168"/>
     <circle cx="510" cy="160" r="10" fill="#22292f"/><circle cx="440" cy="118" r="10" fill="#22292f"/>
     <path d="M412 168 l-10 20 M412 168 l12 18" stroke="#22292f" stroke-width="5" stroke-linecap="round"/>
-    <g stroke-width="3.5" stroke-linecap="round" fill="none" class="s-fg"><path d="M580 250 h30 M580 250 v-30"/></g>
-    <text x="614" y="255" class="f-fg" font-size="12" font-weight="700">X</text>
-    <text x="574" y="214" class="f-fg" font-size="12" font-weight="700">Z</text>
+    <g stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M580 250 h30" class="s-axx"/><path d="M580 250 v-30" class="s-axz"/></g>
+    <text x="614" y="255" class="f-axx" font-size="12" font-weight="700">X</text>
+    <text x="574" y="214" class="f-axz" font-size="12" font-weight="700">Z</text>
     <text x="596" y="284" text-anchor="middle" class="f-fg" font-size="12.5" font-weight="700">로봇 기준</text>
     <rect x="236" y="14" width="210" height="44" rx="16" class="f-sf s-ln" stroke-width="2"/>
     <text x="341" y="42" text-anchor="middle" class="f-fg" font-size="14.5" font-weight="700">컵은 (100, 50, 600) mm야!</text>
@@ -757,7 +759,18 @@ var RIG = (function () {
     var base = new T.Mesh(new T.BoxGeometry(w, .02, d), new T.MeshStandardMaterial({ color: 0x3a3f44 })); base.position.y = .01; grp.add(base);
     return grp;
   }
-  function axes(v, pos, size) { var a = new T.AxesHelper(size); a.position.copy(pos); v.scene.add(a); return a; }
+  /* XYZ = RGB. dx, dy, dz: directions of the frame's X, Y, Z axes in three coords (three itself is Y-up) */
+  function axes(v, pos, size, dx, dy, dz) {
+    var g = new T.Group(); g.position.copy(pos);
+    [[dx, '--ax-x'], [dy, '--ax-y'], [dz, '--ax-z']].forEach(function (a) {
+      var m = new T.MeshBasicMaterial({ depthTest: false, transparent: true }); onTheme(function () { m.color.set(cssv(a[1])); });
+      var ax = new T.Group(), h = size * .22, r = .007;
+      var rod = new T.Mesh(new T.CylinderGeometry(r, r, size - h, 12), m), tip = new T.Mesh(new T.ConeGeometry(r * 3, h, 16), m);
+      rod.position.y = (size - h) / 2; tip.position.y = size - h / 2; rod.renderOrder = tip.renderOrder = 5;
+      ax.add(rod); ax.add(tip); ax.quaternion.setFromUnitVectors(UP, a[0]); g.add(ax);
+    });
+    v.scene.add(g); return g;
+  }
   function sampleObject(count, seed) {
     var r = rng(seed), W = .6, H = .25, D = .4, cx = .1, cr = .1, ch = .15;
     var F = [
@@ -830,7 +843,7 @@ var RIG = (function () {
   var mode = 'eih';
   var Bs = V3(-.55, 0, 0);
   var rb = R.robot(v, Bs);
-  R.axes(v, V3(Bs.x, .105, Bs.z), .32);
+  R.axes(v, V3(Bs.x, .105, Bs.z), .32, V3(1, 0, 0), V3(0, 0, -1), V3(0, 1, 0)); /* robot base: Z up */
 
   /* ---- Eye-in-Hand: board fixed on the table, camera on the flange ---- */
   var PB = V3(.45, 0, 0), boardFixed = R.boardMesh(.5, .4); boardFixed.position.copy(PB); v.scene.add(boardFixed);

@@ -9,6 +9,7 @@
   --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
   --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
   --day2:#6a52c7; --day2-soft:#ece8fb;
+  --ax-x:#d32f2f; --ax-y:#1b8447; --ax-z:#2563eb; /* XYZ 축 = RGB */
   --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
   --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -16,11 +17,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.25}
@@ -40,6 +41,7 @@ section{display:flex;flex-direction:column;gap:14px}
 .scroll{overflow-x:auto}
 .scroll svg{display:block;min-width:640px;width:100%;height:auto}
 svg text{font-family:var(--f-body)}
+.f-axx{fill:var(--ax-x)} .s-axx{stroke:var(--ax-x)} .f-axy{fill:var(--ax-y)} .s-axy{stroke:var(--ax-y)} .f-axz{fill:var(--ax-z)} .s-axz{stroke:var(--ax-z)}
 .f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
 .f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
 .f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
@@ -109,8 +111,8 @@ details p{margin-top:10px;color:var(--muted)}
     <path d="M606 136 L676 108" class="s-wm" stroke-width="1.5"/>
     <text x="676" y="96" text-anchor="middle" class="f-wm" font-size="12" font-weight="700">X · Y · Z</text>
     <text x="676" y="74" text-anchor="middle" class="f-wm" font-size="11">포인트 하나</text>
-    <g stroke-width="2" stroke-linecap="round"><path d="M410 205 h36" class="s-wm"/><path d="M410 205 v-36" class="s-ac"/><path d="M410 205 l-22 16" class="s-fg"/></g>
-    <g font-size="11" font-weight="700"><text x="450" y="209" class="f-wm">X</text><text x="406" y="163" class="f-ac">Y</text><text x="378" y="232" class="f-fg">Z</text></g>
+    <g stroke-width="2" stroke-linecap="round"><path d="M410 205 h36" class="s-axx"/><path d="M410 205 v-36" class="s-axy"/><path d="M410 205 l-22 16" class="s-axz"/></g>
+    <g font-size="11" font-weight="700"><text x="450" y="209" class="f-axx">X</text><text x="406" y="163" class="f-axy">Y</text><text x="378" y="232" class="f-axz">Z</text></g>
     <text x="555" y="232" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">포인트마다 RGB + X·Y·Z (mm) + SNR</text>
   </svg>
   </div>

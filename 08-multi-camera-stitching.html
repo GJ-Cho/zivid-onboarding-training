@@ -9,6 +9,7 @@
   --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
   --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
   --day2:#6a52c7; --day2-soft:#ece8fb;
+  --ax-x:#d32f2f; --ax-y:#1b8447; --ax-z:#2563eb; /* XYZ 축 = RGB */
   --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
   --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
   --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -16,11 +17,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
   --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
-  --day2:#a593f2; --day2-soft:#2a2445; color-scheme:dark}
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
 .wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
@@ -42,6 +43,7 @@ section{display:flex;flex-direction:column;gap:14px}
 .scroll{overflow-x:auto}
 .scroll svg{display:block;min-width:640px;width:100%;height:auto}
 svg text{font-family:var(--f-body)}
+.f-axx{fill:var(--ax-x)} .s-axx{stroke:var(--ax-x)} .f-axy{fill:var(--ax-y)} .s-axy{stroke:var(--ax-y)} .f-axz{fill:var(--ax-z)} .s-axz{stroke:var(--ax-z)}
 .f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
 .f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
 .f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
@@ -233,7 +235,7 @@ h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:4
 .v3d-fallback svg{width:100%;height:auto}
 .l3{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--fg);opacity:.95}
 .l3.c1{color:var(--c1);border-color:var(--c1)}.l3.c2{color:var(--c2);border-color:var(--c2)}.l3.c3{color:var(--c3);border-color:var(--c3)}
-.l3.big{font-size:14px;color:var(--accent);border-color:var(--accent)}
+.l3.dn{translate:0 150%} .l3.big{font-size:14px;color:var(--accent);border-color:var(--accent)}
 .hint{position:absolute;right:12px;top:10px;font-size:12.5px;color:var(--muted);pointer-events:none}
 .vbar{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .vbtn{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:7px 16px;background:var(--accent);color:#fff;cursor:pointer}
@@ -331,16 +333,16 @@ h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:4
   <div class="mx">
     <div class="panel">
       <svg viewBox="0 0 420 394" role="img" aria-label="위에서 본 두 Zivid 카메라와 같은 점 P. 카메라 1은 P를 (300, 0, 1016)으로, 카메라 2는 (0, 0, 1000)으로 본다.">
-        <defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="f-mu"/></marker></defs>
+        <defs><marker id="ah8x" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="f-axx"/></marker><marker id="ah8z" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="f-axz"/></marker></defs>
         <text x="12" y="24" class="f-mu" font-size="13">위에서 본 모습 (1칸 = 200&nbsp;mm)</text>
         <g class="s-ln" stroke-width="1"><path d="M60 40V370M110 40V370M160 40V370M210 40V370M260 40V370M310 40V370M360 40V370"/><path d="M20 80H400M20 130H400M20 180H400M20 230H400M20 280H400M20 330H400"/></g>
         <path d="M110 330 L185 76" style="stroke:var(--c1)" stroke-width="2.5" stroke-dasharray="6 5"/>
         <path d="M310 292.5 L185 76" style="stroke:var(--c2)" stroke-width="2.5" stroke-dasharray="6 5"/>
         <g transform="translate(110 330) rotate(180) scale(0.07) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.00 0.80"><circle cx="133.66" cy="329.79" r="2.20" class="f-wm s-wm" fill-opacity=".35"/><circle cx="110" cy="330" r="2" class="f-ac s-ac" fill-opacity=".35"/></g>
-        <path d="M110 330 h60" class="s-mu" stroke-width="2" marker-end="url(#ah8)"/>
-        <path d="M110 330 v-60" class="s-mu" stroke-width="2" marker-end="url(#ah8)"/>
-        <text x="174" y="346" class="f-mu" font-size="13">x</text>
-        <text x="94" y="268" class="f-mu" font-size="13">z</text>
+        <path d="M110 330 h60" class="s-axx" stroke-width="2.5" marker-end="url(#ah8x)"/>
+        <path d="M110 330 v-60" class="s-axz" stroke-width="2.5" marker-end="url(#ah8z)"/>
+        <text x="174" y="346" class="f-axx" font-size="14" font-weight="700">x</text>
+        <text x="94" y="268" class="f-axz" font-size="14" font-weight="700">z</text>
         <rect x="92" y="353" width="36" height="4" rx="2" style="fill:var(--c1)"/>
         <g transform="translate(310 292.5) rotate(-30)"><g transform="translate(0 0) rotate(180) scale(0.07) translate(-416 -279)"><use href="#zkbtop" width="515" height="379"/></g><g stroke-width="1" stroke-dasharray="1.00 0.80"><circle cx="23.66" cy="-0.21" r="2.20" class="f-wm s-wm" fill-opacity=".35"/><circle cx="0" cy="0" r="2" class="f-ac s-ac" fill-opacity=".35"/></g><rect x="-18" y="23" width="36" height="4" rx="2" style="fill:var(--c2)"/></g>
         <circle cx="185" cy="76" r="8" class="f-ac"/>
@@ -633,7 +635,18 @@ var RIG = (function () {
     var base = new T.Mesh(new T.BoxGeometry(w, .02, d), new T.MeshStandardMaterial({ color: 0x3a3f44 })); base.position.y = .01; grp.add(base);
     return grp;
   }
-  function axes(v, pos, size) { var a = new T.AxesHelper(size); a.position.copy(pos); v.scene.add(a); return a; }
+  /* XYZ = RGB. dx, dy, dz: directions of the frame's X, Y, Z axes in three coords (three itself is Y-up) */
+  function axes(v, pos, size, dx, dy, dz) {
+    var g = new T.Group(); g.position.copy(pos);
+    [[dx, '--ax-x'], [dy, '--ax-y'], [dz, '--ax-z']].forEach(function (a) {
+      var m = new T.MeshBasicMaterial({ depthTest: false, transparent: true }); onTheme(function () { m.color.set(cssv(a[1])); });
+      var ax = new T.Group(), h = size * .22, r = .007;
+      var rod = new T.Mesh(new T.CylinderGeometry(r, r, size - h, 12), m), tip = new T.Mesh(new T.ConeGeometry(r * 3, h, 16), m);
+      rod.position.y = (size - h) / 2; tip.position.y = size - h / 2; rod.renderOrder = tip.renderOrder = 5;
+      ax.add(rod); ax.add(tip); ax.quaternion.setFromUnitVectors(UP, a[0]); g.add(ax);
+    });
+    v.scene.add(g); return g;
+  }
   function sampleObject(count, seed) {
     var r = rng(seed), W = .6, H = .25, D = .4, cx = .1, cr = .1, ch = .15;
     var F = [
@@ -717,7 +730,7 @@ var RIG = (function () {
       sets.push({ arr: vw.own.map(function (p) { return p.add(Rr); }), colorVar: d[1] });
     });
     R.cloud(v, sets);
-    R.axes(v, Rr.clone().add(V3(0, .002, 0)), .35);
+    R.axes(v, Rr.clone().add(V3(0, .002, 0)), .35, V3(-1, 0, 0), V3(0, -1, 0), V3(0, 0, 1)); /* camera frame: X to projector, Y down, Z forward */
     v.label('실제 물체', L.clone().add(V3(0, .6, 0)));
     v.label('변환 없이 그냥 합치면?', Rr.clone().add(V3(0, .62, 0)), 'big');
   })();
@@ -728,7 +741,7 @@ var RIG = (function () {
     var v = R.makeViewer(el, { target: V3(0, .45, 0), radius: 4, theta: .35, phi: 1.05 });
     R.grid(v, 4, .25);
     var B = V3(0, 0, 0); v.scene.add(R.boardMesh(.66, .53));
-    R.axes(v, V3(-.33, .03, .265), .28);
+    R.axes(v, V3(-.231, .022, -.166), .28, V3(1, 0, 0), V3(0, 0, 1), V3(0, -1, 0)); /* board frame: first inner corner, Z into the board */
     var corners = R.rect(V3(0, .03, 0), .33, .265);
     var poleM = new T.MeshStandardMaterial({ roughness: .6 }); R.onTheme(function () { poleM.color.set(R.cssv('--muted')); });
     [[V3(-1.05, 1.15, .55), '--c1', 'c1', '카메라 1 (기준)'], [V3(0, 1.35, 1.05), '--c2', 'c2', '카메라 2'], [V3(1.05, 1.15, .55), '--c3', 'c3', '카메라 3']].forEach(function (d) {
@@ -740,7 +753,7 @@ var RIG = (function () {
       var arm = R.link(.014, poleM); arm.set(V3(C.x, C.y + .07, C.z + .12 * sz), V3(C.x, C.y + .07, C.z)); v.scene.add(arm);
       v.label(d[3], C.clone().add(V3(0, .2, 0)), d[2]);
     });
-    v.label('보드 = 모든 카메라가 함께 보는 기준', V3(0, .08, 0), 'big');
+    v.label('보드 = 모든 카메라가 함께 보는 기준', V3(0, 0, .3), 'big dn');
   })();
 
   /* 4. robot-mounted camera (eye-in-hand) */
@@ -750,7 +763,7 @@ var RIG = (function () {
     R.grid(v, 4, .25);
     var PB = V3(.45, 0, 0); R.objectMesh(v, PB);
     var Bs = V3(-.55, 0, 0), rb = R.robot(v, Bs);
-    R.axes(v, V3(Bs.x, .105, Bs.z), .32);
+    R.axes(v, V3(Bs.x, .105, Bs.z), .32, V3(1, 0, 0), V3(0, 0, -1), V3(0, 1, 0)); /* robot base: Z up */
     var LOOK = V3(PB.x, .2, PB.z);
     var P = [V3(.15, .72, .45), V3(.55, .9, -.35), V3(.05, .7, -.2)];
     /* camera top leans toward the robot base; flange -> bracket post -> plate on the camera top */
@@ -779,7 +792,7 @@ var RIG = (function () {
       if (txt !== lastTxt && chip) { chip.textContent = txt; lastTxt = txt; }
     });
     pose(P[0]);
-    v.label('로봇 베이스 = 공통 기준', V3(Bs.x, .12, Bs.z), 'big');
+    v.label('로봇 베이스 = 공통 기준', V3(Bs.x, 0, Bs.z), 'big dn');
     v.label('Zivid 카메라', function () { return R.tmp2.copy(cur).add(V3(0, .42, 0)); }, 'c1');
   })();
 

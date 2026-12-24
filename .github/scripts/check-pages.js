@@ -1,7 +1,7 @@
 // 교육 페이지 자동 검사. 실행: node .github/scripts/check-pages.js [페이지.html ...]
 //  1. 옛 내용: SDK 2.10 이하, Zivid One+
 //  2. 축 색: X 빨강, Y 초록, Z 파랑 (SVG 글자와, 스크립트가 그리는 3D 이름표)
-//  3. PC·휴대폰 너비에서 가로 넘침, 스크립트 오류
+//  3. PC·휴대폰 너비에서 가로 넘침, 스크립트 오류, 없는 파일. 접힌 글을 펴고 버튼을 한 번씩 누르며 본다
 // 규칙에 맞는데도 걸리면 그 요소에 data-check-skip="이유"를 붙인다. (3D 이름표에는 통하지 않는다)
 const fs = require('fs');
 const path = require('path');
@@ -25,9 +25,14 @@ function axisColorOk(axis, [r, g, b]) {
 
 // 페이지 안에서 실행된다
 function readPage() {
-  const old = /(?:SDK|버전)\s*v?2\.(?:\d|10)(?!\d)|One\s?\+/;
-  const found = { old: [], axes: [], overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  const old = /SDK[^\d]{0,8}(?:1\.\d+|2\.(?:\d|10))(?!\d)|(?<![\d.])(?:1\.\d+|2\.(?:\d|10))(?:\.\d+)?\s*SDK|One\s?\+|One Plus|Zivid\s?1\+/i;
+  const found = { old: [], axes: [] };
   const skip = (el) => el.closest('script, style, [data-check-skip]');
+  const checkOld = (raw) => {
+    const t = raw.replace(/\s+/g, ' ').trim();
+    const m = t.match(old);
+    if (m) found.old.push(t.slice(Math.max(0, m.index - 20), m.index + 40));
+  };
   const oldBlocks = new Set();
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walker.nextNode()); ) {
@@ -37,9 +42,10 @@ function readPage() {
     const block = el.closest('p, li, td, th, h1, h2, h3, h4, summary, pre, text') || el;
     if (oldBlocks.has(block)) continue;
     oldBlocks.add(block);
-    const t = block.textContent.replace(/\s+/g, ' ').trim();
-    const m = t.match(old);
-    if (m) found.old.push(t.slice(Math.max(0, m.index - 20), m.index + 40));
+    checkOld(block.textContent);
+  }
+  for (const el of document.querySelectorAll('[alt], [aria-label], [title]')) {
+    if (!skip(el)) for (const a of ['alt', 'aria-label', 'title']) checkOld(el.getAttribute(a) || '');
   }
   const axisOf = (label) => (label.match(/^([XYZ])(?![A-Za-z0-9])(?!\s*[·,/]\s*[XYZ])/) || [])[1]; // "X · Y · Z"는 축 하나가 아니다
   for (const [label, fill] of window.__canvasText) {
@@ -57,6 +63,24 @@ function readPage() {
     found.axes.push({ axis, label, fill, rgb: (fill.match(/[\d.]+/g) || []).slice(0, 3).map(Number) });
   }
   return found;
+}
+
+// 접힌 글을 모두 펴고 버튼을 한 번씩 누르며, 가장 많이 넘친 순간을 돌려준다 (페이지 안에서 실행)
+function widestOverflow() {
+  const doc = document.documentElement;
+  let worst = { px: 0, when: '' };
+  const measure = (when) => {
+    const px = doc.scrollWidth - doc.clientWidth;
+    if (px > worst.px) worst = { px, when };
+  };
+  measure('처음 화면');
+  for (const d of document.querySelectorAll('details')) d.open = true;
+  measure('접힌 글을 폈을 때');
+  for (const b of document.querySelectorAll('button, [role=tab], input[type=radio], input[type=checkbox]')) {
+    b.click();
+    measure(`"${(b.textContent || b.id).trim().slice(0, 20)}" 누른 뒤`);
+  }
+  return worst;
 }
 
 // 3D 이름표는 캔버스에 글자를 써서 만든다. 실제로 쓴 글자와 색을 적어 둔다 (페이지 안에서 실행)
@@ -81,14 +105,18 @@ function recordCanvasText() {
     for (const { colorScheme, ...viewport } of VIEWS) {
       const page = await browser.newPage({ viewport, colorScheme });
       page.on('pageerror', (e) => problems.add(`${file}: 스크립트 오류 ${e.message}`));
+      page.on('requestfailed', (r) => r.url().startsWith('file:') && problems.add(`${file}: 없는 파일 ${path.basename(r.url())}`));
       await page.route(/^https?:/, (r) => r.abort()); // 바깥 글꼴 없이도 넘치지 않아야 한다
       await page.addInitScript(recordCanvasText);
       await page.goto('file://' + path.resolve(root, file));
       await page.waitForTimeout(300);
-      const r = await page.evaluate(readPage);
-      for (const t of r.old) problems.add(`${file}: 옛 내용 "${t}"`);
-      if (r.overflow > 0) problems.add(`${file}: ${viewport.width}px에서 가로로 ${r.overflow}px 넘침`);
-      checkAxes(r.axes);
+      const before = await page.evaluate(readPage);
+      const overflow = await page.evaluate(widestOverflow);
+      await page.waitForTimeout(300);
+      const after = await page.evaluate(readPage); // 버튼을 눌러야 나오는 글자까지 본다
+      for (const t of [...before.old, ...after.old]) problems.add(`${file}: 옛 내용 "${t}"`);
+      if (overflow.px > 0) problems.add(`${file}: ${viewport.width}px에서 가로로 ${overflow.px}px 넘침 (${overflow.when})`);
+      checkAxes([...before.axes, ...after.axes]);
       await page.close();
     }
   }

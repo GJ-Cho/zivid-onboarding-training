@@ -572,7 +572,7 @@ section :is(h2,h3)[id]{scroll-margin-top:84px}
   <div class="cards">
     <div class="card"><span class="pill">따로 찍을 때 2D 설정</span><p>전체 해상도로, 프로젝터를 켜고</p></div>
     <div class="card"><span class="pill">따로 찍을 때 3D 설정</span><p><span class="sl">픽셀을 줄여서(subsample), <b>컬러 없이</b></span><span class="sl"><code>capture_3d()</code>는 컬러 설정을 무시하고 3D만 찍습니다. 그만큼 캡처와 처리 시간이 줄어듭니다.</span></p></div>
-    <div class="card"><span class="pill w">픽셀 짝 맞추기</span><p><span class="sl">2D와 3D의 해상도가 다르면 같은 픽셀 번호가 같은 곳이 아닙니다.</span><span class="sl">3D를 다시 늘리거나(<code>Resampling</code>), <code>pixelMapping</code>으로 번호를 바꾸거나, 포인트 클라우드에 붙은 색을 꺼내 씁니다.</span></p></div>
+    <div class="card"><span class="pill w">2D와 3D의 픽셀 맞추기</span><p><span class="sl">2D와 3D의 해상도가 다르면 같은 픽셀 번호가 같은 곳이 아닙니다.</span><span class="sl">3D를 다시 늘리거나(<code>Resampling</code>), <code>pixelMapping</code>으로 번호를 바꾸거나, 포인트 클라우드에 붙은 색을 꺼내 씁니다.</span></p></div>
   </div>
 </section>
 
@@ -618,7 +618,7 @@ section :is(h2,h3)[id]{scroll-margin-top:84px}
     <div class="cards">
       <div class="card"><span class="pill">경계를 또렷하게</span><p>Diffuse, <span class="nw">Semi-Specular</span>, Specular에서 3D 경계가 뭉개지면 Noise Repair를 끕니다.</p></div>
       <div class="card"><span class="pill">원통 모양 지키기</span><p><span class="nw">Semi-Specular와</span> Specular에서 Contrast Distortion Correction을 켭니다.</p></div>
-      <div class="card"><span class="pill w">벽 반사로 물결이 지면</span><p>Diffuse와 <span class="nw">Semi-Specular에서</span> Noise Filter Suppression을 켜고 Gaussian Smoothing을 줄입니다.</p></div>
+      <div class="card"><span class="pill w">벽 반사로 물결무늬가 생길 때</span><p>Diffuse와 <span class="nw">Semi-Specular에서</span> Noise Filter Suppression을 켜고 Gaussian Smoothing을 줄입니다.</p></div>
     </div>
     <p class="note"><span class="sl">카메라에 따라 없는 Preset이 있습니다. 예: Z3 XL250과 Z2+ MR60에는 <span class="nw">Semi-Specular가</span>, Zivid 2에는 Small Features가 없습니다.</span><span class="sl">재질별 설명은 <a href="03-capture-settings.html">3번 교재</a>에도 있습니다.</span></p>
   </div>
@@ -632,9 +632,9 @@ section :is(h2,h3)[id]{scroll-margin-top:84px}
   <h3 class="sub">주변 조명이 캡처에 주는 영향</h3>
   <p class="say"><span class="sl">카메라는 <b>자기 프로젝터의 빛</b>으로 3D를 만듭니다. 천장 조명이나 햇빛 같은 외부 광원은 방해되는 빛, 곧 노이즈입니다.</span><span class="sl">영향은 두 가지입니다. <b>밝을수록</b> 노이즈가 늘고, <b>깜빡이면</b> 물결무늬나 색 얼룩이 생깁니다.</span></p>
   <div class="cards">
-    <div class="card"><span class="pill">1 · 먼저 빛을 막기</span><p><span class="sl">필요 없는 조명은 끄고, 끌 수 없으면 어두운 커튼으로 가립니다.</span><span class="sl">KB가 시험하는 밝기는 약 1,500–3,000&nbsp;lux까지입니다. 직사광선(32,000&nbsp;lux 이상)은 꼭 막아야 합니다.</span></p></div>
-    <div class="card"><span class="pill">2 · 깜빡임 재기</span><p><span class="sl">전등은 전기 주파수에 맞춰 눈에 안 보이게 깜빡일 수 있습니다. 한국은 60&nbsp;Hz입니다.</span><span class="sl">현장 조명의 주파수를 모르면 Studio가 재어 줍니다. Capture 칸의 점 세 개 메뉴에서 <b>Measure scene lighting conditions</b>를 누릅니다.</span></p></div>
-    <div class="card"><span class="pill">3 · 깜빡임에 맞추기</span><p><span class="sl">Preset을 고른 뒤 Studio의 <b>Ambient Light Adaption</b>을 켜거나, <b>50/60&nbsp;Hz용</b> Preset을 씁니다. 캡처는 더 길어질 수 있습니다.</span><span class="sl">노출 시간을 직접 맞춘다면 60&nbsp;Hz는 <b>8,333</b>이나 <b>16,667&nbsp;µs</b>, 50&nbsp;Hz는 <b>10,000</b>이나 <b>20,000&nbsp;µs</b>입니다.</span></p></div>
+    <div class="card"><span class="pill">1 · 외부 빛 차단</span><p><span class="sl">필요 없는 조명은 끄고, 끌 수 없으면 어두운 커튼으로 가립니다.</span><span class="sl">KB가 시험하는 밝기는 약 1,500–3,000&nbsp;lux까지입니다. 직사광선(32,000&nbsp;lux 이상)은 꼭 막아야 합니다.</span></p></div>
+    <div class="card"><span class="pill">2 · 깜빡임 측정</span><p><span class="sl">전등은 전기 주파수에 맞춰 눈에 안 보이게 깜빡일 수 있습니다. 한국은 60&nbsp;Hz입니다.</span><span class="sl">현장 조명의 주파수를 모르면 Studio로 측정할 수 있습니다. Capture 칸의 점 세 개 메뉴에서 <b>Measure scene lighting conditions</b>를 누릅니다.</span></p></div>
+    <div class="card"><span class="pill">3 · 설정 조정</span><p><span class="sl">Preset을 고른 뒤 Studio의 <b>Ambient Light Adaption</b>을 켜거나, <b>50/60&nbsp;Hz용</b> Preset을 씁니다. 캡처는 더 길어질 수 있습니다.</span><span class="sl">노출 시간을 직접 맞춘다면 60&nbsp;Hz는 <b>8,333</b>이나 <b>16,667&nbsp;µs</b>, 50&nbsp;Hz는 <b>10,000</b>이나 <b>20,000&nbsp;µs</b>입니다.</span></p></div>
   </div>
 </section>
 
@@ -679,17 +679,17 @@ section :is(h2,h3)[id]{scroll-margin-top:84px}
     <li><span class="k">2</span><div><b>인필드 검증과 보정</b> <span data-app-read="piece bin">· 보정판을 빈 <b>바닥과 윗면</b> 높이에 놓고 확인합니다. 평균 오차는 0.1%보다 작아야 정상이고, 결과가 좋으면 보정은 하지 않습니다. 보정할 때는 바닥 두어 곳, 윗면 두어 곳이면 충분합니다. (<a href="06-camera-health.html">6번 교재</a>)</span><span data-app-read="depal" hidden>· 보정판을 작업 범위의 <b>맨 아래와 맨 위</b> 높이에 놓고 확인합니다. 평균 오차는 0.1%보다 작아야 정상이고, 결과가 좋으면 보정은 하지 않습니다. 보정할 때는 작업 공간 전체에 고루 놓습니다. (<a href="06-camera-health.html">6번 교재</a>)</span></div></li>
     <li><span class="k">3</span><div><b><span class="nw">핸드-아이</span> 캘리브레이션</b> <span>· 카메라가 본 위치를 로봇이 갈 위치로 바꾸는 준비입니다. 바로 아래에서 설명합니다.</span></div></li>
   </ol>
-  <h3 class="sub" id="he"><span class="nw">핸드-아이</span> 캘리브레이션 · 카메라와 로봇 잇기</h3>
+  <h3 class="sub" id="he"><span class="nw">핸드-아이</span> 캘리브레이션 · 카메라와 로봇의 위치 관계</h3>
   <p class="say"><span class="sl">카메라는 물건 위치를 <b>카메라 기준</b>으로 알려 주고, 로봇은 <b>로봇 기준</b>으로 움직입니다.</span><span class="sl">둘 사이의 위치 관계를 구하는 일이 <span class="nw">핸드-아이</span> 캘리브레이션입니다. 이 값이 틀리면 물건을 잘 찾아도 엉뚱한 곳을 집습니다.</span></p>
   <div class="cards">
     <div class="card"><span class="pill">구하는 값</span><p><span class="sl"><b>로봇 장착</b>: 로봇 손끝(플랜지)에서 본 카메라의 자세</span><span class="sl"><b>고정 설치</b>: 로봇 베이스에서 본 카메라의 자세</span></p></div>
     <div class="card"><span class="pill">하는 방법</span><p><span class="sl">로봇 자세를 바꿔 가며 보정판을 <b>10–20번</b> 찍고, 찍을 때의 로봇 자세를 함께 기록합니다.</span><span class="sl">처음이면 코딩이 필요 없는 <b>Zivid Studio</b>로 합니다.</span></p></div>
-    <div class="card"><span class="pill">끝나면 확인</span><p><span class="sl">로봇으로 정해진 점을 직접 짚어 보는 <b>터치 테스트</b>를 합니다(KB 권장).</span><span class="sl">자세한 방법은 <a href="07-hand-eye-calibration.html">7번 교재</a>에 있습니다.</span></p></div>
+    <div class="card"><span class="pill">결과 확인</span><p><span class="sl">로봇으로 정해진 점을 직접 짚어 보는 <b>터치 테스트</b>를 합니다(KB 권장).</span><span class="sl">자세한 방법은 <a href="07-hand-eye-calibration.html">7번 교재</a>에 있습니다.</span></p></div>
   </div>
   <h3 class="sub">함께 확인할 것</h3>
   <div class="cards">
-    <div class="card"><span class="pill">로봇도 확인</span><p>로봇 자체의 위치 정확도가 좋아야 합니다. 로봇 캘리브레이션은 로봇 회사에 문의합니다.</p></div>
-    <div class="card"><span class="pill">펌웨어 맞추기</span><p>새 카메라에는 내 프로그램의 SDK보다 새 펌웨어가 들어 있을 수 있습니다. 쓰는 SDK 버전에 맞춥니다.</p></div>
+    <div class="card"><span class="pill">로봇 정확도</span><p>로봇 자체의 위치 정확도가 좋아야 합니다. 로봇 캘리브레이션은 로봇 제조사에 문의합니다.</p></div>
+    <div class="card"><span class="pill">펌웨어 버전</span><p>새 카메라에는 내 프로그램의 SDK보다 새 펌웨어가 들어 있을 수 있습니다. 쓰는 SDK 버전에 맞춥니다.</p></div>
   </div>
   <h3 class="sub">필요한 곳만 남기면 빨라집니다 · ROI</h3>
   <div class="panel roi">
@@ -714,13 +714,13 @@ section :is(h2,h3)[id]{scroll-margin-top:84px}
   <h3 class="sub">잘못 집는 일이 늘었다면 이 순서로</h3>
   <ol class="steps">
     <li><span class="k">1</span><div><b>인필드 검증</b> <span>· 카메라가 재는 치수가 맞는지 보고, 틀어졌으면 인필드 보정을 합니다.</span></div></li>
-    <li><span class="k">2</span><div><b><span class="nw">핸드-아이</span> 다시</b> <span>· 인필드 보정을 했다면 <span class="nw">핸드-아이도</span> 다시 해야 할 수 있습니다.</span></div></li>
-    <li><span class="k">3</span><div><b>로봇 의심</b> <span>· 인필드는 좋은데 <span class="nw">핸드-아이</span> 잔차가 나쁘거나, 잔차는 좋은데 로봇 위치가 틀리면 로봇 회사에 문의합니다.</span></div></li>
+    <li><span class="k">2</span><div><b><span class="nw">핸드-아이</span> 캘리브레이션 재실시</b> <span>· 인필드 보정을 하면 카메라가 재는 값이 달라집니다. 그래서 <span class="nw">핸드-아이</span> 캘리브레이션도 새로 해야 할 수 있습니다.</span></div></li>
+    <li><span class="k">3</span><div><b>로봇 정확도 점검</b> <span>· 인필드 검증 결과는 정상인데 <span class="nw">핸드-아이</span> 잔차가 크거나, 잔차는 작은데 로봇이 엉뚱한 위치로 가면 로봇 쪽 문제일 수 있습니다. 로봇 제조사에 점검을 요청합니다.</span></div></li>
   </ol>
   <div class="cards">
     <div class="card"><span class="pill">로봇 장착이라면</span><p>보정판을 셀 안에 <b>계속 고정</b>해 두면, 생산을 멈추지 않고 인필드 검증과 <span class="nw">핸드-아이를</span> 자동으로 할 수 있습니다.</p></div>
     <div class="card"><span class="pill">고정 설치라면</span><p>플랜지와 그리퍼 사이에 <b>ArUco 마커</b>를 붙여 두면 <span class="nw">핸드-아이를</span> 자동으로 할 수 있습니다. 보정판을 로봇에 빨리 달고 뗄 수 있게 해 두면 인필드도 쉬워집니다.</p></div>
-    <div class="card"><span class="pill w">SDK를 올리면</span><p>카메라 펌웨어도 함께 올려야 합니다. SDK 버전마다 맞는 펌웨어가 정해져 있습니다.</p></div>
+    <div class="card"><span class="pill w">SDK를 업데이트할 때</span><p>카메라 펌웨어도 함께 올려야 합니다. SDK 버전마다 맞는 펌웨어가 정해져 있습니다.</p></div>
   </div>
 </section>
 
@@ -747,7 +747,7 @@ frame = camera.<b>capture_3d</b>(settings)                <span class="c"># 컬�
 placing = pool.submit(robot.place)                 <span class="c"># 캡처가 끝나면 로봇부터 출발</span>
 
 xyz = frame.<b>point_cloud</b>().copy_data("xyz")         <span class="c"># 그다음 포인트 클라우드</span>
-next_pose = find_pick_pose(xyz, objects.result())  <span class="c"># 해상도가 다르면 먼저 짝 맞추기(4번)</span>
+next_pose = find_pick_pose(xyz, objects.result())  <span class="c"># 해상도가 다르면 먼저 픽셀 맞추기(4번)</span>
 placing.result()</pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cpp" id="p9-cpp" aria-labelledby="t9-cpp" hidden>
@@ -762,7 +762,7 @@ const auto frame = camera.<b>capture3D</b>(settings);                          <
 auto placing = std::async(std::launch::async, [&amp;] { robot.place(); });  <span class="c">// 로봇부터 출발</span>
 
 const auto xyz = frame.<b>pointCloud</b>().copyPointsXYZ();
-const auto nextPose = findPickPose(xyz, objects.get());                 <span class="c">// 해상도가 다르면 먼저 짝 맞추기(4번)</span>
+const auto nextPose = findPickPose(xyz, objects.get());                 <span class="c">// 해상도가 다르면 먼저 픽셀 맞추기(4번)</span>
 placing.get();</pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cs" id="p9-cs" aria-labelledby="t9-cs" hidden>
@@ -778,7 +778,7 @@ using (var frame2D = camera.<b>Capture2D</b>(settings))           <span class="c
     {
         var placing = Task.Run(() =&gt; robot.Place());       <span class="c">// 로봇부터 출발</span>
         var xyz = frame.<b>PointCloud</b>.CopyPointsXYZ();
-        var nextPose = FindPickPose(xyz, objects.Result);  <span class="c">// 해상도가 다르면 먼저 짝 맞추기(4번)</span>
+        var nextPose = FindPickPose(xyz, objects.Result);  <span class="c">// 해상도가 다르면 먼저 픽셀 맞추기(4번)</span>
         placing.Wait();
     }
 }</pre>

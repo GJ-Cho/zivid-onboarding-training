@@ -521,30 +521,29 @@ section :is(h2,h3)[id]{scroll-margin-top:84px}
   <div class="step"><span class="n">3</span><h2 id="s3">카메라 위치 · 기본은 똑바로 위에서</h2></div>
   <div class="pair">
     <div class="pcard">
-      <svg viewBox="0 -26 320 256" role="img" aria-label="카메라가 빈 바로 위에서 똑바로 내려다본다.">
-        <path d="M189 40 L74 206 M189 40 L246 206" class="s-ac" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
-        <g transform="translate(131 40) scale(0.17) translate(-78 -282)"><use href="#zkbtop" width="515" height="379"/><circle cx="78" cy="282" r="24" class="f-wm"/><circle cx="416" cy="279" r="24" class="f-ac"/></g>
-        <path d="M66 130 V210 H254 V130" fill="none" class="s-fg" stroke-width="5" stroke-linejoin="round"/>
-        <g class="f-ln s-mu" stroke-width="1"><rect x="84" y="182" width="42" height="24" rx="4"/><rect x="134" y="176" width="34" height="30" rx="4"/><circle cx="192" cy="192" r="14"/><rect x="214" y="186" width="30" height="20" rx="4"/></g>
+      <svg viewBox="0 -16 320 346" role="img" aria-label="카메라가 빈 바로 위 1000 mm에서 똑바로 내려다본다. 프로젝터의 빛과 2D 카메라의 시야가 빈에서 겹친다.">
+        <clipPath id="c9l"><path d="M0 -16 H320 V230 H200 V310 H80 V230 H0 Z"/></clipPath>
+        <g clip-path="url(#c9l)"><path d="M128.9 30.0 L59.0 310.0 L229.8 310.0 Z" class="f-wm" opacity=".16"/><path d="M59.0 310.0 L128.9 30.0 L229.8 310.0" class="s-wm" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/><path d="M151.1 30.0 L50.2 310.0 L221.0 310.0 Z" class="f-ac" opacity=".16"/><path d="M50.2 310.0 L151.1 30.0 L221.0 310.0" class="s-ac" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/></g>
+        <g transform="translate(128.9 30.0) rotate(0) scale(0.0657) translate(-78 -282)"><use href="#zkbtop" width="515" height="379"/><circle cx="78" cy="282" r="42" class="f-wm"/><circle cx="416" cy="279" r="42" class="f-ac"/></g>
+        <path d="M78 230 V312 H202 V230" fill="none" class="s-fg" stroke-width="4" stroke-linejoin="round"/>
+        <g class="f-ln s-mu" stroke-width="1"><rect x="88" y="293" width="26" height="15" rx="3"/><rect x="120" y="288" width="20" height="20" rx="3"/><circle cx="155" cy="299" r="9"/><rect x="170" y="296" width="22" height="12" rx="3"/></g><text x="104" y="36" text-anchor="end" class="f-wm" font-size="13" font-weight="700">프로젝터</text><text x="178" y="36" class="f-ac" font-size="13" font-weight="700">2D 카메라</text><text x="140" y="180" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">3D</text><path d="M239.0 30 h10 M239.0 230 h10 M244.0 30 V230" class="s-mu" stroke-width="1.2" fill="none"/><text x="252.0" y="135" class="f-fg" font-size="13" font-weight="700">1000</text><text x="252.0" y="150" class="f-mu" font-size="12">mm</text><text x="140" y="330" text-anchor="middle" class="f-mu" font-size="13">600 mm</text>
       </svg>
       <span class="who">기본</span>
       <p><b>장면 바로 위에서 아래로.</b> <span class="sl">어둡고 반짝이는 면처럼 빛이 잘 돌아오지 않는 물건일수록, 면을 마주 볼 때 신호가 가장 많이 돌아옵니다.</span></p>
     </div>
     <div class="pcard">
-      <svg viewBox="0 -26 320 256" role="img" aria-label="프로젝터를 빈 뒤쪽 가장자리 바로 위에 두고 카메라를 빈 가운데로 기울인다. 가까운 벽과 나란한 빛은 벽에 닿지 않고 바닥으로 간다.">
-        <path d="M74 60 L74 206 M74 60 L246 206" class="s-wm" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
-        <path d="M74 60 L74 206 L246 206 Z" class="f-wm" opacity=".12"/>
-        <path d="M126 36 L160 206" class="s-ac" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><g transform="translate(74 60) rotate(-25) scale(0.17) translate(-78 -282)"><use href="#zkbtop" width="515" height="379"/><circle cx="78" cy="282" r="24" class="f-wm"/><circle cx="416" cy="279" r="24" class="f-ac"/></g>
-        <path d="M66 130 V210 H254 V130" fill="none" class="s-fg" stroke-width="5" stroke-linejoin="round"/>
-        <g class="f-ln s-mu" stroke-width="1"><circle cx="112" cy="194" r="12"/><circle cx="140" cy="194" r="12"/><circle cx="126" cy="173" r="12"/><circle cx="196" cy="194" r="12"/></g>
-        <text x="62" y="86" text-anchor="end" class="f-wm" font-size="13" font-weight="700">프로젝터</text><text x="152" y="26" class="f-ac" font-size="13" font-weight="700">2D 카메라</text>
-        <text x="52" y="172" text-anchor="end" class="f-mu" font-size="13"><tspan x="54">벽과</tspan><tspan x="54" dy="17">나란한 빛</tspan></text>
+      <svg viewBox="0 -16 320 346" role="img" aria-label="프로젝터를 빈 뒤쪽 가장자리 바로 위에 두고 카메라를 빈 가운데로 기울인다. 가까운 벽과 나란한 빛은 벽에 닿지 않고 바닥으로 간다.">
+        <clipPath id="c9r"><path d="M0 -16 H320 V230 H215 V310 H95 V230 H0 Z"/></clipPath>
+        <g clip-path="url(#c9r)"><path d="M95.0 30.0 L95.0 310.0 L282.6 310.0 Z" class="f-wm" opacity=".16"/><path d="M95.0 310.0 L95.0 30.0 L282.6 310.0" class="s-wm" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/><path d="M116.5 24.6 L87.4 310.0 L268.3 310.0 Z" class="f-ac" opacity=".16"/><path d="M87.4 310.0 L116.5 24.6 L268.3 310.0" class="s-ac" stroke-width="1.4" stroke-dasharray="5 4" fill="none"/></g>
+        <g transform="translate(95.0 30.0) rotate(-14) scale(0.0657) translate(-78 -282)"><use href="#zkbtop" width="515" height="379"/><circle cx="78" cy="282" r="42" class="f-wm"/><circle cx="416" cy="279" r="42" class="f-ac"/></g>
+        <path d="M93 230 V312 H217 V230" fill="none" class="s-fg" stroke-width="4" stroke-linejoin="round"/>
+        <g class="f-ln s-mu" stroke-width="1"><circle cx="121" cy="300" r="8"/><circle cx="138" cy="300" r="8"/><circle cx="130" cy="286" r="8"/><circle cx="181" cy="300" r="8"/></g><text x="83" y="36" text-anchor="end" class="f-wm" font-size="13" font-weight="700">프로젝터</text><text x="131" y="16" class="f-ac" font-size="13" font-weight="700">2D 카메라</text><text class="f-mu" font-size="13" text-anchor="end"><tspan x="85" y="268">벽과</tspan><tspan x="85" dy="17">나란한 빛</tspan></text><text x="141" y="180" text-anchor="middle" class="f-fg" font-size="13" font-weight="700">3D</text><path d="M254.0 30 h10 M254.0 230 h10 M259.0 30 V230" class="s-mu" stroke-width="1.2" fill="none"/><text x="267.0" y="135" class="f-fg" font-size="13" font-weight="700">1000</text><text x="267.0" y="150" class="f-mu" font-size="12">mm</text><text x="155" y="330" text-anchor="middle" class="f-mu" font-size="13">600 mm</text>
       </svg>
       <span class="who">빈 벽이 번쩍일 때 · Bin Picking</span>
       <p><b>프로젝터를 빈의 뒤쪽 가장자리나 모서리 위로.</b> <span class="sl">2D 카메라가 빈 가운데를 보게 기울입니다. 가까운 두 벽의 안쪽 면에 빛이 직접 닿지 않아 벽 반사가 줄어듭니다.</span></p>
     </div>
   </div>
-  <p class="note">주황은 프로젝터, 파랑은 2D 카메라입니다. 카메라는 Zivid 2+를 위에서 본 윤곽입니다(KB 도면 기준).</p>
+  <p class="note"><span class="sl"><b class="ovt">주황</b>은 프로젝터가 빛을 비추는 범위, <b style="color:var(--accent)">파랑</b>은 2D 카메라가 보는 범위입니다. <b>둘이 겹치는 곳</b>에서 3D가 나옵니다.</span><span class="sl">카메라, 거리, 빈은 같은 비율로 그렸습니다(Zivid 2+ MR130, 빈 위 1000&nbsp;mm). 시야 폭은 KB의 FOV로 계산했고, 두 범위의 모양은 개념도입니다.</span></p>
   <div class="cards">
     <div class="card"><span class="pill">칸막이나 빈이 여러 개면</span><p>가려지는 곳이 가장 적은 자리를 찾습니다. 고정 설치에서 특히 중요합니다.</p></div>
     <div class="card"><span class="pill">조명은 따로 필요 없음</span><p><span class="sl">2D도 3D도 카메라의 프로젝터가 빛을 냅니다.</span><span class="sl">빈 바로 위의 강한 스포트라이트는 카메라로 곧장 반사될 수 있으니 치우거나, 카메라를 조금 옮기거나 기울입니다.</span></p></div>

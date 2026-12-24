@@ -1023,45 +1023,51 @@ var RIG = (function () {
       box(w, t, d, m, c.x, t / 2, c.z, g); box(w, h, t, m, c.x, h / 2, c.z - d / 2, g); box(w, h, t, m, c.x, h / 2, c.z + d / 2, g);
       box(t, h, d, m, c.x - w / 2, h / 2, c.z, g); box(t, h, d, m, c.x + w / 2, h / 2, c.z, g); }
     var scenes = {}, items = {};
+    /* 집을 곳(토트 · 빈 · 팔레트)은 PK를 중심으로 90도 돌려서, 긴 변을 카메라의 긴 쪽과 맞춘다 */
+    function turned(g) { var s = new T.Group(); s.rotation.y = Math.PI / 2; s.position.set(PK.x - PK.z, 0, PK.z + PK.x); g.add(s); return s; }
 
     /* Piece Picking: 여러 상품 */
     var g = scenes.piece = new T.Group();
-    tub(g, PK, .62, .24, .44, std(0x4f7fa8)); tub(g, PL, .42, .16, .34, std(0xb98d5a));
+    var src = turned(g); tub(src, PK, .62, .24, .44, std(0x4f7fa8)); tub(g, PL, .42, .16, .34, std(0xb98d5a));
     [[-.2, .06, -.1, .13, .09, .1, 0xe0b23c], [-.05, .05, .12, .16, .07, .11, 0x5a9c6d], [.18, .06, .1, .11, .1, .1, 0xc96a55], [.2, .05, -.1, .13, .07, .13, 0x8d7cc4], [-.2, .05, .1, .1, .06, .1, 0xdfe4e6], [0, .06, -.01, .15, .08, .14, 0x3d4a52]].forEach(function (a) {
-      var m = box(a[3], a[4], a[5], std(a[6]), PK.x + a[0], a[1] + .02, PK.z + a[2], g); m.rotation.y = a[0] * 3 + a[2] * 4; });
-    var bt = new T.Mesh(new T.CylinderGeometry(.035, .035, .16, 20), std(0x2f8fb3)); bt.rotation.z = Math.PI / 2; bt.position.set(PK.x + .08, .06, PK.z - .15); g.add(bt);
+      var m = box(a[3], a[4], a[5], std(a[6]), PK.x + a[0], a[1] + .02, PK.z + a[2], src); m.rotation.y = a[0] * 3 + a[2] * 4; });
+    var bt = new T.Mesh(new T.CylinderGeometry(.035, .035, .16, 20), std(0x2f8fb3)); bt.rotation.z = Math.PI / 2; bt.position.set(PK.x + .08, .06, PK.z - .15); src.add(bt);
     items.piece = new T.Group(); box(.13, .08, .1, std(0xd9771b), 0, -.04, 0, items.piece);
 
     /* Bin Picking: 금속 원통 */
     g = scenes.bin = new T.Group();
-    tub(g, PK, .62, .36, .46, std(0x5c6870, { metalness: .3 }));
+    src = turned(g); tub(src, PK, .62, .36, .46, std(0x5c6870, { metalness: .3 }));
     var steel = std(0xc3cbd0, { metalness: .55, roughness: .3 }), rod = new T.CylinderGeometry(.04, .04, .2, 24);
     [[-.2, .06, -.12, .3], [-.18, .06, .05, 1.4], [-.02, .06, -.13, 1.1], [.02, .06, .12, .1], [.17, .06, -.05, .8], [.2, .06, .12, 1.7], [-.1, .13, .0, .6], [.12, .13, .06, 1.3], [.1, .13, -.12, .2]].forEach(function (a) {
-      var m = new T.Mesh(rod, steel); m.rotation.set(Math.PI / 2, 0, a[3]); m.position.set(PK.x + a[0], a[1], PK.z + a[2]); g.add(m); });
+      var m = new T.Mesh(rod, steel); m.rotation.set(Math.PI / 2, 0, a[3]); m.position.set(PK.x + a[0], a[1], PK.z + a[2]); src.add(m); });
     box(.46, .26, .36, std(0xdfe4e6), PL.x, .13, PL.z, g); box(.46, .4, .05, std(0x8d989e), PL.x, .2, PL.z + .2, g); box(.14, .08, .14, std(0x3d4a52, { metalness: .4 }), PL.x, .3, PL.z, g);
     items.bin = new T.Group(); var pr = new T.Mesh(rod, std(0xe59a4a, { metalness: .45, roughness: .35 })); pr.rotation.x = Math.PI / 2; pr.position.y = -.04; items.bin.add(pr);
 
     /* Depalletization: 상자 더미 */
     g = scenes.depal = new T.Group();
-    var wood = std(0xb08a5a), card = std(0xc79f6b), card2 = std(0xb98f5c);
-    [-.3, 0, .3].forEach(function (x) { box(.07, .05, .5, wood, PK.x + x, .025, PK.z, g); }); box(.72, .03, .5, wood, PK.x, .065, PK.z, g);
+    src = turned(g); var wood = std(0xb08a5a), card = std(0xc79f6b), card2 = std(0xb98f5c);
+    [-.3, 0, .3].forEach(function (x) { box(.07, .05, .5, wood, PK.x + x, .025, PK.z, src); }); box(.72, .03, .5, wood, PK.x, .065, PK.z, src);
     for (var y = 0; y < 3; y++) for (var i = 0; i < 3; i++) for (var k = 0; k < 2; k++) { if (y === 2 && i === 1 && k === 1) continue;
-      box(.225, .165, .235, (i + k + y) % 2 ? card : card2, PK.x + (i - 1) * .235, .165 + y * .17, PK.z + (k - .5) * .245, g); }
+      box(.225, .165, .235, (i + k + y) % 2 ? card : card2, PK.x + (i - 1) * .235, .165 + y * .17, PK.z + (k - .5) * .245, src); }
     [-.18, .18].forEach(function (z) { box(1.0, .05, .03, std(0x5c6870), PL.x, .27, PL.z + z, g); });
     for (i = -4; i <= 4; i++) { var ro = new T.Mesh(new T.CylinderGeometry(.025, .025, .34, 14), std(0x9aa6ad, { metalness: .4 })); ro.rotation.x = Math.PI / 2; ro.position.set(PL.x + i * .115, .275, PL.z); g.add(ro); }
     [[-.45, -.17], [-.45, .17], [.45, -.17], [.45, .17]].forEach(function (a) { box(.04, .26, .04, std(0x5c6870), PL.x + a[0], .13, PL.z + a[1], g); });
     items.depal = new T.Group(); box(.225, .165, .235, std(0xd9771b), 0, -.0825, 0, items.depal);
-    Object.keys(scenes).forEach(function (k) { v.scene.add(scenes[k]); v.scene.add(items[k]); });
-    var pickAt = { piece: V3(PK.x + .02, 0, PK.z + .02), bin: V3(PK.x - .02, 0, PK.z + .04), depal: V3(PK.x, 0, PK.z + .1225) };
+    Object.keys(scenes).forEach(function (k) { v.scene.add(scenes[k]); v.scene.add(items[k]); items[k].rotation.y = Math.PI / 2; });
+    var pickAt = { piece: V3(PK.x + .02, 0, PK.z + .02), bin: V3(PK.x - .02, 0, PK.z + .04), depal: V3(PK.x + .1225, 0, PK.z) };
 
     /* gripper + cameras */
     var dark = std(0x16191b, { roughness: .45, metalness: .3 }), grip = new T.Group();
     var gs = new T.Mesh(new T.CylinderGeometry(.022, .022, GL - .04, 16), dark); gs.position.y = -(GL - .04) / 2; grip.add(gs);
     var cup = new T.Mesh(new T.CylinderGeometry(.025, .045, .04, 20), std(0x2f8fb3)); cup.position.y = -GL + .02; grip.add(cup); v.scene.add(grip);
     var camF = R.zivid('--c1'), camA = R.zivid('--c1'); camF.scale.setScalar(.8); camA.scale.setScalar(.6); v.scene.add(camF, camA);
-    var steelM = std(0x8d989e, { roughness: .6 }), post = R.link(.022, steelM), beam = R.link(.018, steelM), br = R.link(.016, steelM); v.scene.add(post, beam, br);
-    var fr = R.frustum(v, '--c1', .8), OFF = V3(.2, .02, 0), camP = V3(0, 0, 0);
-    function down(o, p) { o.up.set(0, 0, -1); R.place(o, p, V3(p.x, p.y - 1, p.z)); }
+    var steelM = std(0x8d989e, { roughness: .6 }), post = R.link(.022, steelM), beam = R.link(.018, steelM); v.scene.add(post, beam);
+    var fr = R.frustum(v, '--c1', .8), camP = V3(0, 0, 0);
+    /* 로봇 장착: 플랜지에 붙인 ㄴ자 판이 카메라 등을 잡는다. 카메라의 긴 쪽은 그리퍼와 나란하다 */
+    var cb = new T.Box3().setFromObject(camA), BK = .075, OFF = V3(BK + cb.max.y, .03, 0), br = new T.Group(), brM = std(0x8d989e, { roughness: .5, metalness: .4 });
+    var fl = new T.Mesh(new T.CylinderGeometry(.05, .05, .018, 24), dark); fl.position.y = .012; br.add(fl);
+    box(BK + .05, .014, .1, brM, (BK - .05) / 2, -.004, 0, br); box(.014, .09, .12, brM, BK - .007, .034, 0, br); v.scene.add(br);
+    function down(o, p) { o.up.set(-1, 0, 0); R.place(o, p, V3(p.x, p.y - 1, p.z)); }
 
     function P(x, y, z) { return V3(x, y, z); }
     function path() {
@@ -1084,8 +1090,8 @@ var RIG = (function () {
       var A = APPS[app], it = items[app], pk = pickAt[app];
       if (s < plan.grab) it.position.set(pk.x, A.top, pk.z); else if (s < plan.drop) it.position.set(cur.x, cur.y - GL, cur.z); else it.position.set(PL.x, A.put, PL.z);
       var arm = mt() === 'arm', shot = s >= plan.shot[0] && s < plan.shot[1];
-      if (arm) { camP.copy(cur).add(OFF); camP.y += .03; down(camA, camP); br.set(V3(cur.x, cur.y - .01, cur.z), V3(camP.x, camP.y + .1, camP.z)); } else camP.set(PK.x, A.cam, PK.z);
-      var hx = .36, hz = .28, ty = app === 'depal' ? A.top : app === 'bin' ? .36 : .24;
+      if (arm) { camP.copy(cur).add(OFF); down(camA, camP); br.position.copy(cur); } else camP.set(PK.x, A.cam, PK.z);
+      var hx = .28, hz = .36, ty = app === 'depal' ? A.top : app === 'bin' ? .36 : .24;
       fr.visible = !arm || shot; fr.setFrom(camP, R.rect(V3(PK.x, ty, PK.z), hx, hz)); fr.material.opacity = shot ? .95 : .18;
       if (onTime) onTime(s / plan.T);
       if (onTime && chip) { var n = phase(s); if (n !== state) { chip.textContent = n; state = n; } }

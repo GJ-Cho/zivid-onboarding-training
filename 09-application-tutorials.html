@@ -311,13 +311,6 @@ section{scroll-margin-top:72px}
 @media (max-width:480px){.appbar button{font-size:13px;padding:9px 2px;letter-spacing:-.01em}}
 .stack{display:flex;flex-direction:column;gap:12px}.stack[hidden]{display:none}
 .pair[hidden],.tl[hidden]{display:none}
-.road{list-style:none;margin:0;padding:0;counter-reset:r;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.road li{counter-increment:r;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:3px;font-size:15px}
-.road li::before{content:counter(r);font-family:var(--f-display);font-weight:700;color:var(--day2);font-size:20px;line-height:1.1}
-.road small{color:var(--muted);font-size:12px;line-height:1.35}
-.road a{margin-top:auto;padding-top:4px;font-size:13px;font-weight:700;text-decoration:none}.road a:hover{text-decoration:underline}
-.road li.dim{border-style:dashed;background:none}.road li.dim b{color:var(--muted)}
-@media (max-width:700px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .keys{list-style:none;padding:12px 0 0;margin:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
 .keys i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px}
 .k-min{background:var(--day2);opacity:.65}.k-max{background:var(--day2);opacity:.28}.k-cam{background:var(--accent)}
@@ -386,8 +379,8 @@ section h2[id]{scroll-margin-top:84px}
   <a class="toback" href="index.html">← 교육 과정 전체 보기</a>
   <span class="eyebrow d2c">교육 과정 · 심화 9번 · 읽기</span>
   <h1>응용 튜토리얼</h1>
-  <p class="lead"><span class="sl">지금까지 배운 것을 <b>실제 현장 순서</b>로 다시 엮습니다.</span><span class="sl">세 응용 가운데 <b>내 현장에 맞는 하나</b>를 고르면, 아래 내용이 그 응용으로 바뀝니다.</span></p>
-  <nav class="toc" aria-label="목차"><div><b>현장 파악</b><a href="#app"><i>·</i>응용 정하기</a><a href="#order"><i>·</i>전체 순서</a><a href="#s1"><i>1</i>시간 예산</a></div><div><b>카메라 설치</b><a href="#s2"><i>2</i>카메라와 거리</a><a href="#s3"><i>3</i>카메라 위치</a></div><div><b>캡처 설정</b><a href="#s4"><i>4</i>2D 먼저, 3D 다음</a><a href="#s5"><i>5</i>Preset 고르기</a></div><div><b>로봇 연동</b><a href="#s6"><i>6</i>로봇 사이클</a></div><div><b>양산과 유지보수</b><a href="#s7"><i>7</i>양산 전 준비</a><a href="#s8"><i>8</i>유지보수</a></div><div><b>코드</b><a href="#code"><i>·</i>코드 예제</a></div></nav>
+  <p class="lead"><span class="sl">지금까지 배운 것을 <b>실제 현장 순서</b>로 다시 엮습니다.</span><span class="sl">세 응용 가운데 <b>내 현장에 맞는 하나</b>를 고르면, 아래 내용이 그 응용으로 바뀝니다.</span><span class="sl"><span class="nw">1–8번은</span> KB의 응용 튜토리얼과 같은 순서입니다.</span></p>
+  <nav class="toc" aria-label="목차"><div><b>현장 파악</b><a href="#app"><i>·</i>응용 정하기</a><a href="#s1"><i>1</i>시간 예산</a></div><div><b>카메라 설치</b><a href="#s2"><i>2</i>카메라와 거리</a><a href="#s3"><i>3</i>카메라 위치</a></div><div><b>캡처 설정</b><a href="#s4"><i>4</i>2D 먼저, 3D 다음</a><a href="#s5"><i>5</i>Preset 고르기</a></div><div><b>로봇 연동</b><a href="#s6"><i>6</i>로봇 사이클</a></div><div><b>양산과 유지보수</b><a href="#s7"><i>7</i>양산 전 준비</a><a href="#s8"><i>8</i>유지보수</a></div><div><b>코드</b><a href="#code"><i>·</i>코드 예제</a></div></nav>
 </header>
 
 <div class="appbar" role="group" aria-label="내 응용 고르기 (모든 절이 함께 바뀜)">
@@ -417,23 +410,6 @@ section h2[id]{scroll-margin-top:84px}
     <div class="card"><span class="pill">잘 보여야 하는 것</span><p><span class="sl">내릴 때는 흡착컵이 새지 않고 붙을 <b>진짜 표면</b>이, 물건의 가장자리가 아닌 무게중심 근처에 보여야 합니다.</span><span class="sl">쌓을 때는 <b>빈자리</b>가 빠짐없이 보여야 합니다.</span></p></div>
     <div class="card"><span class="pill w">어려운 점</span><p><span class="sl">높이가 보통 최대 2.0–2.5&nbsp;m까지 쌓여, 고정 카메라는 <b>1.5&nbsp;m부터 4.5&nbsp;m까지</b> 모두 잘 봐야 합니다.</span><span class="sl">위층이 아래층을 가리기도 합니다.</span></p></div>
   </div>
-</section>
-
-<!-- 순서 -->
-<section aria-labelledby="order">
-  <div class="step"><h2 id="order">전체 순서 · 어떤 응용이든 같습니다</h2></div>
-  <p class="say"><span class="sl">KB의 세 튜토리얼은 <b>뼈대가 같습니다</b>. 모두 여덟 단계인데, Bin Picking에만 2D 전략 단계가 따로 없습니다.</span><span class="sl">대부분 앞에서 배운 내용이고, 여기서는 응용마다 달라지는 답만 봅니다. 단계 번호는 아래 본문의 번호와 같습니다.</span></p>
-  <ol class="road">
-    <li><b>시간 예산</b><small>Application Requirements</small><a href="#s1">보기 ↓</a></li>
-    <li><b>카메라와 거리</b><small>Camera Selector</small><a href="#s2">보기 ↓</a></li>
-    <li><b>카메라 위치</b><small>Positioning Correctly</small><a href="#s3">보기 ↓</a></li>
-    <li data-app-dim="bin"><b>2D 먼저, 3D 다음</b><small>2D + 3D Capture Strategy</small><a href="#s4">보기 ↓</a></li>
-    <li><b>Preset 고르기</b><small>Settings Selector</small><a href="#s5">보기 ↓</a></li>
-    <li><b>로봇 사이클</b><small>Optimizing Robot Cycle Times</small><a href="#s6">보기 ↓</a></li>
-    <li><b>양산 전 준비</b><small>Production Preparation</small><a href="#s7">보기 ↓</a></li>
-    <li><b>유지보수</b><small>Maintenance</small><a href="#s8">보기 ↓</a></li>
-  </ol>
-  <p class="note" data-app-read="bin" hidden>Bin Picking 튜토리얼에는 2D + 3D 전략 페이지가 없습니다. KB는 이 응용의 알고리즘이 주로 3D 데이터를 쓴다고 설명합니다.</p>
 </section>
 
 <!-- 1 -->
@@ -587,7 +563,7 @@ section h2[id]{scroll-margin-top:84px}
 <section aria-labelledby="s4">
   <div class="step"><span class="n">4</span><h2 id="s4">2D 먼저, 3D 다음 · 기다리지 않습니다</h2></div>
   <p class="say" data-app-read="piece depal"><span class="sl">컬러 이미지로 물건을 나누는 일(세그멘테이션, segmentation)은 시간이 걸립니다.</span><span class="sl">2D를 먼저 찍으면 <b>3D를 찍는 동안</b> 그 일을 끝낼 수 있습니다.</span></p>
-  <p class="say" data-app-read="bin" hidden><span class="sl">Bin Picking은 3D만으로 자세를 찾는 일이 많고, 2D는 주로 사람이 눈으로 확인할 때 씁니다.</span><span class="sl">컬러로 부품을 나누는 경우에만 아래 방법을 씁니다.</span></p>
+  <p class="say" data-app-read="bin" hidden><span class="sl">Bin Picking은 3D만으로 자세를 찾는 일이 많고, 2D는 주로 사람이 눈으로 확인할 때 씁니다.</span><span class="sl">그래서 KB의 Bin Picking 튜토리얼에는 이 단계가 따로 없습니다. 컬러로 부품을 나누는 경우에만 아래 방법을 씁니다.</span></p>
   <div class="panel lanes">
     <p class="ln-t"><b>2D 먼저</b> <span class="pill">KB 권장</span></p>
     <div class="lane"><span>카메라</span><div><i class="b2" style="left:0;width:12%">2D</i><i class="b3" style="left:12%;width:30%">3D</i></div></div>

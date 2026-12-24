@@ -846,35 +846,39 @@ var RIG = (function () {
   R.axes(v, V3(Bs.x, .105, Bs.z), .32, V3(1, 0, 0), V3(0, 0, -1), V3(0, 1, 0)); /* robot base: Z up */
 
   /* ---- Eye-in-Hand: board fixed on the table, camera on the flange ---- */
-  var PB = V3(.45, 0, 0), boardFixed = R.boardMesh(.5, .4); boardFixed.position.copy(PB); v.scene.add(boardFixed);
-  var cornersFixed = R.rect(V3(PB.x, .03, PB.z), .25, .2);
-  var Pe = [V3(.15, .72, .38), V3(.4, .82, -.32), V3(.05, .62, -.1)];
-  /* camera top always leans toward the robot base, so the bracket and wrist stay on the robot side */
-  function aim(o, p) { o.up.set(Bs.x - p.x, 0, Bs.z - p.z).normalize().add(V3(0, 1, 0)).normalize(); return R.place(o, p, PB); }
-  var ghostsE = Pe.map(function (p) { var g = aim(R.zivid('--c1', true), p); v.scene.add(g); return g; });
+  var PB = V3(.6, 0, 0), boardFixed = R.boardMesh(.4, .5); boardFixed.position.copy(PB); v.scene.add(boardFixed);
+  var cornersFixed = R.rect(V3(PB.x, .03, PB.z), .2, .25);
+  var Pe = [V3(.38, .74, .42), V3(.58, .82, -.34), V3(.24, .66, -.08)], CS = .75;
+  /* the camera's bottom (local -Y, mounting side) faces the robot base, so the bracket and wrist stay on the robot side */
+  function aim(o, p) { o.up.set(p.x - Bs.x, 0, p.z - Bs.z).normalize(); return R.place(o, p, PB); }
+  var ghostsE = Pe.map(function (p) { var g = aim(R.zivid('--c1', true), p); g.scale.setScalar(CS); v.scene.add(g); return g; });
   var camE = R.zivid('--c1'); v.scene.add(camE);
-  /* mount: flange -> bracket post -> plate on the camera's top (no direct contact with the robot) */
-  var bb = new T.Box3().setFromObject(camE), MT = V3(0, bb.max.y, (bb.min.z + bb.max.z) / 2 - .02), BR = .08;
+  /* mount: L-bracket from the flange to the camera's bottom; the flange sits beside the camera, facing the same way */
+  var bot = -new T.Box3().setFromObject(camE).min.y, GAP = .13, FL = V3(0, -bot - GAP, -.05);
   var brM = new T.MeshStandardMaterial({ color: 0x8d989e, roughness: .5, metalness: .4 });
-  var plate = new T.Mesh(new T.BoxGeometry(.16, .014, .12), brM); plate.position.copy(MT).add(V3(0, .007, 0)); camE.add(plate);
-  var post = R.link(.022, brM); v.scene.add(post);
-  var flangeM = new T.Mesh(new T.CylinderGeometry(.045, .045, .018, 24), new T.MeshStandardMaterial({ color: 0x16191b, roughness: .45, metalness: .3 })); v.scene.add(flangeM);
-  var mW = V3(0, 0, 0), fW = V3(0, 0, 0), cU = V3(0, 1, 0);
+  var plate = new T.Mesh(new T.BoxGeometry(.16, .014, .11), brM); plate.position.set(0, -bot - .007, -.01); camE.add(plate);
+  var web = new T.Mesh(new T.BoxGeometry(.12, GAP + .05, .014), brM); web.position.set(0, -bot - (GAP + .05) / 2, FL.z + .007); camE.add(web);
+  var flangeM = new T.Mesh(new T.CylinderGeometry(.045, .045, .018, 24), new T.MeshStandardMaterial({ color: 0x16191b, roughness: .45, metalness: .3 })); flangeM.rotation.x = Math.PI / 2; flangeM.position.copy(FL).add(V3(0, 0, -.009)); camE.add(flangeM); camE.scale.setScalar(CS);
+  var fW = V3(0, 0, 0), cB = V3(0, 0, 0);
   var frE = R.frustum(v, '--c1', .8);
 
   /* ---- Eye-to-Hand: camera on a pole, board on the flange ---- */
   var CP = V3(.95, 1.15, -.65), LOOK = V3(.1, .5, .05);
   var camT = R.place(R.zivid('--c2'), CP, LOOK); v.scene.add(camT);
   var poleM = new T.MeshStandardMaterial({ color: 0x8d989e, roughness: .6 });
-  var pole = R.link(.02, poleM); pole.set(V3(CP.x, 0, CP.z - .14), V3(CP.x, CP.y + .08, CP.z - .14)); v.scene.add(pole);
-  var arm = R.link(.016, poleM); arm.set(V3(CP.x, CP.y + .08, CP.z - .14), V3(CP.x, CP.y + .08, CP.z)); v.scene.add(arm);
+  /* fixed camera: plate on the bottom, short arm down to the pole */
+  var plateT = new T.Mesh(new T.BoxGeometry(.18, .014, .12), poleM); plateT.position.set(0, -bot - .007, -.01); camT.add(plateT); camT.updateMatrixWorld();
+  var pA = V3(0, -bot - .01, -.02).applyMatrix4(camT.matrixWorld), pJ = V3(0, -bot - .1, -.02).applyMatrix4(camT.matrixWorld);
+  var arm = R.link(.02, poleM); arm.set(pA, pJ); v.scene.add(arm);
+  var pole = R.link(.024, poleM); pole.set(V3(pJ.x, 0, pJ.z), pJ); v.scene.add(pole);
+  var knuckle = new T.Mesh(new T.SphereGeometry(.032, 20, 14), poleM); knuckle.position.copy(pJ); v.scene.add(knuckle);
   var boardTool = new T.Group(); var bt = R.boardMesh(.36, .29); bt.rotation.x = Math.PI / 2; bt.position.z = .02; boardTool.add(bt); v.scene.add(boardTool);
   var Pt = [V3(.2, .55, .2), V3(.38, .7, -.15), V3(.12, .5, -.05)];
   var flangeT = new T.Mesh(new T.CylinderGeometry(.045, .045, .018, 24), new T.MeshStandardMaterial({ color: 0x16191b, roughness: .45, metalness: .3 })); v.scene.add(flangeT);
   var dT = V3(0, 0, 0);
   var frT = R.frustum(v, '--c2', .8);
 
-  var groups = { eih: [boardFixed, camE, frE, post, flangeM].concat(ghostsE), eth: [camT, pole, arm, boardTool, frT, flangeT] };
+  var groups = { eih: [boardFixed, camE, frE].concat(ghostsE), eth: [camT, pole, arm, knuckle, boardTool, frT, flangeT] };
   function show(m) { mode = m; Object.keys(groups).forEach(function (k) { groups[k].forEach(function (o) { o.visible = (k === m); }); }); }
 
   var cur = V3(0, 0, 0), lastTxt = '', chip = document.getElementById('he-chip');
@@ -884,9 +888,8 @@ var RIG = (function () {
     if (R.reduce || lt < 1.2) { cur.copy(R.reduce ? P[0] : a); shoot = true; txt = '자세 ' + ((R.reduce ? 0 : i) + 1) + ' 촬영'; }
     else { var u = R.ease((lt - 1.2) / 1.8); cur.lerpVectors(a, b, u).add(V3(0, Math.sin(Math.PI * u) * .1, 0)); shoot = false; txt = '자세 ' + ((i + 1) % 3 + 1) + '로 이동'; }
     if (mode === 'eih') {
-      aim(camE, cur); camE.updateMatrixWorld(); mW.copy(MT).add(V3(0, .014, 0)).applyMatrix4(camE.matrixWorld);
-      cU.set(0, 1, 0).transformDirection(camE.matrixWorld); fW.copy(mW).addScaledVector(cU, BR);
-      rb.pose(fW, cU.clone().multiplyScalar(.1)); post.set(mW, fW); flangeM.position.copy(fW).addScaledVector(cU, .009); flangeM.quaternion.setFromUnitVectors(R.UP, cU); frE.setFrom(cur, cornersFixed); frE.material.opacity = shoot ? .9 : .2;
+      aim(camE, cur); camE.updateMatrixWorld(); fW.copy(FL).applyMatrix4(camE.matrixWorld); cB.set(0, 0, -1).transformDirection(camE.matrixWorld);
+      rb.pose(fW, cB.clone().multiplyScalar(.12)); frE.setFrom(cur, cornersFixed); frE.material.opacity = shoot ? .9 : .2;
     } else {
       dT.copy(CP).sub(cur).normalize(); rb.pose(cur.clone(), dT.clone().multiplyScalar(-.12));
       flangeT.position.copy(cur).addScaledVector(dT, .009); flangeT.quaternion.setFromUnitVectors(R.UP, dT);

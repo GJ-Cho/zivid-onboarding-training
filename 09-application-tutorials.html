@@ -318,16 +318,6 @@ section{scroll-margin-top:72px}
 .road a{margin-top:auto;padding-top:4px;font-size:13px;font-weight:700;text-decoration:none}.road a:hover{text-decoration:underline}
 .road li.dim{border-style:dashed;background:none}.road li.dim b{color:var(--muted)}
 @media (max-width:700px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.budget{display:flex;flex-direction:column;gap:16px}
-.bg-row{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;align-items:center}
-.bg-row>b{font-family:var(--f-display);font-size:15px;color:var(--muted)}
-.bg-row>span{grid-column:2;font-size:14px;color:var(--muted)}.bg-row>span b{color:var(--fg)}.bg-row>span b.ac{color:var(--accent)}
-.bg-t{position:relative;height:30px}
-.bg-t i{position:absolute;left:0;top:0;height:14px;border-radius:4px}
-.bg-t .rb{background:var(--day2);opacity:.28}.bg-t .rb.min{opacity:.55}
-.bg-t .cb{top:17px;height:13px;background:var(--accent)}
-.bg-row.sel>b{color:var(--day2)}.bg-row:not(.sel) .bg-t{opacity:.45}
-@media (max-width:600px){.bg-row{grid-template-columns:1fr}.bg-row>span{grid-column:1}}
 .keys{list-style:none;padding:12px 0 0;margin:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
 .keys i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px}
 .k-min{background:var(--day2);opacity:.65}.k-max{background:var(--day2);opacity:.28}.k-cam{background:var(--accent)}
@@ -373,6 +363,15 @@ details.more .tbl table{min-width:0}
 .toc i{font-style:normal;font-weight:700;color:var(--muted);min-width:1.2em;text-align:right}
 @media (max-width:600px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.toc div{padding:9px 10px}.toc a{gap:6px;font-size:14px}}
 section h2[id]{scroll-margin-top:84px}
+.goal{display:flex;align-items:stretch;gap:10px}.goal>i{font-style:normal;color:var(--muted);align-self:center}
+.goal>div{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.goal small{display:block;font-size:12.5px;color:var(--muted)}.goal b{font-size:19px;line-height:1.3}.goal .cam{border-color:var(--accent)}.goal .cam b{color:var(--accent)}
+.bud .lanes{margin-top:16px}.lane .cmin{background:var(--accent)}.lane .cmax,.k-camx{background:var(--accent);opacity:.35}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding-left:94px;margin-top:4px}
+.budt tr.sel th,.budt tr.sel td{background:color-mix(in srgb,var(--day2) 14%,transparent)}
+.bud .note{margin-top:10px}
+@media (max-width:600px){.goal{flex-direction:column;gap:2px}.goal>i{transform:rotate(90deg);line-height:1}.goal>div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px}.goal b{font-size:17px}.ends{padding-left:52px}
+.tbl .budt :is(th,td){padding:8px 6px;font-size:13px;min-width:0}.tbl table.budt{min-width:0;width:100%}.budt small{font-size:11.5px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -440,18 +439,49 @@ section h2[id]{scroll-margin-top:84px}
 <!-- 1 -->
 <section aria-labelledby="s1">
   <div class="step"><span class="n">1</span><h2 id="s1">시간 예산 · 가장 먼저 봅니다</h2></div>
-  <p class="say"><span class="sl">로봇이 한 번 집고 놓는 시간(로봇 사이클) 안에서 <b>카메라가 쓸 수 있는 시간</b>은 훨씬 짧습니다.</span><span class="sl">이 숫자가 뒤에서 고를 카메라 설정과 PC를 정합니다.</span></p>
+  <p class="say"><span class="sl">먼저 <b>시간당 몇 개</b>를 옮겨야 하는지 정합니다. 그러면 한 개에 쓸 수 있는 <b>전체 사이클 시간</b>이 나옵니다.</span><span class="sl">카메라는 그 안에서, 주로 로봇이 물건을 놓는 동안 일합니다.</span></p>
   <div class="panel">
-    <div class="budget" role="img" aria-label="로봇 사이클과 카메라 시간 예산. Piece Picking 3–4초와 350–700ms, Bin Picking 10–15초와 700–1500ms, Depalletization 4–10초와 500–1500ms.">
-      <div class="bg-row" data-app-row="piece"><b>Piece Picking</b><div class="bg-t"><i class="rb" style="width:26.67%"></i><i class="rb min" style="width:20%"></i><i class="cb" style="width:4.67%"></i></div><span>로봇 <b>3–4초</b> · 카메라 <b class="ac">350–700&nbsp;ms</b></span></div>
-      <div class="bg-row" data-app-row="bin"><b>Bin Picking</b><div class="bg-t"><i class="rb" style="width:100%"></i><i class="rb min" style="width:66.67%"></i><i class="cb" style="width:10%"></i></div><span>로봇 <b>10–15초</b>(짧으면 5초) · 카메라 <b class="ac">700–1500&nbsp;ms</b></span></div>
-      <div class="bg-row" data-app-row="depal"><b>Depalletization</b><div class="bg-t"><i class="rb" style="width:66.67%"></i><i class="rb min" style="width:26.67%"></i><i class="cb" style="width:10%"></i></div><span>로봇 <b>4–10초</b> · 카메라 <b class="ac">500–1500&nbsp;ms</b></span></div>
+    <div class="bud" data-app-read="piece">
+      <div class="goal"><div><small>목표</small><b>시간당 1,000개</b></div><i>→</i><div><small>한 개의 전체 사이클</small><b>3.6초 이내</b></div><i>→</i><div class="cam"><small>그중 카메라</small><b>0.35–0.7초</b></div></div>
+      <div class="lanes" role="img" aria-label="전체 사이클 3.6초 동안 로봇은 계속 움직이고, 카메라는 그중 0.35–0.7초를 쓴다.">
+        <div class="lane"><span>로봇</span><div><i class="r1" style="left:0;width:28%">집기</i><i class="r2" style="left:28%;width:28%">옮기기</i><i class="r1" style="left:56%;width:28%">놓기</i><i class="r2" style="left:84%;width:16%">복귀</i></div></div>
+        <div class="lane"><span>카메라</span><div><i class="cmax" style="left:56%;width:19.44%"></i><i class="cmin" style="left:56%;width:9.72%"></i></div></div>
+        <div class="ends"><span>0초</span><span>3.6초</span></div>
+      </div>
+      <ul class="keys"><li><i class="k-cam"></i>카메라 최소 0.35초</li><li><i class="k-camx"></i>카메라 최대 0.7초</li><li>전체 사이클의 약 10–19%</li></ul>
+      <p class="note"><span class="sl">시간당 1,000개를 집으려면 3,600초 ÷ 1,000개, 곧 한 개에 3.6초 안에 끝내야 합니다.</span><span class="sl">그래서 KB의 로봇 사이클은 3–4초이고, 시간 예산이 세 응용 가운데 가장 빠듯합니다.</span></p>
     </div>
-    <ul class="keys"><li><i class="k-min"></i>로봇 사이클(짧을 때)</li><li><i class="k-max"></i>로봇 사이클(길 때)</li><li><i class="k-cam"></i>카메라 예산(가장 길 때)</li></ul>
+    <div class="bud" data-app-read="bin" hidden>
+      <div class="goal"><div><small>목표</small><b>시간당 360개</b></div><i>→</i><div><small>한 개의 전체 사이클</small><b>10초 이내</b></div><i>→</i><div class="cam"><small>그중 카메라</small><b>0.7–1.5초</b></div></div>
+      <div class="lanes" role="img" aria-label="전체 사이클 10초 동안 로봇은 계속 움직이고, 카메라는 그중 0.7–1.5초를 쓴다.">
+        <div class="lane"><span>로봇</span><div><i class="r1" style="left:0;width:28%">집기</i><i class="r2" style="left:28%;width:28%">옮기기</i><i class="r1" style="left:56%;width:28%">놓기</i><i class="r2" style="left:84%;width:16%">복귀</i></div></div>
+        <div class="lane"><span>카메라</span><div><i class="cmax" style="left:56%;width:15.00%"></i><i class="cmin" style="left:56%;width:7.00%"></i></div></div>
+        <div class="ends"><span>0초</span><span>10초</span></div>
+      </div>
+      <ul class="keys"><li><i class="k-cam"></i>카메라 최소 0.7초</li><li><i class="k-camx"></i>카메라 최대 1.5초</li><li>전체 사이클의 약 7–15%</li></ul>
+      <p class="note"><span class="sl">한 개에 10초면 3,600초 ÷ 10초, 곧 시간당 360개입니다.</span><span class="sl">보통 로봇 셀이 생산 라인의 병목이 아니라서 예산이 느슨한 편입니다. 그 시간을 정확도에 씁니다. 짧으면 한 개에 5초인 곳도 있습니다.</span></p>
+    </div>
+    <div class="bud" data-app-read="depal" hidden>
+      <div class="goal"><div><small>목표</small><b>시간당 900개</b></div><i>→</i><div><small>한 개의 전체 사이클</small><b>4초 이내</b></div><i>→</i><div class="cam"><small>그중 카메라</small><b>0.5–1.5초</b></div></div>
+      <div class="lanes" role="img" aria-label="전체 사이클 4초 동안 로봇은 계속 움직이고, 카메라는 그중 0.5–1.5초를 쓴다.">
+        <div class="lane"><span>로봇</span><div><i class="r1" style="left:0;width:28%">집기</i><i class="r2" style="left:28%;width:28%">옮기기</i><i class="r1" style="left:56%;width:28%">놓기</i><i class="r2" style="left:84%;width:16%">복귀</i></div></div>
+        <div class="lane"><span>카메라</span><div><i class="cmax" style="left:56%;width:37.50%"></i><i class="cmin" style="left:56%;width:12.50%"></i></div></div>
+        <div class="ends"><span>0초</span><span>4초</span></div>
+      </div>
+      <ul class="keys"><li><i class="k-cam"></i>카메라 최소 0.5초</li><li><i class="k-camx"></i>카메라 최대 1.5초</li><li>전체 사이클의 약 13–38%</li></ul>
+      <p class="note"><span class="sl">한 개에 4초면 3,600초 ÷ 4초, 곧 시간당 900개입니다.</span><span class="sl">팔레트 로봇은 크고 느려서 10초까지 걸리기도 합니다. KB는 로봇 한 대에 시간당 약 1,000개라고도 적었습니다.</span></p>
+    </div>
   </div>
-  <p class="note" data-app-read="piece"><span class="sl">Piece Picking은 시간당 1,000개 넘게 집는 응용이라 예산이 가장 빠듯합니다.</span><span class="sl">카메라 예산은 캡처를 시작해서 포인트 클라우드를 받을 때까지의 시간입니다.</span></p>
-  <p class="note" data-app-read="bin" hidden><span class="sl">Bin Picking은 보통 로봇 셀이 생산 라인의 병목이 아니라서 예산이 느슨한 편입니다. 그 시간을 정확도에 씁니다.</span><span class="sl">카메라 예산은 캡처를 시작해서 포인트 클라우드를 받을 때까지의 시간입니다.</span></p>
-  <p class="note" data-app-read="depal" hidden><span class="sl">팔레트 로봇은 크고 느려서 Piece Picking보다는 여유가 있습니다.</span><span class="sl">카메라 예산은 캡처를 시작해서 포인트 클라우드를 받을 때까지의 시간입니다.</span></p>
+  <p class="note"><span class="sl">로봇과 카메라는 <b>동시에</b> 일하므로 두 시간을 더하지 않습니다. 로봇에 단 카메라는 찍는 동안만 로봇이 멈춥니다(6번).</span><span class="sl">카메라 시간은 캡처를 시작해서 포인트 클라우드를 받을 때까지입니다. 물건을 찾고 자세를 계산하는 시간은 따로 듭니다.</span></p>
+  <h3 class="sub">세 응용 비교</h3>
+  <div class="tbl"><table class="budt">
+    <thead><tr><th scope="col">응용</th><th scope="col">시간당 (계산)</th><th scope="col">전체 사이클</th><th scope="col">그중 카메라</th></tr></thead>
+    <tbody>
+      <tr data-app-row="piece"><th scope="row">Piece Picking</th><td>900–1,200개</td><td>3–4초</td><td>0.35–0.7초<br><small>350–700&nbsp;ms</small></td></tr>
+      <tr data-app-row="bin"><th scope="row">Bin Picking</th><td>240–360개</td><td>10–15초</td><td>0.7–1.5초<br><small>700–1500&nbsp;ms</small></td></tr>
+      <tr data-app-row="depal"><th scope="row">Depalletization</th><td>360–900개</td><td>4–10초</td><td>0.5–1.5초<br><small>500–1500&nbsp;ms</small></td></tr>
+    </tbody></table></div>
+  <p class="note">사이클과 카메라 시간은 KB의 일반적인 범위이고, 시간당 개수는 3,600초를 사이클로 나눈 값입니다. 로봇 동작을 나눈 폭은 설명용 예시입니다.</p>
 </section>
 
 <span class="part">카메라 설치</span>

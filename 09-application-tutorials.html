@@ -365,6 +365,14 @@ details.more .tbl table{min-width:0}
 @media (max-width:600px){#v-app,#v-cycle{aspect-ratio:1/1}}
 
 @media (max-width:600px){.hint{top:auto;bottom:12px}}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.toc div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.toc b{color:var(--accent);font-size:14px;margin-bottom:2px}
+.toc a{display:flex;gap:8px;color:var(--fg);text-decoration:none;font-size:14.5px;line-height:1.35;padding:6px 0}
+.toc a:hover{text-decoration:underline}
+.toc i{font-style:normal;font-weight:700;color:var(--muted);min-width:1.2em;text-align:right}
+@media (max-width:600px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.toc div{padding:9px 10px}.toc a{gap:6px;font-size:14px}}
+section h2[id]{scroll-margin-top:84px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -380,7 +388,7 @@ details.more .tbl table{min-width:0}
   <span class="eyebrow d2c">교육 과정 · 심화 9번 · 읽기</span>
   <h1>응용 튜토리얼</h1>
   <p class="lead"><span class="sl">지금까지 배운 것을 <b>실제 현장 순서</b>로 다시 엮습니다.</span><span class="sl">세 응용 가운데 <b>내 현장에 맞는 하나</b>를 고르면, 아래 내용이 그 응용으로 바뀝니다.</span></p>
-  <div class="flow" aria-label="이 교재의 순서"><span><b>① 고르기</b><small>응용 · 시간 예산</small></span><i>→</i><span><b>② 설치</b><small>카메라 · 거리 · 위치</small></span><i>→</i><span><b>③ 찍기</b><small>2D · 3D · Preset</small></span><i>→</i><span><b>④ 돌리기</b><small>로봇과 겹치기</small></span><i>→</i><span><b>⑤ 지키기</b><small>준비 · 유지보수</small></span></div>
+  <nav class="toc" aria-label="목차"><div><b>현장 파악</b><a href="#app"><i>·</i>응용 정하기</a><a href="#order"><i>·</i>전체 순서</a><a href="#s1"><i>1</i>시간 예산</a></div><div><b>카메라 설치</b><a href="#s2"><i>2</i>카메라와 거리</a><a href="#s3"><i>3</i>카메라 위치</a></div><div><b>캡처 설정</b><a href="#s4"><i>4</i>2D 먼저, 3D 다음</a><a href="#s5"><i>5</i>Preset 고르기</a></div><div><b>로봇 연동</b><a href="#s6"><i>6</i>로봇 사이클</a></div><div><b>양산과 유지보수</b><a href="#s7"><i>7</i>양산 전 준비</a><a href="#s8"><i>8</i>유지보수</a></div><div><b>코드</b><a href="#code"><i>·</i>코드 예제</a></div></nav>
 </header>
 
 <div class="appbar" role="group" aria-label="내 응용 고르기 (모든 절이 함께 바뀜)">
@@ -389,11 +397,11 @@ details.more .tbl table{min-width:0}
   <button type="button" data-app="depal" aria-pressed="false">Depalletization</button>
 </div>
 
-<span class="part">고르기</span>
+<span class="part">현장 파악</span>
 
-<!-- 1 -->
-<section aria-labelledby="s1">
-  <div class="step"><span class="n">1</span><h2 id="s1">내 현장은 어느 쪽인가요?</h2></div>
+<!-- 응용 -->
+<section aria-labelledby="app">
+  <div class="step"><h2 id="app">응용 정하기 · 내 현장은 어느 쪽인가요?</h2></div>
   <div class="viewer" id="v-app" role="img" aria-label="로봇 셀 3D 장면. Zivid 카메라가 위에서 내려다보고, 로봇이 고른 응용에 따라 토트의 상품, 빈의 금속 부품, 팔레트의 상자를 집어 옮긴다."><span class="hint">드래그해서 돌려 보기</span></div>
   <div class="cards" data-app-read="piece">
     <div class="card"><span class="pill">Piece Picking · 낱개 집기</span><p><span class="sl">물류 창고에서 토트 속 <b>상품을 하나씩</b> 집어 주문 상자에 담습니다.</span><span class="sl">상품 종류가 수백만 가지라 모양, 크기, 재질이 제각각입니다.</span></p></div>
@@ -412,26 +420,26 @@ details.more .tbl table{min-width:0}
   </div>
 </section>
 
-<!-- 2 -->
-<section aria-labelledby="s2">
-  <div class="step"><span class="n">2</span><h2 id="s2">어떤 응용이든 순서는 같습니다</h2></div>
-  <p class="say"><span class="sl">KB의 세 튜토리얼은 <b>뼈대가 같습니다</b>. 모두 여덟 단계인데, Bin Picking에만 2D 전략 단계가 따로 없습니다.</span><span class="sl">대부분 앞에서 배운 내용이고, 여기서는 응용마다 달라지는 답만 봅니다.</span></p>
+<!-- 순서 -->
+<section aria-labelledby="order">
+  <div class="step"><h2 id="order">전체 순서 · 어떤 응용이든 같습니다</h2></div>
+  <p class="say"><span class="sl">KB의 세 튜토리얼은 <b>뼈대가 같습니다</b>. 모두 여덟 단계인데, Bin Picking에만 2D 전략 단계가 따로 없습니다.</span><span class="sl">대부분 앞에서 배운 내용이고, 여기서는 응용마다 달라지는 답만 봅니다. 단계 번호는 아래 본문의 번호와 같습니다.</span></p>
   <ol class="road">
-    <li><b>요구 조건</b><small>Application Requirements</small><a href="#s3">3번</a></li>
-    <li><b>카메라 고르기</b><small>Camera Selector</small><a href="#s4">4번</a></li>
-    <li><b>위치 잡기</b><small>Positioning Correctly</small><a href="#s5">5번</a></li>
-    <li data-app-dim="bin"><b>2D + 3D 전략</b><small>2D + 3D Capture Strategy</small><a href="#s6">6번</a></li>
-    <li><b>설정 고르기</b><small>Settings Selector</small><a href="#s7">7번</a></li>
-    <li><b>사이클 줄이기</b><small>Optimizing Robot Cycle Times</small><a href="#s8">8번</a></li>
-    <li><b>양산 전 준비</b><small>Production Preparation</small><a href="#s9">9번</a></li>
-    <li><b>유지보수</b><small>Maintenance</small><a href="#s10">10번</a></li>
+    <li><b>시간 예산</b><small>Application Requirements</small><a href="#s1">보기 ↓</a></li>
+    <li><b>카메라와 거리</b><small>Camera Selector</small><a href="#s2">보기 ↓</a></li>
+    <li><b>카메라 위치</b><small>Positioning Correctly</small><a href="#s3">보기 ↓</a></li>
+    <li data-app-dim="bin"><b>2D 먼저, 3D 다음</b><small>2D + 3D Capture Strategy</small><a href="#s4">보기 ↓</a></li>
+    <li><b>Preset 고르기</b><small>Settings Selector</small><a href="#s5">보기 ↓</a></li>
+    <li><b>로봇 사이클</b><small>Optimizing Robot Cycle Times</small><a href="#s6">보기 ↓</a></li>
+    <li><b>양산 전 준비</b><small>Production Preparation</small><a href="#s7">보기 ↓</a></li>
+    <li><b>유지보수</b><small>Maintenance</small><a href="#s8">보기 ↓</a></li>
   </ol>
   <p class="note" data-app-read="bin" hidden>Bin Picking 튜토리얼에는 2D + 3D 전략 페이지가 없습니다. KB는 이 응용의 알고리즘이 주로 3D 데이터를 쓴다고 설명합니다.</p>
 </section>
 
-<!-- 3 -->
-<section aria-labelledby="s3">
-  <div class="step"><span class="n">3</span><h2 id="s3">먼저 시간 예산을 봅니다</h2></div>
+<!-- 1 -->
+<section aria-labelledby="s1">
+  <div class="step"><span class="n">1</span><h2 id="s1">시간 예산 · 가장 먼저 봅니다</h2></div>
   <p class="say"><span class="sl">로봇이 한 번 집고 놓는 시간(로봇 사이클) 안에서 <b>카메라가 쓸 수 있는 시간</b>은 훨씬 짧습니다.</span><span class="sl">이 숫자가 뒤에서 고를 카메라 설정과 PC를 정합니다.</span></p>
   <div class="panel">
     <div class="budget" role="img" aria-label="로봇 사이클과 카메라 시간 예산. Piece Picking 3–4초와 350–700ms, Bin Picking 10–15초와 700–1500ms, Depalletization 4–10초와 500–1500ms.">
@@ -446,11 +454,11 @@ details.more .tbl table{min-width:0}
   <p class="note" data-app-read="depal" hidden><span class="sl">팔레트 로봇은 크고 느려서 Piece Picking보다는 여유가 있습니다.</span><span class="sl">카메라 예산은 캡처를 시작해서 포인트 클라우드를 받을 때까지의 시간입니다.</span></p>
 </section>
 
-<span class="part">설치</span>
+<span class="part">카메라 설치</span>
 
-<!-- 4 -->
-<section aria-labelledby="s4">
-  <div class="step"><span class="n">4</span><h2 id="s4">카메라와 거리 고르기</h2></div>
+<!-- 2 -->
+<section aria-labelledby="s2">
+  <div class="step"><span class="n">2</span><h2 id="s2">카메라와 거리 · 장면 크기로 정합니다</h2></div>
   <p class="say"><span class="sl">필요한 것은 <b>장면의 크기</b>와 <b>설치 방식</b> 두 가지입니다.</span><span class="sl">카메라가 맨 위 면 전체를 볼 수 있는 거리에 놓습니다.</span></p>
   <div class="pair" data-app-read="piece">
 <div class="pcard"><svg viewBox="0 0 320 330" role="img" aria-label="고정 설치: Zivid 2+ MR130, 맨 위까지 1000 mm"><path d="M150 46 L88 231 M150 46 L212 231" class="s-ac" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/><path d="M80 6 H220 M150 6 V14" class="s-mu" stroke-width="4" fill="none"/><g transform="translate(150 46) scale(.12) translate(-247 -279)"><use href="#zkbtop" width="515" height="379"/></g><path d="M94.5 231.0 V290.2 H205.5 V231.0" fill="none" class="s-fg" stroke-width="4" stroke-linejoin="round"/><path d="M222 46 H232 M228 46 V231 M222 231 H232" class="s-mu" stroke-width="1.5" fill="none"/><text x="236" y="144" class="f-fg" font-size="15" font-weight="700">1000 mm</text><text x="150" y="314" text-anchor="middle" class="f-mu" font-size="14">600 mm</text></svg><span class="who">고정 설치</span><p><b>Zivid 2+ MR130 · 1000&nbsp;mm</b><br>600 × 400&nbsp;mm 컨테이너</p></div>
@@ -509,9 +517,9 @@ details.more .tbl table{min-width:0}
   <p class="note">시야(FOV), 선명한 거리 범위(DoF), 가림은 <a href="01-choose-and-mount-camera.html">1번 교재</a>에서 다뤘습니다.</p>
 </section>
 
-<!-- 5 -->
-<section aria-labelledby="s5">
-  <div class="step"><span class="n">5</span><h2 id="s5">위치 잡기 · 기본은 똑바로 위에서</h2></div>
+<!-- 3 -->
+<section aria-labelledby="s3">
+  <div class="step"><span class="n">3</span><h2 id="s3">카메라 위치 · 기본은 똑바로 위에서</h2></div>
   <div class="pair">
     <div class="pcard">
       <svg viewBox="0 0 320 230" role="img" aria-label="카메라가 빈 바로 위에서 똑바로 내려다본다.">
@@ -543,11 +551,11 @@ details.more .tbl table{min-width:0}
   </div>
 </section>
 
-<span class="part">찍기</span>
+<span class="part">캡처 설정</span>
 
-<!-- 6 -->
-<section aria-labelledby="s6">
-  <div class="step"><span class="n">6</span><h2 id="s6">2D를 먼저 찍고, 기다리지 않습니다</h2></div>
+<!-- 4 -->
+<section aria-labelledby="s4">
+  <div class="step"><span class="n">4</span><h2 id="s4">2D 먼저, 3D 다음 · 기다리지 않습니다</h2></div>
   <p class="say" data-app-read="piece depal"><span class="sl">컬러 이미지로 물건을 나누는 일(세그멘테이션, segmentation)은 시간이 걸립니다.</span><span class="sl">2D를 먼저 찍으면 <b>3D를 찍는 동안</b> 그 일을 끝낼 수 있습니다.</span></p>
   <p class="say" data-app-read="bin" hidden><span class="sl">Bin Picking은 3D만으로 자세를 찾는 일이 많고, 2D는 주로 사람이 눈으로 확인할 때 씁니다.</span><span class="sl">컬러로 부품을 나누는 경우에만 아래 방법을 씁니다.</span></p>
   <div class="panel lanes">
@@ -566,9 +574,9 @@ details.more .tbl table{min-width:0}
   </div>
 </section>
 
-<!-- 7 -->
-<section aria-labelledby="s7">
-  <div class="step"><span class="n">7</span><h2 id="s7">Preset은 물건을 보고 고릅니다</h2></div>
+<!-- 5 -->
+<section aria-labelledby="s5">
+  <div class="step"><span class="n">5</span><h2 id="s5">Preset 고르기 · 물건을 보고 정합니다</h2></div>
   <p class="say">응용마다 준비된 Preset이 있습니다. <b>가장 어려운 물건</b>을 기준으로 고르고, 시간이 넘치면 빠른 쪽을 시험합니다.</p>
   <div data-app-read="piece" class="stack">
     <div class="uses">
@@ -586,7 +594,7 @@ details.more .tbl table{min-width:0}
         <tr><th scope="row">Parcels Fast</th><td class="ok">약 50&nbsp;ms</td><td class="ok">약 100&nbsp;ms</td><td class="ok">약 200&nbsp;ms</td></tr>
         <tr><th scope="row">Parcels Quality</th><td class="ok">약 135&nbsp;ms</td><td class="ov">약 900&nbsp;ms</td><td class="ov">약 1600&nbsp;ms</td></tr>
       </tbody></table></div>
-    <p class="note"><span class="sl"><b class="ovt">주황색</b>은 3번의 카메라 예산(최대 700&nbsp;ms)을 넘는 칸입니다. Quality가 필요하면 PC부터 봐야 합니다.</span><span class="sl">깜빡임 대응을 끈(Off) Preset 기준입니다(KB).</span><span class="sl">카메라에 따라 없는 Preset이 있습니다. 예: KB의 Parcels 목록에는 Z2+ MR60이 없습니다.</span></p>
+    <p class="note"><span class="sl"><b class="ovt">주황색</b>은 1번의 카메라 예산(최대 700&nbsp;ms)을 넘는 칸입니다. Quality가 필요하면 PC부터 봐야 합니다.</span><span class="sl">깜빡임 대응을 끈(Off) Preset 기준입니다(KB).</span><span class="sl">카메라에 따라 없는 Preset이 있습니다. 예: KB의 Parcels 목록에는 Z2+ MR60이 없습니다.</span></p>
   </div>
   <div data-app-read="bin" class="stack" hidden>
     <div class="uses">
@@ -616,11 +624,11 @@ details.more .tbl table{min-width:0}
   </div>
 </section>
 
-<span class="part">돌리기</span>
+<span class="part">로봇 연동</span>
 
-<!-- 8 -->
-<section aria-labelledby="s8">
-  <div class="step"><span class="n">8</span><h2 id="s8">로봇이 카메라를 기다리지 않게</h2></div>
+<!-- 6 -->
+<section aria-labelledby="s6">
+  <div class="step"><span class="n">6</span><h2 id="s6">로봇 사이클 · 카메라를 기다리지 않게</h2></div>
   <div class="seg" role="group" aria-label="설치 방식 고르기"><button type="button" data-mount="fix" aria-pressed="true">고정 설치</button><button type="button" data-mount="arm" aria-pressed="false">로봇 장착</button></div>
   <div class="viewer" id="v-cycle" role="img" aria-label="로봇이 물건을 집어 옮기는 한 사이클. 고정 설치는 로봇이 시야를 벗어난 뒤 찍고, 로봇 장착은 집은 직후 멈춰서 찍는다. 아래 시간표와 함께 움직인다."><span class="hint">드래그해서 돌려 보기</span><div class="vbar"><span class="chip" id="cyc-chip">집기</span></div></div>
   <div class="panel lanes">
@@ -646,11 +654,11 @@ details.more .tbl table{min-width:0}
   </div>
 </section>
 
-<span class="part">지키기</span>
+<span class="part">양산과 유지보수</span>
 
-<!-- 9 -->
-<section aria-labelledby="s9">
-  <div class="step"><span class="n">9</span><h2 id="s9">양산 전에 꼭 할 세 가지</h2></div>
+<!-- 7 -->
+<section aria-labelledby="s7">
+  <div class="step"><span class="n">7</span><h2 id="s7">양산 전 준비 · 꼭 할 세 가지</h2></div>
   <p class="say">실제 생산과 <b>같은 온도, 같은 거리, 같은 시야</b>를 만들어 놓고 순서대로 합니다.</p>
   <ol class="steps">
     <li><span class="k">1</span><div><b>웜업</b> <span>· 카메라 온도가 안정될 때까지 실제 캡처 주기로 찍습니다. 거리 1&nbsp;m당 허용 오차가 5&nbsp;mm보다 작은 작업이면 권합니다. 캡처 간격이 10초보다 길면 웜업이 필요 없을 수 있지만, 인필드 확인과 보정 전에는 합니다. 10분 넘게 쉬는 일이 있으면 Thermal Stabilization을 켜 둡니다. (<a href="06-camera-health.html">6번 교재</a>)</span></div></li>
@@ -677,9 +685,9 @@ details.more .tbl table{min-width:0}
   <p class="note"><span class="sl">이 예에서는 빛을 비춰 찍는 시간(acquisition)은 그대로이고, 옮기고 계산할 포인트가 줄어서 빨라집니다.</span><span class="sl">더 줄이려면 물건만 남기는 마스크(Mask)와 다운샘플을 씁니다(<a href="05-point-cloud-and-coordinates.html">5번 교재</a>).</span></p>
 </section>
 
-<!-- 10 -->
-<section aria-labelledby="s10">
-  <div class="step"><span class="n">10</span><h2 id="s10">유지보수 · 성공률이 떨어지기 전에</h2></div>
+<!-- 8 -->
+<section aria-labelledby="s8">
+  <div class="step"><span class="n">8</span><h2 id="s8">유지보수 · 성공률이 떨어지기 전에</h2></div>
   <div class="year" role="img" aria-label="일 년 동안 인필드 확인을 한두 번 하고, 피킹 성공률은 늘 지켜본다.">
     <span class="yl">1년</span><div class="yb"><i style="left:22%">인필드 확인</i><i style="left:72%">인필드 확인</i></div>
     <span class="yl">늘</span><div class="yd">피킹 정확도와 실패 횟수 지켜보기</div>
@@ -697,10 +705,12 @@ details.more .tbl table{min-width:0}
   </div>
 </section>
 
-<!-- 11 -->
-<section aria-labelledby="s11">
-  <div class="step"><span class="n">11</span><h2 id="s11">코드로 보면</h2></div>
-  <p class="say"><span class="sl">6번(2D 먼저)과 8번(로봇 먼저 움직이기)을 합친 한 사이클이고, <b>카메라를 로봇에 단 경우</b>입니다.</span><span class="sl">고정 설치라면 로봇이 시야를 벗어난 뒤에 찍기 시작하고, 놓는 동작도 그때 함께 시작합니다.</span><span class="sl">카메라 함수는 실제 SDK 이름이고, <code>robot</code>, <code>segment</code>, <code>find_pick_pose</code>는 <b>내가 채울 자리</b>입니다.</span><span class="sl" data-app-read="bin" hidden>Bin Picking에서 3D만 쓴다면 <code>capture_2d</code>와 <code>segment</code> 줄은 뺍니다.</span></p>
+<span class="part">코드</span>
+
+<!-- 코드 -->
+<section aria-labelledby="code">
+  <div class="step"><h2 id="code">코드 예제 · 한 사이클</h2></div>
+  <p class="say"><span class="sl">4번(2D 먼저)과 6번(로봇 먼저 움직이기)을 합친 한 사이클이고, <b>카메라를 로봇에 단 경우</b>입니다.</span><span class="sl">고정 설치라면 로봇이 시야를 벗어난 뒤에 찍기 시작하고, 놓는 동작도 그때 함께 시작합니다.</span><span class="sl">카메라 함수는 실제 SDK 이름이고, <code>robot</code>, <code>segment</code>, <code>find_pick_pose</code>는 <b>내가 채울 자리</b>입니다.</span><span class="sl" data-app-read="bin" hidden>Bin Picking에서 3D만 쓴다면 <code>capture_2d</code>와 <code>segment</code> 줄은 뺍니다.</span></p>
   <div class="ltabs" role="tablist" aria-label="언어 선택">
     <button role="tab" data-lang="py" id="t9-py" aria-selected="true" aria-controls="p9-py">Python</button>
     <button role="tab" data-lang="cpp" id="t9-cpp" aria-selected="false" aria-controls="p9-cpp" tabindex="-1">C++</button>
@@ -709,7 +719,7 @@ details.more .tbl table{min-width:0}
   <div class="lpanel" role="tabpanel" data-lang="py" id="p9-py" aria-labelledby="t9-py">
 <pre class="code"><span class="c"># 준비: Preset 파일을 읽고 ROI를 넣는다</span>
 settings = zivid.Settings.<b>load</b>("preset.yml")
-settings.region_of_interest.box = roi_box          <span class="c"># 9번 ROI</span>
+settings.region_of_interest.box = roi_box          <span class="c"># 7번 ROI</span>
 
 <span class="c"># 한 사이클(로봇 장착): 물건을 집고 멈춘 뒤 (pool = ThreadPoolExecutor())</span>
 frame_2d = camera.<b>capture_2d</b>(settings)             <span class="c"># Preset 안의 2D 설정만 쓴다</span>
@@ -718,13 +728,13 @@ frame = camera.<b>capture_3d</b>(settings)                <span class="c"># 컬�
 placing = pool.submit(robot.place)                 <span class="c"># 캡처가 끝나면 로봇부터 출발</span>
 
 xyz = frame.<b>point_cloud</b>().copy_data("xyz")         <span class="c"># 그다음 포인트 클라우드</span>
-next_pose = find_pick_pose(xyz, objects.result())  <span class="c"># 해상도가 다르면 먼저 짝 맞추기(6번)</span>
+next_pose = find_pick_pose(xyz, objects.result())  <span class="c"># 해상도가 다르면 먼저 짝 맞추기(4번)</span>
 placing.result()</pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cpp" id="p9-cpp" aria-labelledby="t9-cpp" hidden>
 <pre class="code"><span class="c">// 준비: Preset 파일을 읽고 ROI를 넣는다</span>
 auto settings = Zivid::Settings("preset.yml");
-settings.set(Zivid::Settings::RegionOfInterest{ roiBox });              <span class="c">// 9번 ROI</span>
+settings.set(Zivid::Settings::RegionOfInterest{ roiBox });              <span class="c">// 7번 ROI</span>
 
 <span class="c">// 한 사이클(로봇 장착): 물건을 집고 멈춘 뒤</span>
 const auto frame2D = camera.<b>capture2D</b>(settings);                        <span class="c">// Preset 안의 2D 설정만 쓴다</span>
@@ -733,13 +743,13 @@ const auto frame = camera.<b>capture3D</b>(settings);                          <
 auto placing = std::async(std::launch::async, [&amp;] { robot.place(); });  <span class="c">// 로봇부터 출발</span>
 
 const auto xyz = frame.<b>pointCloud</b>().copyPointsXYZ();
-const auto nextPose = findPickPose(xyz, objects.get());                 <span class="c">// 해상도가 다르면 먼저 짝 맞추기(6번)</span>
+const auto nextPose = findPickPose(xyz, objects.get());                 <span class="c">// 해상도가 다르면 먼저 짝 맞추기(4번)</span>
 placing.get();</pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cs" id="p9-cs" aria-labelledby="t9-cs" hidden>
 <pre class="code"><span class="c">// 준비: Preset 파일을 읽고 ROI를 넣는다</span>
 var settings = new Zivid.NET.Settings("preset.yml");
-settings.RegionOfInterest.Box = roiBox;                    <span class="c">// 9번 ROI</span>
+settings.RegionOfInterest.Box = roiBox;                    <span class="c">// 7번 ROI</span>
 
 <span class="c">// 한 사이클(로봇 장착): 물건을 집고 멈춘 뒤</span>
 using (var frame2D = camera.<b>Capture2D</b>(settings))           <span class="c">// Preset 안의 2D 설정만 쓴다</span>
@@ -749,7 +759,7 @@ using (var frame2D = camera.<b>Capture2D</b>(settings))           <span class="c
     {
         var placing = Task.Run(() =&gt; robot.Place());       <span class="c">// 로봇부터 출발</span>
         var xyz = frame.<b>PointCloud</b>.CopyPointsXYZ();
-        var nextPose = FindPickPose(xyz, objects.Result);  <span class="c">// 해상도가 다르면 먼저 짝 맞추기(6번)</span>
+        var nextPose = FindPickPose(xyz, objects.Result);  <span class="c">// 해상도가 다르면 먼저 짝 맞추기(4번)</span>
         placing.Wait();
     }
 }</pre>
@@ -973,13 +983,14 @@ var RIG = (function () {
     v.scene.add(b, c);
   }
   /* simple 3-link robot: base at Bs, shoulder S; pose(p) puts the flange tip at p */
-  function robot(v, Bs) {
-    var S = V3(Bs.x, .42, Bs.z), L1 = .62, L2 = .62;
+  function robot(v, Bs, size) {
+    var k = size || 1;
+    var S = V3(Bs.x, .42 * k, Bs.z), L1 = .62 * k, L2 = .62 * k;
     var robotM = new T.MeshStandardMaterial({ color: 0xf3f5f6, roughness: .35, metalness: .05 });
     var jointM = new T.MeshStandardMaterial({ color: 0x16191b, roughness: .45, metalness: .3 });
-    var base = new T.Mesh(new T.CylinderGeometry(.16, .18, .1, 32), jointM); base.position.set(Bs.x, .05, Bs.z); v.scene.add(base);
-    var col = link(.075, robotM), up1 = link(.06, robotM), up2 = link(.05, robotM), stub = link(.03, jointM); v.scene.add(col, up1, up2, stub);
-    var jS = new T.Mesh(new T.SphereGeometry(.085, 24, 16), jointM), jE = new T.Mesh(new T.SphereGeometry(.07, 24, 16), jointM), jW = new T.Mesh(new T.SphereGeometry(.05, 24, 16), jointM); v.scene.add(jS, jE, jW);
+    var base = new T.Mesh(new T.CylinderGeometry(.16 * k, .18 * k, .1, 32), jointM); base.position.set(Bs.x, .05, Bs.z); v.scene.add(base);
+    var col = link(.075 * k, robotM), up1 = link(.06 * k, robotM), up2 = link(.05 * k, robotM), stub = link(.03 * k, jointM); v.scene.add(col, up1, up2, stub);
+    var jS = new T.Mesh(new T.SphereGeometry(.085 * k, 24, 16), jointM), jE = new T.Mesh(new T.SphereGeometry(.07 * k, 24, 16), jointM), jW = new T.Mesh(new T.SphereGeometry(.05 * k, 24, 16), jointM); v.scene.add(jS, jE, jW);
     var W = V3(0, 0, 0), E = V3(0, 0, 0), dH = V3(0, 0, 0);
     var parts = [base, col, up1, up2, stub, jS, jE, jW];
     return {
@@ -1003,9 +1014,9 @@ var RIG = (function () {
   function all(q) { return [].slice.call(document.querySelectorAll(q)); }
   var cells = [];
   var APPS = {
-    piece: { from: '토트', to: '주문 상자', top: .2, put: .17, lift: .3, cam: 1.65 },
-    bin: { from: '부품 빈', to: '가공기', top: .24, put: .42, lift: .36, cam: 1.65 },
-    depal: { from: '팔레트', to: '컨베이어', top: .59, put: .47, lift: .18, cam: 1.95 }
+    piece: { from: '토트', to: '주문 상자', top: .2, put: .17, lift: .3, cam: 1.65, off: .2 },
+    bin: { from: '부품 빈', to: '가공기 (CNC)', top: .24, put: .42, lift: .36, cam: 1.65, off: .21 },
+    depal: { from: '팔레트', to: '컨베이어', top: .59, put: .47, lift: .18, cam: 1.95, off: .3 }
   };
   var app = 'piece', mount = 'fix';
 
@@ -1015,7 +1026,7 @@ var RIG = (function () {
     function mt() { return onTime ? mount : 'fix'; } /* 1번 장면은 늘 고정 설치 */
     var v = R.makeViewer(el, { target: V3(.12, .68, .15), radius: 4.3, theta: .75, phi: 1.12 });
     R.grid(v, 4, .25);
-    var rb = R.robot(v, V3(-.6, 0, 0)), PK = V3(.3, 0, -.2), PL = V3(.05, 0, .8), GL = .2;
+    var rbs = [R.robot(v, V3(-.6, 0, 0)), R.robot(v, V3(-.8, 0, .05), 1.4)], rb = rbs[0], PK = V3(.3, 0, -.2), PL = V3(.05, 0, .8), GL = .2;
     function std(c, o) { return new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .7 }, o || {})); }
     function themed(n, o) { var m = std(0xffffff, o); R.onTheme(function () { m.color.set(R.cssv(n)); }); return m; }
     function box(w, h, d, m, x, y, z, g) { var b = new T.Mesh(new T.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; }
@@ -1040,7 +1051,15 @@ var RIG = (function () {
     var steel = std(0xc3cbd0, { metalness: .55, roughness: .3 }), rod = new T.CylinderGeometry(.04, .04, .2, 24);
     [[-.2, .06, -.12, .3], [-.18, .06, .05, 1.4], [-.02, .06, -.13, 1.1], [.02, .06, .12, .1], [.17, .06, -.05, .8], [.2, .06, .12, 1.7], [-.1, .13, .0, .6], [.12, .13, .06, 1.3], [.1, .13, -.12, .2]].forEach(function (a) {
       var m = new T.Mesh(rod, steel); m.rotation.set(Math.PI / 2, 0, a[3]); m.position.set(PK.x + a[0], a[1], PK.z + a[2]); src.add(m); });
-    box(.46, .26, .36, std(0xdfe4e6), PL.x, .13, PL.z, g); box(.46, .4, .05, std(0x8d989e), PL.x, .2, PL.z + .2, g); box(.14, .08, .14, std(0x3d4a52, { metalness: .4 }), PL.x, .3, PL.z, g);
+    /* 가공기: 테이블 위 바이스에 환봉을 끼우고, 뒤쪽에 주축(spindle)이 있다 */
+    var hull = std(0xdfe4e6), iron = std(0x3d4a52, { metalness: .4 }), shine = std(0xc3cbd0, { metalness: .6, roughness: .3 });
+    box(.5, .24, .66, hull, PL.x, .12, PL.z + .12, g); box(.4, .05, .5, iron, PL.x, .265, PL.z + .1, g);
+    box(.42, 1.1, .04, hull, PL.x - .1, .55, PL.z + .46, g); box(.04, .9, .3, hull, PL.x - .29, .45, PL.z + .31, g);
+    box(.16, .8, .1, std(0x8d989e), PL.x - .02, .64, PL.z + .39, g); box(.13, .26, .22, hull, PL.x - .02, .86, PL.z + .27, g);
+    [[.045, .1, .68], [.028, .05, .61], [.01, .09, .55]].forEach(function (c, i) { var m = new T.Mesh(new T.CylinderGeometry(c[0], c[0], c[1], 20), i === 1 ? iron : shine); m.position.set(PL.x - .02, c[2], PL.z + .24); g.add(m); });
+    [[0x3fae6a, 1.13], [0xe0a52c, 1.17], [0xd65745, 1.21]].forEach(function (c) { var m = new T.Mesh(new T.CylinderGeometry(.018, .018, .038, 14), std(c[0])); m.position.set(PL.x - .24, c[1], PL.z + .46); g.add(m); });
+    box(.26, .05, .2, std(0x8d989e, { metalness: .4 }), PL.x, .315, PL.z, g);
+    var jaws = [-1, 1].map(function () { return box(.05, .075, .18, shine, PL.x, .377, PL.z, g); });
     items.bin = new T.Group(); var pr = new T.Mesh(rod, std(0xe59a4a, { metalness: .45, roughness: .35 })); pr.rotation.x = Math.PI / 2; pr.position.y = -.04; items.bin.add(pr);
 
     /* Depalletization: 상자 더미 */
@@ -1053,7 +1072,7 @@ var RIG = (function () {
     for (i = -4; i <= 4; i++) { var ro = new T.Mesh(new T.CylinderGeometry(.025, .025, .34, 14), std(0x9aa6ad, { metalness: .4 })); ro.rotation.x = Math.PI / 2; ro.position.set(PL.x + i * .115, .275, PL.z); g.add(ro); }
     [[-.45, -.17], [-.45, .17], [.45, -.17], [.45, .17]].forEach(function (a) { box(.04, .26, .04, std(0x5c6870), PL.x + a[0], .13, PL.z + a[1], g); });
     items.depal = new T.Group(); box(.225, .165, .235, std(0xd9771b), 0, -.0825, 0, items.depal);
-    Object.keys(scenes).forEach(function (k) { v.scene.add(scenes[k]); v.scene.add(items[k]); items[k].rotation.y = Math.PI / 2; });
+    Object.keys(scenes).forEach(function (k) { v.scene.add(scenes[k]); v.scene.add(items[k]); if (k !== 'bin') items[k].rotation.y = Math.PI / 2; });
     var pickAt = { piece: V3(PK.x + .02, 0, PK.z + .02), bin: V3(PK.x - .02, 0, PK.z + .04), depal: V3(PK.x + .1225, 0, PK.z) };
 
     /* gripper + cameras */
@@ -1063,25 +1082,33 @@ var RIG = (function () {
     var camF = R.zivid('--c1'), camA = R.zivid('--c1'); camF.scale.setScalar(.8); camA.scale.setScalar(.6); v.scene.add(camF, camA);
     var steelM = std(0x8d989e, { roughness: .6 }), post = R.link(.022, steelM), beam = R.link(.018, steelM); v.scene.add(post, beam);
     var fr = R.frustum(v, '--c1', .8), camP = V3(0, 0, 0);
-    /* 로봇 장착: 플랜지에 붙인 ㄴ자 판이 카메라 등을 잡는다. 카메라의 긴 쪽은 그리퍼와 나란하다 */
-    var cb = new T.Box3().setFromObject(camA), BK = .075, OFF = V3(BK + cb.max.y, .03, 0), br = new T.Group(), brM = std(0x8d989e, { roughness: .5, metalness: .4 });
+    /* 카메라는 바닥면(local -Y)으로 고정한다. 로봇 장착은 ㄴ자 판으로 플랜지 옆에 달고,
+       찍을 때 툴과 잡은 물건이 시야에 들어오지 않는 거리(APPS.off)만큼 띄운다 */
+    var bot = -new T.Box3().setFromObject(camA).min.y, botF = -new T.Box3().setFromObject(camF).min.y;
+    var OFF = V3(.2, .03, 0), br = new T.Group(), brM = std(0x8d989e, { roughness: .5, metalness: .4 });
     var fl = new T.Mesh(new T.CylinderGeometry(.05, .05, .018, 24), dark); fl.position.y = .012; br.add(fl);
-    box(BK + .05, .014, .1, brM, (BK - .05) / 2, -.004, 0, br); box(.014, .09, .12, brM, BK - .007, .034, 0, br); v.scene.add(br);
-    function down(o, p) { o.up.set(-1, 0, 0); R.place(o, p, V3(p.x, p.y - 1, p.z)); }
+    var arm1 = box(1, .014, .1, brM, 0, -.004, 0, br), arm2 = box(.014, .09, .12, brM, 0, .034, 0, br); v.scene.add(br);
+    var fp = box(.02, .12, .14, steelM, 0, 0, 0, v.scene);
+    function down(o, p, up) { o.up.set(up, 0, 0); R.place(o, p, V3(p.x, p.y - 1, p.z)); }
 
     function P(x, y, z) { return V3(x, y, z); }
     function path() {
       var A = APPS[app], p = pickAt[app], hi = A.top + GL + A.lift, ph = A.put + GL + .16;
       var up = P(p.x, hi, p.z), dn = P(p.x, A.top + GL, p.z), out = P(-.05, Math.max(hi, ph), .55), pu = P(PL.x, ph, PL.z), pd = P(PL.x, A.put + GL, PL.z);
+      if (app === 'bin') { /* 끼우기: 바로 위에서 한 번 멈춘 뒤 천천히 내려간다 */
+        var pre = P(PL.x, pd.y + .07, PL.z), cb = P(PK.x - OFF.x, 1.05, PK.z);
+        if (mt() === 'fix') return { T: 7, k: [[0, out], [.8, up], [1.3, dn], [2, up], [4, out], [4.6, pu], [4.9, pre], [5.7, pd], [6.1, pu], [7, out]], grab: 1.3, drop: 5.7, shot: [4, 4.7], calc: [4.7, 6.6] };
+        return { T: 7.7, k: [[0, out], [.8, up], [1.3, dn], [2, up], [4, cb], [4.7, cb], [5.4, pu], [5.6, pre], [6.4, pd], [6.8, pu], [7.7, out]], grab: 1.3, drop: 6.4, shot: [4, 4.7], calc: [4.7, 7.4] };
+      }
       if (mt() === 'fix') return { T: 7, k: [[0, out], [.8, up], [1.3, dn], [2, up], [4, out], [5, pu], [5.5, pd], [6, pu], [7, out]], grab: 1.3, drop: 5.5, shot: [4, 4.7], calc: [4.7, 6.6] };
-      var cap = P(PK.x - OFF.x, app === 'depal' ? 1.2 : 1.05, PK.z);
+      var cap = P(PK.x - OFF.x, app === 'depal' ? 1.4 : 1.05, PK.z);
       return { T: 7.7, k: [[0, out], [.8, up], [1.3, dn], [2, up], [4, cap], [4.7, cap], [5.7, pu], [6.2, pd], [6.7, pu], [7.7, out]], grab: 1.3, drop: 6.2, shot: [4, 4.7], calc: [4.7, 7.4] };
     }
     var plan = path(), t0 = null, chip = el.querySelector('.chip'), cur = V3(0, 0, 0), state = '';
     function phase(s) { var fix = mt() === 'fix';
       if (s >= plan.shot[0] && s < plan.shot[1]) return fix ? '시야 밖 · 찍기' : '멈춤 · 찍기';
       if (s < 2) return '집기'; if (s < 4) return fix ? '시야 밖으로' : '찍을 자리로';
-      return s < plan.drop + .5 ? '놓기 + 다음 자세 계산' : '복귀'; }
+      return s < plan.drop + .4 ? (app === 'bin' ? '정밀하게 끼우기' : '놓기') + ' + 다음 자세 계산' : '복귀'; }
     function step(t) {
       if (t0 === null) t0 = t;
       var s = R.reduce ? 4.3 : (t - t0) % plan.T, K = plan.k, i = 0; while (i < K.length - 2 && s >= K[i + 1][0]) i++;
@@ -1089,19 +1116,21 @@ var RIG = (function () {
       rb.pose(cur, .15); grip.position.copy(cur);
       var A = APPS[app], it = items[app], pk = pickAt[app];
       if (s < plan.grab) it.position.set(pk.x, A.top, pk.z); else if (s < plan.drop) it.position.set(cur.x, cur.y - GL, cur.z); else it.position.set(PL.x, A.put, PL.z);
+      if (app === 'bin') { var gap = .066 + .02 * (s < plan.grab ? 1 : 1 - R.ease(Math.max(0, Math.min(1, (s - plan.drop + .15) / .3)))); jaws[0].position.x = PL.x - gap; jaws[1].position.x = PL.x + gap; }
       var arm = mt() === 'arm', shot = s >= plan.shot[0] && s < plan.shot[1];
-      if (arm) { camP.copy(cur).add(OFF); down(camA, camP); br.position.copy(cur); } else camP.set(PK.x, A.cam, PK.z);
+      if (arm) { camP.copy(cur).add(OFF); down(camA, camP, 1); br.position.copy(cur); } else camP.set(PK.x, A.cam, PK.z);
       var hx = .28, hz = .36, ty = app === 'depal' ? A.top : app === 'bin' ? .36 : .24;
       fr.visible = !arm || shot; fr.setFrom(camP, R.rect(V3(PK.x, ty, PK.z), hx, hz)); fr.material.opacity = shot ? .95 : .18;
       if (onTime) onTime(s / plan.T);
       if (onTime && chip) { var n = phase(s); if (n !== state) { chip.textContent = n; state = n; } }
     }
     function refresh() {
-      plan = path(); t0 = null; var A = APPS[app], arm = mt() === 'arm';
+      var A = APPS[app]; OFF.x = A.off; plan = path(); t0 = null; rb = rbs[app === 'depal' ? 1 : 0]; rbs.forEach(function (q) { q.parts.forEach(function (o) { o.visible = q === rb; }); }); var arm = mt() === 'arm';
       Object.keys(scenes).forEach(function (k) { scenes[k].visible = items[k].visible = k === app; });
-      camF.visible = post.visible = beam.visible = !arm; camA.visible = br.visible = arm;
-      v.target.y = arm ? .5 : A.cam * .46; v.radius = (arm ? 3.5 : app === 'depal' ? 4.9 : 4.3) * (el.clientWidth < 600 ? .8 : 1);
-      if (!arm) { var c = V3(PK.x, A.cam, PK.z); down(camF, c); post.set(V3(PK.x, 0, -.95), V3(PK.x, A.cam + .22, -.95)); beam.set(V3(PK.x, A.cam + .22, -.95), V3(PK.x, A.cam + .22, PK.z)); }
+      camF.visible = post.visible = beam.visible = fp.visible = !arm; camA.visible = br.visible = arm;
+      v.target.y = arm ? (app === 'depal' ? .72 : .5) : A.cam * .46; v.radius = (arm ? (app === 'depal' ? 4.3 : 3.5) : app === 'depal' ? 4.9 : 4.3) * (el.clientWidth < 600 ? .8 : 1);
+      if (!arm) { var c = V3(PK.x, A.cam, PK.z); down(camF, c, -1); var bx = PK.x + botF + .038; fp.position.set(PK.x + botF + .01, A.cam + .05, PK.z); post.set(V3(bx, 0, -.95), V3(bx, A.cam + .07, -.95)); beam.set(V3(bx, A.cam + .05, -.95), V3(bx, A.cam + .05, PK.z + .06)); }
+      var bw = A.off - bot; arm1.scale.x = bw + .05; arm1.position.x = (bw - .05) / 2; arm2.position.x = bw - .007;
       lF.textContent = A.from; lT.textContent = A.to;
     }
     v.label('Zivid 카메라', function () { return R.tmp2.copy(camP).add(V3(0, .26, 0)); }, 'c1');

@@ -1,0 +1,742 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>10 · 막히면 여기</title>
+<meta name="claude:search" content="Zivid 3D 카메라 교육 과정 10번 교재. 문제가 생겼을 때 증상으로 설치, 연결과 실행, 화질, 핸드-아이 캘리브레이션, 떨어뜨림·충돌 가운데 어느 칸인지 찾고 해결 방법을 본다. 오류 메시지로 검색할 수 있고, 지원팀에 문의할 때 보낼 것과 메일 틀이 있다.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 교육 과정 10번 — 증상으로 칸 찾기(그림 5칸 + 검색) → 설치 → 연결과 실행 → 화질 → 핸드-아이 → 떨어뜨림·충돌 → FAQ·알려진 문제 → 문의 */
+:root{
+  --bg:#f4f7f9; --surface:#ffffff; --fg:#14212b; --muted:#5b6b78; --line:#d6e0e7;
+  --accent:#0a8fbb; --accent-soft:#dff4fb; --warm:#d9771b; --warm-soft:#fdf0e1;
+  --day2:#6a52c7; --day2-soft:#ece8fb;
+  --ax-x:#d32f2f; --ax-y:#1b8447; --ax-z:#2563eb; /* XYZ 축 = RGB */
+  --f-display:"Space Grotesk","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --surface:#17222a; --fg:#e6eef3; --muted:#93a5b2; --line:#2a3a45;
+  --accent:#3cc4ef; --accent-soft:#173543; --warm:#f2a54d; --warm-soft:#3a2a17;
+  --day2:#a593f2; --day2-soft:#2a2445; --ax-x:#ff6b6b; --ax-y:#4fd08a; --ax-z:#6aa8ff; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.3}
+h1{font-size:clamp(30px,5vw,46px)} h2{font-size:clamp(21px,3.2vw,28px)} h3{font-size:17px}
+p{margin:0;text-wrap:pretty}
+a{color:var(--accent)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.lead{color:var(--muted);font-size:18px}
+.lead b{color:var(--fg)}
+header{display:flex;flex-direction:column;gap:8px}
+section{display:flex;flex-direction:column;gap:14px}
+.part{font-family:var(--f-display);font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--muted);border-bottom:2px solid var(--line);padding-bottom:6px}
+.step{display:flex;align-items:center;gap:12px}
+.step .n{font-family:var(--f-display);font-weight:700;width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent);color:#fff;flex:none}
+.step.ins .n{background:var(--warm)}
+.say{font-size:17px}
+.say b{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;min-width:640px;width:100%;height:auto}
+svg text{font-family:var(--f-body)}
+.f-axx{fill:var(--ax-x)} .s-axx{stroke:var(--ax-x)} .f-axy{fill:var(--ax-y)} .s-axy{stroke:var(--ax-y)} .f-axz{fill:var(--ax-z)} .s-axz{stroke:var(--ax-z)}
+.f-fg{fill:var(--fg)} .s-fg{stroke:var(--fg)} .f-ac{fill:var(--accent)} .s-ac{stroke:var(--accent)} .f-acs{fill:var(--accent-soft)}
+.f-wm{fill:var(--warm)} .s-wm{stroke:var(--warm)} .f-wms{fill:var(--warm-soft)}
+.f-sf{fill:var(--surface)} .f-mu{fill:var(--muted)} .s-mu{stroke:var(--muted)} .f-ln{fill:var(--line)} .s-ln{stroke:var(--line)} .f-bg{fill:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card p,.card li{color:var(--muted);font-size:14.5px}
+.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.card b{color:var(--fg)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.w{background:var(--warm-soft);color:var(--warm)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ex div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.ex b{font-family:var(--f-display)}
+.ex span{color:var(--muted)}
+.ex dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}
+.ex dt{color:var(--muted)} .ex dd{margin:0;font-variant-numeric:tabular-nums}
+.name{display:grid;grid-template-columns:1.3fr .8fr .8fr 1fr;gap:10px}
+.name .tok{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.name .big{font-family:var(--f-display);font-size:34px;font-weight:700;line-height:1}
+.name .tok:nth-child(2) .big{color:var(--accent)} .name .tok:nth-child(3) .big{color:var(--day2)} .name .tok:nth-child(4) .big{color:var(--warm)}
+.name .what{font-weight:700;font-size:15px}
+.name p{color:var(--muted);font-size:14px}
+.name p b{color:var(--fg)}
+.tag{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.tag.ok{background:var(--accent-soft);color:var(--accent)} .tag.inf{background:var(--warm-soft);color:var(--warm)}
+@media (max-width:700px){.name{grid-template-columns:1fr 1fr}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+.tbl th,.tbl td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.tbl thead th{background:var(--accent-soft);font-family:var(--f-display)}
+.tbl tbody th{white-space:nowrap}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl td{color:var(--muted)} .tbl td b{color:var(--fg)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tier{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tier h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.tier h3 small{font-family:var(--f-body);font-size:12px;color:var(--muted);font-weight:500}
+.tier span{color:var(--muted)}
+.tier.hi{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+h3.sub{font-size:19px;margin-top:8px}
+.quiz{display:flex;flex-direction:column;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700;font-family:var(--f-display)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+details p{margin-top:10px;color:var(--muted)}
+.pages{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.pages a{display:inline-block;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--fg)}
+.pages a:hover,.pages a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.note{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--f-mono)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--warm);border-color:var(--warm);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tabpanel{display:flex;flex-direction:column;gap:12px}
+.tabpanel[hidden]{display:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.big-card{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.big-card .pill{font-size:14px;padding:4px 12px}
+.big-card .tbl{border:0}
+.big-card .tbl table{min-width:0}
+details.more p{margin-top:10px;color:var(--muted);font-size:14px}
+details.more .tbl{margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+pre.code{margin:0;background:#1b252d;color:#e6eef3;border-radius:10px;padding:12px 14px;font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-x:auto;white-space:pre}
+pre.code .c{color:#8fa3b1}
+code{font-family:var(--f-mono);font-size:.92em;background:var(--accent-soft);color:var(--fg);padding:1px 5px;border-radius:5px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.flow span b{color:var(--accent)}
+.flow i{font-style:normal;color:var(--muted)}
+/* 3번 추가: 단계 목록 · 다이얼 · 필터 카드 · 시간 카드 */
+.f-day2{fill:var(--day2)} .f-day2s{fill:var(--day2-soft)}
+.ol{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+.ol li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px}
+.ol li::before{content:counter(s);font-family:var(--f-display);font-weight:700;width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-top:1px}
+.ol li span{color:var(--muted)}
+.ol li b{color:var(--fg)}
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dial{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.dial h3{font-size:15.5px}
+.dial p{font-size:13.5px;line-height:1.5}
+.dial .up{color:var(--fg)}
+.dial .cost{color:var(--warm)}
+.dial .val{color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:auto;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.dials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.dials{grid-template-columns:1fr}}
+.filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.flt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.flt svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px;padding:6px;box-sizing:border-box}
+.flt h3{font-size:15px}
+.flt p{font-size:13.5px;color:var(--muted);line-height:1.5}
+.flt p b{color:var(--fg)}
+.tm{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.tm img{width:180px;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.tm ul{flex:1;min-width:180px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.models{font-family:var(--f-display);font-weight:700;color:var(--muted);font-size:14px}
+.eg{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap;margin-left:2px}
+.eg.ph{background:var(--line);color:var(--fg)}
+.eg.st{background:var(--accent-soft);color:var(--accent)}
+.eg.om{background:var(--warm-soft);color:var(--warm)}
+.eg.sg{background:var(--day2-soft);color:var(--day2)}
+.times{display:flex;flex-wrap:wrap;gap:6px}
+.times span{font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.times b{color:var(--fg);font-weight:700}
+.tbl.eng td{text-align:center;font-size:15px}
+.tbl.eng td:last-child{text-align:left;font-size:14px}
+.tbl.eng thead th{text-align:center}
+.tbl.eng thead th:first-child,.tbl.eng thead th:last-child{text-align:left}
+.tbl.eng th small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.tbl.eng td.y{color:var(--accent)}
+.tbl.eng td.n{color:var(--line)}
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lang{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.lang b{font-family:var(--f-display);font-size:18px}
+.lang span{font-size:13.5px;color:var(--muted)}
+.lang small{font-size:12px;color:var(--muted);font-family:var(--f-mono)}
+.lang.on{border:2px solid var(--accent)} .lang.on b{color:var(--accent)}
+@media (max-width:700px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card.lock{border-color:var(--warm)}
+pre.code{min-width:0;max-width:100%}
+.tbl.trb table{min-width:720px;font-size:13.5px}
+.tbl.trb td{color:var(--muted)}
+.tbl.trb td:first-child{color:var(--fg);font-weight:500;width:34%}
+.tbl.trb td:nth-child(2){width:24%}
+.tbl.trb code{font-size:12px;word-break:normal;overflow-wrap:anywhere}
+.tbl.trb tr.grp th{background:var(--bg);font-family:var(--f-display);font-size:13px;color:var(--accent);letter-spacing:.04em;padding:7px 12px}
+.src{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:1px}
+.fixes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.fixes{grid-template-columns:1fr}}
+.fix{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.fix h4{margin:0;font-family:var(--f-display);font-size:17px;line-height:1.35;color:var(--fg)}
+.fix p{margin:0;font-size:14.5px;line-height:1.55;color:var(--fg);display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
+.fix .tg{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.fix .why{background:var(--warm-soft);color:var(--warm)}
+.fix .how{background:var(--accent-soft);color:var(--accent)}
+.fix p.err{display:block;margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-family:var(--f-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.fix code{font-size:12.5px}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap}
+.ltabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.ltabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ltabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lpanel{display:flex;flex-direction:column;gap:10px}
+.lpanel[hidden]{display:none}
+.flow span small{display:block;font-size:11.5px;color:var(--muted)}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.use{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.use b{font-family:var(--f-display);font-size:16px}
+.use span{font-size:14px;color:var(--muted);line-height:1.55}
+@media (max-width:640px){.uses{grid-template-columns:1fr}}
+.toback{align-self:flex-start;font-size:13.5px;font-weight:700;color:var(--accent);text-decoration:none}.toback:hover{text-decoration:underline}
+.nav a{color:var(--muted);text-decoration:none}.nav a:hover,.nav a:focus-visible{color:var(--accent)}
+.eyebrow.d2c{color:var(--day2)}
+h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400}
+.ltabs2{display:flex;flex-direction:column;gap:10px}
+.eqhint{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;word-break:keep-all}
+.eqhint b:first-child{display:inline-block;margin-right:8px;color:var(--accent)}
+.rgrps{display:grid;gap:12px}
+.rgrp{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.rg-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.rgrp.a .rg-h{background:var(--accent-soft)}.rgrp.b .rg-h{background:var(--warm-soft)}
+.rg-k{font-size:12px;font-weight:700;color:var(--muted)}
+.rg-f{font-size:16px;font-weight:700;background:none;padding:0}
+.rgrp.a .rg-f{color:var(--accent)}.rgrp.b .rg-f{color:var(--warm)}
+.rg-s{font-size:12.5px;color:var(--muted);word-break:keep-all}
+.rbots{list-style:none;margin:0;padding:4px 14px 8px;display:grid}
+.rbots li{display:grid;grid-template-columns:130px 1fr;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rbots li:last-child{border-bottom:0}
+.rbots b{font-size:14.5px}
+.rbots .ord{font-size:14px;font-family:var(--f-mono)}
+.rbots em{grid-column:2;font-style:normal;font-size:12.5px;color:var(--muted);word-break:keep-all}
+.rbots em.chk{color:var(--warm);font-weight:700}
+.ord i{font-style:normal;font-weight:700;display:inline-block;min-width:1.4em;text-align:center;border-radius:6px;color:#fff;margin-left:2px}
+.ord i.x{background:#e8613c}.ord i.y{background:#2fb36d}.ord i.z{background:#3c8ce8}
+@media (max-width:600px){.rbots li{grid-template-columns:1fr}.rbots em{grid-column:1}}
+.rg-s{font-size:13.5px;color:var(--fg)}
+.rg-s b{font-family:var(--f-mono)}
+.rbots em{font-size:13px;color:var(--fg);opacity:.85}
+.rbots em.chk{opacity:1}
+:root{--paper:#ffffff;--obj:#c4d0d5;--c1:#e2563b;--c2:#2f8f5b;--c3:#7a55c9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#162127;--obj:#4a5a61;--c1:#ff7a5e;--c2:#5cc98c;--c3:#a88bf0}}
+:root[data-theme="dark"]{--paper:#162127;--obj:#4a5a61;--c1:#ff7a5e;--c2:#5cc98c;--c3:#a88bf0}
+.viewer{position:relative;width:100%;aspect-ratio:16/9;min-height:300px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;touch-action:pan-y;cursor:grab}
+.viewer:active{cursor:grabbing}
+.viewer canvas{display:block;width:100%;height:100%}
+.v3d-fallback{position:absolute;inset:0;display:flex;align-items:center;padding:12px}
+.v3d-fallback svg{width:100%;height:auto}
+.l3{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--fg);opacity:.95}
+.l3.c1{color:var(--c1);border-color:var(--c1)}.l3.c2{color:var(--c2);border-color:var(--c2)}.l3.c3{color:var(--c3);border-color:var(--c3)}
+.l3.dn{translate:0 150%} .l3.big{font-size:14px;color:var(--accent);border-color:var(--accent)}
+.hint{position:absolute;right:12px;top:10px;font-size:12.5px;color:var(--muted);pointer-events:none}
+.vbar{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vbtn{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:999px;padding:7px 16px;background:var(--accent);color:#fff;cursor:pointer}
+.vbtn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.chip{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--fg)}
+.fail{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);margin:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:inherit;font-weight:700;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sl{display:block}
+@media (max-width:700px){.sl{display:inline}.sl::before{content:" "}}
+.nw{white-space:nowrap}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap}
+.ltabs button{font:inherit;font-family:var(--f-display);font-weight:700;font-size:14px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.ltabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.lpanel{display:flex;flex-direction:column;gap:10px}.lpanel[hidden]{display:none}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;align-items:flex-start;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:15px}
+.steps .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;font-size:14px}
+.steps span{color:var(--muted)}.steps b{color:var(--fg)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.pcard svg{width:100%;height:auto;display:block}
+.pcard .who{font-size:13px;font-weight:700;color:var(--accent)}
+.pcard p{font-size:14.5px;color:var(--muted)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14.5px}
+.chain span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-weight:700}
+.chain i{font-style:normal;color:var(--accent);font-size:13px}
+.eq{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-family:var(--f-mono);font-size:15px;overflow-x:auto;white-space:nowrap}
+.adv{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:0 16px}
+.adv[open]{padding-bottom:16px;display:flex;flex-direction:column;gap:12px}
+.adv>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:15.5px}
+.adv>summary .pill{background:var(--day2-soft);color:var(--day2);margin-right:6px}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.rk{fill:none;stroke:#aab5bd;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.cards[hidden]{display:none}
+.card ul b,.card p b{color:var(--fg)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.flow span b{color:var(--accent)}
+.flow i{font-style:normal;color:var(--muted)}
+.flow span small{display:block;font-size:11.5px;color:var(--muted)}
+.mx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:stretch}
+.mx .panel svg{width:100%;height:auto;display:block}
+.matrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;overflow-x:auto}
+.mname{font-family:var(--f-mono);font-size:17px;font-weight:700}
+.mat{display:grid;grid-template-columns:repeat(4,auto);gap:4px 8px;padding:6px 12px;border-left:3px solid var(--fg);border-right:3px solid var(--fg);border-radius:8px;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:16px}
+.mat span{text-align:right;padding:2px 6px;border-radius:6px}
+.mat .r{background:color-mix(in srgb,var(--c3) 16%,transparent);color:var(--c3)}
+.mat .t{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.mat .z{color:var(--muted)}
+.mat.vec{grid-template-columns:auto}
+.legend{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:var(--muted)}
+.legend li{display:flex;gap:10px;align-items:baseline}
+.legend b{color:var(--fg)}
+.sw{flex:none;width:12px;height:12px;border-radius:3px;transform:translateY(1px)}
+.calc{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.calc p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.op{font-size:20px;color:var(--muted)}
+@media (max-width:720px){.mx{grid-template-columns:1fr}}
+.cards.wide{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card code{white-space:nowrap}
+/* 9번 추가: 응용 고르기 막대 · 8단계 · 시간 예산 · 시간표 · 막대 비교 */
+section{scroll-margin-top:72px}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line);margin-block:-16px -8px}
+.appbar button{flex:1 1 0;min-width:0;font:inherit;font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.25;padding:9px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.appbar button[aria-pressed="true"]{background:var(--day2);border-color:var(--day2);color:#fff}
+:root[data-theme="dark"] .appbar button[aria-pressed="true"]{color:#14101f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .appbar button[aria-pressed="true"]{color:#14101f}}
+.appbar button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){.appbar button{font-size:13px;padding:9px 2px;letter-spacing:-.01em}}
+.stack{display:flex;flex-direction:column;gap:12px}.stack[hidden]{display:none}
+.pair[hidden],.tl[hidden]{display:none}
+.keys{list-style:none;padding:12px 0 0;margin:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.keys i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px}
+.k-min{background:var(--day2);opacity:.65}.k-max{background:var(--day2);opacity:.28}.k-cam{background:var(--accent)}
+.lanes{display:flex;flex-direction:column;gap:8px}
+.ln-t{font-size:15px;display:flex;gap:8px;align-items:center}.ln-t:not(:first-child){margin-top:10px}.ln-t .pill{align-self:center}
+.lane{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.lane>div{position:relative;height:34px;background:var(--bg);border-radius:8px}
+.lane i{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;font-style:normal;font-weight:700;font-size:13px;line-height:1.15;border-radius:6px;box-sizing:border-box;border:1px solid var(--surface);overflow:hidden}
+.b2{background:var(--warm);color:#fff}.b3{background:var(--accent);color:#fff}.bp{background:var(--accent-soft);color:var(--fg)}.bq{background:var(--day2-soft);color:var(--fg)}
+.r1{background:var(--day2);color:#fff}.r2{background:var(--day2-soft);color:var(--fg)}.rs{background:var(--warm);color:#fff}
+:root[data-theme="dark"] :is(.b2,.b3,.r1,.rs){color:#10181d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.b2,.b3,.r1,.rs){color:#10181d}}
+.tl{position:relative;display:flex;flex-direction:column;gap:6px}
+.ph{position:absolute;top:-4px;bottom:-4px;left:94px;width:2px;margin-left:-1px;background:var(--fg);border-radius:2px}
+@media (max-width:560px){.lane{grid-template-columns:44px 1fr;font-size:12px;line-height:1.2}.ph{left:52px}.lane i{font-size:11px;letter-spacing:-.03em}.lane>div{height:38px}}
+.tbl.eng table.pc td{text-align:center;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tbl.eng table.pc td:last-child{font-size:14.5px}.tbl.eng table.pc thead th:last-child{text-align:center}
+.pc td.ok{color:var(--fg)}.pc td.ov,.ovt{color:var(--warm);font-weight:700}
+.pc td.ov{background:var(--warm-soft)}
+@media (max-width:600px){.tbl table.pc{min-width:0;font-size:13px}.tbl table.pc th,.tbl.eng table.pc td{padding:8px 6px;font-size:13px}.tbl table.pc tbody th{white-space:normal}}
+.hb{display:grid;grid-template-columns:86px 1fr 56px;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.hb i{display:block;height:22px;border-radius:6px;background:var(--line)}.hb.on i{background:var(--accent)}.hb b{color:var(--fg);font-variant-numeric:tabular-nums}.hb.on b{color:var(--accent)}
+details.more .tbl table{min-width:0}
+.steps b span,.say b span{color:inherit}
+.use span b{font-family:inherit;font-size:inherit;color:var(--fg)}
+.pcard p b{color:var(--fg)}
+.l3.dn{translate:none}
+@media (max-width:600px){#v-app,#v-cycle{aspect-ratio:1/1}}
+
+@media (max-width:600px){.hint{top:auto;bottom:12px}}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.toc div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.toc b{color:var(--accent);font-size:14px;margin-bottom:2px}
+.toc a{display:flex;gap:8px;color:var(--fg);text-decoration:none;font-size:14.5px;line-height:1.35;padding:6px 0}
+.toc a:hover{text-decoration:underline}
+.toc i{font-style:normal;font-weight:700;color:var(--muted);min-width:1.2em;text-align:right}
+@media (max-width:600px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.toc div{padding:9px 10px}.toc a{gap:6px;font-size:14px}}
+section :is(h2,h3)[id]{scroll-margin-top:84px}
+.goal{display:flex;align-items:stretch;gap:10px}.goal>i{font-style:normal;color:var(--muted);align-self:center}
+.goal>div{flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.goal small{display:block;font-size:12.5px;color:var(--muted)}.goal b{font-size:19px;line-height:1.3}.goal .cam{border-color:var(--accent)}.goal .cam b{color:var(--accent)}
+.bud .lanes{margin-top:16px}.lane .cmin{background:var(--accent)}.lane .cmax,.k-camx{background:var(--accent);opacity:.35}
+.ends{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);padding-left:94px;margin-top:4px}
+.budt tr.sel th,.budt tr.sel td{background:color-mix(in srgb,var(--day2) 14%,transparent)}
+.bud .note{margin-top:10px}
+@media (max-width:600px){.goal{flex-direction:column;gap:2px}.goal>i{transform:rotate(90deg);line-height:1}.goal>div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px}.goal b{font-size:17px}.ends{padding-left:52px}
+.tbl .budt :is(th,td){padding:8px 6px;font-size:13px;min-width:0}.tbl table.budt{min-width:0;width:100%}.budt small{font-size:11.5px}}
+/* 10번 추가: 다섯 칸 · 검색 · 증상 카드 · 순서 그림 */
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five a{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);font-size:14px;line-height:1.45}
+.five a:hover,.five a:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 1px var(--accent) inset}
+.five svg{width:100%;height:auto;display:block}
+.five b{font-family:var(--f-display);font-size:16px;line-height:1.3}
+.five small{color:var(--muted);font-size:12.5px}
+.five em{font-style:normal;color:var(--accent);font-weight:700;font-size:13.5px;margin-top:auto}
+@media (max-width:820px){.five{grid-template-columns:1fr}.five a{display:grid;grid-template-columns:92px 1fr;gap:2px 12px;align-items:center}.five svg{grid-row:1/span 4}.five em{margin-top:0}}
+.find{display:flex;flex-direction:column;gap:10px}.find[hidden]{display:none}
+.find label{font-family:var(--f-display);font-weight:700;font-size:16px}
+.find input{font:inherit;width:100%;box-sizing:border-box;padding:11px 14px;border-radius:10px;border:1px solid var(--muted);background:var(--bg);color:var(--fg)}
+.find input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hits a{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:9px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);font-size:14.5px}
+.hits a:hover,.hits a:focus-visible{border-color:var(--accent);outline:none}
+.hits small{color:var(--muted);white-space:nowrap}
+.fix{scroll-margin-top:16px;min-width:0}.fix p>span{min-width:0}.fix p b{color:var(--fg)}
+.fix:target{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+tr:target :is(th,td){background:var(--accent-soft)}tr[id]{scroll-margin-top:16px}.ol a{white-space:nowrap}
+.fix svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:8px}
+.fix code{overflow-wrap:anywhere}
+.fix .more{display:block;font-size:13px;color:var(--muted)}
+details.more .fixes{margin-top:12px}
+details.more .fix p{margin-top:0;color:var(--fg)}details.more .fix p.err{margin-top:auto;color:var(--muted)}
+section .step h2[id],section h3[id]{scroll-margin-top:16px}
+.warn{background:var(--warm-soft);border:1px solid var(--warm);border-radius:12px;padding:12px 16px;font-size:15px}
+.warn b{color:var(--warm)}
+.gh{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px}
+.gh svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:10px}
+.gh h3{font-size:18px}.gh p{font-size:14.5px;color:var(--muted);margin-top:4px}.gh p b{color:var(--fg)}
+@media (max-width:480px){.gh{grid-template-columns:96px 1fr;gap:12px;padding:12px}}
+.wfig svg{display:block;width:100%;height:auto}
+.wfig .m{display:none}
+@media (max-width:600px){.wfig .w{display:none}.wfig .m{display:block}}
+.mailto{font-weight:700;overflow-wrap:anywhere}
+.tbl.er table{min-width:0}.tbl.er td{font-size:14px}
+@media (max-width:600px){.tbl.er :is(th,td){padding:8px;font-size:13px}.tbl.er tbody th{white-space:normal}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="zkbtop" viewBox="0 0 515 379"><path d="M498 24 L490 21 L466 17 L433 17 L432 14 L428 12 L430 3 L425 1 L407 2 L406 6 L402 8 L415 7 L415 12 L390 12 L388 17 L339 17 L296 12 L206 12 L178 14 L163 17 L105 17 L104 9 L97 7 L95 3 L85 2 L82 4 L81 2 L71 3 L72 6 L81 8 L79 13 L62 14 L60 17 L35 17 L10 22 L1 114 L1 352 L32 363 L78 375 L302 377 L316 375 L423 375 L470 363 L505 351 L508 348 L513 287 L513 195 L508 110 Z" fill="#3a434a" stroke="#66737b" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M4 342 L140 336 M356 338 L436 341 L508 346" fill="none" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M99 53 L91 64 L87 78 L81 134 L79 195 L93 291 L116 321 L206 364 L285 364 L384 321 L410 297 L417 278 L421 246 L421 167 L416 100 L409 63 L386 41 L363 34 L295 28 L215 28 L150 34 L123 41 Z" fill="#30383e" stroke="#56636b" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M220 34 L221 292 L222 316 L230 358 M231 34 L232 292 L234 328 L238 358 M243 34 L244 322 L246 358 M255 34 L256 316 L253 358 M266 34 L268 64 L268 286 L266 328 L261 358 M277 34 L279 52 L280 118 L279 316 L269 358 M289 34 L291 64 L291 310 L287 328 L277 358 M151 40 L151 76 L149 88 L148 118 L148 250 L151 298 L150 304 L153 316 L159 328 M163 40 L160 160 L161 250 L163 280 L162 298 L165 316 L171 328 M175 40 L175 70 L173 94 L173 232 L175 268 L174 292 L177 316 L185 334 M186 40 L187 64 L185 88 L185 238 L187 310 L192 328 L207 358 M198 40 L198 304 L201 322 L215 358 M209 40 L210 70 L208 118 L208 208 L210 310 L213 328 L222 358 M301 40 L303 88 L302 304 L301 316 L295 334 L284 358 M313 40 L315 106 L314 298 L312 316 L308 328 L299 346 M324 40 L327 112 L326 280 L323 316 L315 334 M335 40 L339 112 L339 238 L337 304 L333 322 M347 40 L351 100 L352 220 L350 298 L347 316 L341 328 M362 40 L359 46 L362 76 L364 124 L364 262 L362 304 L357 322 M127 46 L122 154 L122 244 L125 304 L129 316 M139 46 L136 106 L135 232 L137 298 L143 322 M370 46 L374 76 L377 136 L377 262 L376 292 L371 316 M383 46 L390 136 L391 226 L389 286 L386 304 L381 316 M115 52 L109 148 L109 250 L112 298 L119 316 M102 58 L96 154 L96 256 L100 292 M395 58 L401 112 L404 178 L404 238 L402 280 L396 304 M98 64 L94 76 L89 118 L85 190 M402 64 L405 70 L410 106 L415 178 L415 238 L413 262 L406 292" fill="none" stroke="#6a767e" stroke-width=".8" vector-effect="non-scaling-stroke"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<header>
+  <a class="toback" href="index.html">← 교육 과정 전체 보기</a>
+  <span class="eyebrow d2c">교육 과정 · 심화 10번 · 안내</span>
+  <h1>막히면 여기</h1>
+  <p class="lead"><span class="sl">카메라가 안 보이거나, 결과가 이상하거나, 로봇이 엉뚱한 곳으로 갈 때 여는 페이지입니다.</span><span class="sl">증상이 <b>어느 칸의 문제인지</b> 먼저 찾고, 그 칸에서 <b>해결 방법</b>을 봅니다. 그래도 안 되면 필요한 것을 모아 <b>지원팀에 문의</b>합니다.</span></p>
+  <nav class="toc" aria-label="목차"><div><b>증상 찾기</b><a href="#s1"><i>1</i>어느 칸의 문제인가요?</a></div><div><b>PC와 연결</b><a href="#s2"><i>2</i>설치 문제</a><a href="#s3"><i>3</i>연결과 실행 문제</a></div><div><b>측정 결과</b><a href="#s4"><i>4</i>화질 문제</a><a href="#s5"><i>5</i>핸드-아이 캘리브레이션 문제</a></div><div><b>카메라 충격</b><a href="#s6"><i>6</i>떨어뜨리거나 부딪혔을 때</a></div><div><b>지원팀 문의</b><a href="#s7"><i>7</i>FAQ와 알려진 문제 확인</a><a href="#s8"><i>8</i>지원팀에 문의하기</a></div><div><b>정리</b><a href="#wrapup"><i>·</i>마무리</a><a href="#q"><i>·</i>확인 문제</a></div></nav>
+</header>
+
+<span class="part">증상 찾기</span>
+
+<!-- 1 -->
+<section aria-labelledby="s1">
+  <div class="step"><span class="n">1</span><h2 id="s1">어느 칸의 문제인가요?</h2></div>
+  <p class="say">KB의 문제 해결(Troubleshooting) 문서는 다섯 칸으로 나뉩니다. <b>지금 겪는 증상과 같은 그림</b>을 누르면 그 칸으로 갑니다.</p>
+  <div class="five">
+    <a href="#s2"><svg viewBox="0 0 120 84" aria-hidden="true"><rect x="22" y="12" width="76" height="50" rx="6" class="f-bg s-mu" stroke-width="3"/><path d="M60 22 V44 M50 36 L60 46 L70 36" class="s-ac" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 72 H108" class="s-mu" stroke-width="5" stroke-linecap="round"/></svg><b>설치하다 막힘</b><small>KB 칸: Installation</small><span>설치 직후 또는 켜자마자 오류가 납니다</span><em>2단계로 가기</em></a>
+    <a href="#s3"><svg viewBox="0 0 120 84" aria-hidden="true"><g transform="translate(4 22) scale(0.095)"><use href="#zkbtop" width="515" height="379"/></g><path d="M54 40 H62 M78 40 H86" class="s-ac" stroke-width="4" stroke-linecap="round"/><path d="M65 33 L75 47 M75 33 L65 47" class="s-wm" stroke-width="4" stroke-linecap="round"/><rect x="88" y="24" width="28" height="26" rx="3" class="f-bg s-mu" stroke-width="3"/><path d="M84 58 H120" class="s-mu" stroke-width="4"/></svg><b>연결과 실행이 안 됨</b><small>KB 칸: Runtime</small><span>카메라가 안 보이거나 끊기고, 캡처가 멈추거나 느립니다</span><em>3단계로 가기</em></a>
+    <a href="#s4"><svg viewBox="0 0 120 84" aria-hidden="true"><circle cx="18" cy="20" r="2.1" class="f-ac"/><circle cx="18" cy="27" r="2.1" class="f-ac"/><circle cx="18" cy="34" r="2.1" class="f-ac"/><circle cx="18" cy="41" r="2.1" class="f-ac"/><circle cx="18" cy="48" r="2.1" class="f-ac"/><circle cx="18" cy="55" r="2.1" class="f-ac"/><circle cx="18" cy="62" r="2.1" class="f-ac"/><circle cx="25" cy="20" r="2.1" class="f-ac"/><circle cx="25" cy="27" r="2.1" class="f-ac"/><circle cx="25" cy="34" r="2.1" class="f-ac"/><circle cx="25" cy="41" r="2.1" class="f-ac"/><circle cx="25" cy="48" r="2.1" class="f-ac"/><circle cx="25" cy="55" r="2.1" class="f-ac"/><circle cx="25" cy="62" r="2.1" class="f-ac"/><circle cx="32" cy="20" r="2.1" class="f-ac"/><circle cx="32" cy="27" r="2.1" class="f-ac"/><circle cx="32" cy="34" r="2.1" class="f-ac"/><circle cx="32" cy="41" r="2.1" class="f-ac"/><circle cx="32" cy="48" r="2.1" class="f-ac"/><circle cx="32" cy="55" r="2.1" class="f-ac"/><circle cx="32" cy="62" r="2.1" class="f-ac"/><circle cx="39" cy="20" r="2.1" class="f-ac"/><circle cx="39" cy="27" r="2.1" class="f-ac"/><circle cx="39" cy="34" r="2.1" class="f-ac"/><circle cx="39" cy="41" r="2.1" class="f-ac"/><circle cx="39" cy="48" r="2.1" class="f-ac"/><circle cx="39" cy="55" r="2.1" class="f-ac"/><circle cx="39" cy="62" r="2.1" class="f-ac"/><circle cx="46" cy="20" r="2.1" class="f-ac"/><circle cx="46" cy="27" r="2.1" class="f-ac"/><circle cx="46" cy="34" r="2.1" class="f-ac"/><circle cx="46" cy="41" r="2.1" class="f-ac"/><circle cx="46" cy="48" r="2.1" class="f-ac"/><circle cx="46" cy="55" r="2.1" class="f-ac"/><circle cx="46" cy="62" r="2.1" class="f-ac"/><circle cx="53" cy="20" r="2.1" class="f-ac"/><circle cx="53" cy="27" r="2.1" class="f-ac"/><circle cx="53" cy="34" r="2.1" class="f-ac"/><circle cx="53" cy="41" r="2.1" class="f-ac"/><circle cx="53" cy="48" r="2.1" class="f-ac"/><circle cx="53" cy="55" r="2.1" class="f-ac"/><circle cx="53" cy="62" r="2.1" class="f-ac"/><circle cx="60" cy="20" r="2.1" class="f-ac"/><circle cx="60" cy="27" r="2.1" class="f-ac"/><circle cx="60" cy="55" r="2.1" class="f-ac"/><circle cx="60" cy="62" r="2.1" class="f-ac"/><circle cx="67" cy="20" r="2.1" class="f-ac"/><circle cx="67" cy="27" r="2.1" class="f-ac"/><circle cx="67" cy="55" r="2.1" class="f-ac"/><circle cx="67" cy="62" r="2.1" class="f-ac"/><circle cx="74" cy="20" r="2.1" class="f-ac"/><circle cx="74" cy="27" r="2.1" class="f-ac"/><circle cx="74" cy="55" r="2.1" class="f-ac"/><circle cx="74" cy="62" r="2.1" class="f-ac"/><circle cx="81" cy="20" r="2.1" class="f-ac"/><circle cx="81" cy="27" r="2.1" class="f-ac"/><circle cx="81" cy="34" r="2.1" class="f-ac"/><circle cx="81" cy="41" r="2.1" class="f-ac"/><circle cx="81" cy="48" r="2.1" class="f-ac"/><circle cx="81" cy="55" r="2.1" class="f-ac"/><circle cx="81" cy="62" r="2.1" class="f-ac"/><circle cx="88" cy="20" r="2.1" class="f-ac"/><circle cx="88" cy="27" r="2.1" class="f-ac"/><circle cx="88" cy="34" r="2.1" class="f-ac"/><circle cx="88" cy="41" r="2.1" class="f-ac"/><circle cx="88" cy="48" r="2.1" class="f-ac"/><circle cx="88" cy="55" r="2.1" class="f-ac"/><circle cx="88" cy="62" r="2.1" class="f-ac"/><circle cx="95" cy="20" r="2.1" class="f-ac"/><circle cx="95" cy="27" r="2.1" class="f-ac"/><circle cx="95" cy="34" r="2.1" class="f-ac"/><circle cx="95" cy="41" r="2.1" class="f-ac"/><circle cx="95" cy="48" r="2.1" class="f-ac"/><circle cx="95" cy="55" r="2.1" class="f-ac"/><circle cx="95" cy="62" r="2.1" class="f-ac"/><circle cx="102" cy="20" r="2.1" class="f-ac"/><circle cx="102" cy="27" r="2.1" class="f-ac"/><circle cx="102" cy="34" r="2.1" class="f-ac"/><circle cx="102" cy="41" r="2.1" class="f-ac"/><circle cx="102" cy="48" r="2.1" class="f-ac"/><circle cx="102" cy="55" r="2.1" class="f-ac"/><circle cx="102" cy="62" r="2.1" class="f-ac"/><text x="67" y="49" text-anchor="middle" class="f-wm" font-size="24" font-weight="700">?</text></svg><b>찍히는데 결과가 이상함</b><small>KB 칸: Vision</small><span>2D 이미지나 포인트 클라우드가 흐리고, 물결치고, 비어 있습니다</span><em>4단계로 가기</em></a>
+    <a href="#s5"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M22 74 L22 48 L52 20 L74 34" class="rk" style="stroke-width:9"/><path d="M74 34 V56" class="s-mu" stroke-width="4"/><path d="M74 56 l-3 -6 h6 z" class="f-fg"/><path d="M8 76 H112" class="s-ln" stroke-width="4"/><circle cx="98" cy="66" r="7" class="s-wm" stroke-width="3" fill="none"/><circle cx="98" cy="66" r="2" class="f-wm"/><path d="M80 60 H88" class="s-wm" stroke-width="2.5" stroke-dasharray="3 3"/></svg><b>로봇이 엉뚱한 곳으로 감</b><small>KB 칸: Hand-Eye Calibration</small><span>핸드-아이 잔차가 크거나 터치 테스트가 빗나갑니다</span><em>5단계로 가기</em></a>
+    <a href="#s6"><svg viewBox="0 0 120 84" aria-hidden="true"><g transform="rotate(18 60 40)"><g transform="translate(32 12) scale(0.105)"><use href="#zkbtop" width="515" height="379"/></g></g><path d="M10 76 H110" class="s-mu" stroke-width="4" stroke-linecap="round"/><path d="M28 62 l-10 -6 M24 70 l-12 -1 M92 62 l10 -8 M96 70 l12 -2" class="s-wm" stroke-width="3.5" stroke-linecap="round"/></svg><b>카메라에 충격이 있었음</b><small>KB 칸: Physical Incident / Damage</small><span>떨어뜨렸거나, 로봇이 부딪혔습니다</span><em>6단계로 가기</em></a>
+  </div>
+  <p class="note"><span class="sl">두 칸에 걸치면 <b>번호가 작은 쪽</b>부터 봅니다. 연결이 불안하면 화질을, 화질이 나쁘면 핸드-아이를 제대로 확인할 수 없습니다. 충격이 있었다면 6단계부터 봅니다.</span><span class="sl">이 순서는 KB가 정한 것이 아니라 이 교재의 권장입니다.</span></p>
+  <div class="panel find" id="find" hidden>
+    <label for="fq">오류 메시지나 증상으로 찾기</label>
+    <input id="fq" type="search" autocomplete="off" placeholder="예: WinError, 끊김, 물결, TCP">
+    <ul class="hits" id="hits" aria-live="polite"></ul>
+    <p class="note">화면에 나온 오류 문구를 일부만 넣어도 됩니다. 이 페이지의 해결 카드에서 찾습니다.</p>
+  </div>
+</section>
+
+<span class="part">PC와 연결</span>
+
+<!-- 2 -->
+<section aria-labelledby="s2">
+  <div class="step"><span class="n">2</span><h2 id="s2">설치 문제 · GPU와 드라이버부터 봅니다</h2></div>
+  <p class="say">KB에 있는 설치 문제 6가지는 모두 <b>GPU와 GPU 드라이버</b>에 관한 것입니다. 먼저 내 GPU에 맞는 SDK를 설치했는지 봅니다.</p>
+  <div class="panel wfig"><svg class="w" viewBox="0 0 640 150" role="img" aria-label="NVIDIA GPU는 CUDA용 SDK, Intel GPU는 OpenCL용 SDK를 설치한다. NVIDIA PC에 OpenCL용을 설치하면 시작할 때 오류가 난다."><g font-size="15" font-weight="700"><rect x="20" y="14" width="190" height="48" rx="10" class="f-bg s-mu" stroke-width="1.5"/><text x="115" y="43" text-anchor="middle" class="f-fg">NVIDIA GPU</text><rect x="20" y="88" width="190" height="48" rx="10" class="f-bg s-mu" stroke-width="1.5"/><text x="115" y="117" text-anchor="middle" class="f-fg">Intel GPU</text><rect x="430" y="14" width="190" height="48" rx="10" class="f-acs s-ac" stroke-width="1.5"/><text x="525" y="43" text-anchor="middle" class="f-fg">CUDA용 SDK</text><rect x="430" y="88" width="190" height="48" rx="10" class="f-acs s-ac" stroke-width="1.5"/><text x="525" y="117" text-anchor="middle" class="f-fg">OpenCL용 SDK</text></g><path d="M214 38 H424 M414 31 L425 38 L414 45 M214 112 H424 M414 105 L425 112 L414 119" class="s-ac" stroke-width="3" fill="none"/><path d="M214 48 L424 98" class="s-wm" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/><rect x="262" y="60" width="116" height="26" rx="13" class="f-wms s-wm"/><text x="320" y="78" text-anchor="middle" class="f-wm" font-size="13" font-weight="700">시작할 때 오류</text></svg><svg class="m" viewBox="0 0 320 170" role="img" aria-label="NVIDIA GPU는 CUDA용 SDK, Intel GPU는 OpenCL용 SDK를 설치한다. 엇갈리면 시작할 때 오류가 난다."><g font-size="14" font-weight="700"><rect x="4" y="10" width="106" height="46" rx="9" class="f-bg s-mu" stroke-width="1.5"/><text x="57" y="38" text-anchor="middle" class="f-fg">NVIDIA GPU</text><rect x="4" y="108" width="106" height="46" rx="9" class="f-bg s-mu" stroke-width="1.5"/><text x="57" y="136" text-anchor="middle" class="f-fg">Intel GPU</text><rect x="204" y="10" width="112" height="46" rx="9" class="f-acs s-ac" stroke-width="1.5"/><text x="260" y="38" text-anchor="middle" class="f-fg">CUDA용 SDK</text><rect x="204" y="108" width="112" height="46" rx="9" class="f-acs s-ac" stroke-width="1.5"/><text x="260" y="136" text-anchor="middle" class="f-fg">OpenCL용 SDK</text></g><path d="M113 33 H199 M191 27 L200 33 L191 39 M113 131 H199 M191 125 L200 131 L191 137" class="s-ac" stroke-width="3" fill="none"/><path d="M113 46 L200 116" class="s-wm" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/><rect x="104" y="68" width="106" height="26" rx="13" class="f-wms s-wm"/><text x="157" y="86" text-anchor="middle" class="f-wm" font-size="13" font-weight="700">시작할 때 오류</text></svg></div>
+  <p class="note">설치 순서는 <a href="02-install-and-first-capture.html">2번 교재</a>에 있습니다. AMD GPU는 지원이 끝났습니다(KB).</p>
+  <div class="fixes">
+    <div class="fix" id="c-nvidia-compute-devices-not-supported-by-opencl" data-k="엔비디아 cuda opencl 설치 초기화"><h4>켜자마자 “Nvidia compute devices are not supported”</h4><p><span class="tg why">왜?</span><span>NVIDIA GPU가 있는 PC에 OpenCL용 SDK를 설치했습니다.</span></p><p><span class="tg how">해결</span><span>OpenCL용을 지우고 <b>CUDA용 SDK</b>를 설치합니다.</span></p><p class="err">Nvidia compute devices are not supported by the OpenCL version of the Zivid SDK</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/nvidia-compute-devices-not-supported-by-opencl.html">KB ↗</a></span></div>
+    <div class="fix" id="c-failed-to-build-kernel" data-k="커널 드라이버 ptx nvidia"><h4>캡처할 때 “Failed to build kernel”</h4><p><span class="tg why">왜?</span><span>메시지에 <code>Unsupported .version</code>이 함께 나옵니다. KB에 원인 설명은 없고, 해결 방법은 드라이버 설치입니다.</span></p><p><span class="tg how">해결</span><span><b>최신 NVIDIA 드라이버</b>를 설치합니다.</span></p><p class="err">Error: Failed to build kernel: ptxas application ptx input …</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/failed-to-build-kernel.html">KB ↗</a></span></div>
+    <div class="fix" id="c-opencl-issues" data-k="opencl 드라이버 메모리 부족 CL_OUT_OF_HOST_MEMORY CL_MEM_OBJECT_ALLOCATION_FAILURE CL_INVALID_QUEUE_PROPERTIES"><h4>“CL_”로 시작하는 오류</h4><p><span class="tg why">왜?</span><span>OpenCL 드라이버가 없거나 오래됐습니다. 다른 프로그램이 GPU 메모리를 쓰고 있을 때도 납니다.</span></p><p><span class="tg how">해결</span><span>운영체제와 GPU 드라이버를 업데이트하고(OpenCL 1.2 이상), GPU를 쓰는 다른 프로그램을 끕니다. <code>clinfo -l</code>로 GPU가 보이는지 확인합니다.</span></p><p class="err">CL_OUT_OF_RESOURCES · CL_PLATFORM_NOT_FOUND_KHR · CL_INVALID_BINARY …</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/opencl-issues.html">KB ↗</a></span></div>
+    <div class="fix" id="c-opencl-crashes-with-multiple-opencl-platforms" data-k="cpu opencl crash 크래시 죽음 segmentation fault"><h4>SDK가 갑자기 꺼지거나 불안정함</h4><p><span class="tg why">왜?</span><span>PC에 OpenCL 장치가 여러 개 있고, SDK가 지원하지 않는 CPU를 골랐을 수 있습니다.</span></p><p><span class="tg how">해결</span><span><code>clinfo -l</code>로 장치 목록을 보고, <code>Config.yml</code>의 <code>ComputeDevice</code>를 GPU로 지정합니다.</span></p><p class="err">SEGFAULT</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/opencl-crashes-with-multiple-opencl-platforms.html">KB ↗</a></span></div>
+  </div>
+  <details class="more"><summary>Ubuntu에서만 생기는 설치 문제 2가지</summary><div class="fixes">
+    <div class="fix" id="c-clinfo-does-not-print-anything" data-k="ubuntu 우분투 opencl 그룹"><h4>clinfo를 실행해도 아무것도 안 나옴</h4><p><span class="tg why">왜?</span><span>사용자가 <code>render</code>, <code>video</code> 그룹에 없습니다.</span></p><p><span class="tg how">해결</span><span><code>sudo gpasswd -a $USER render</code><br><code>sudo gpasswd -a $USER video</code><br>로그아웃했다가 다시 로그인합니다. Ubuntu 20.04는 첫 줄만 필요합니다. 그래도 0개면 OpenCL 드라이버를 설치합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/clinfo-does-not-print-anything.html">KB ↗</a></span></div>
+    <div class="fix" id="c-system-boot-error-after-amdopencl-drivers-installation" data-k="ubuntu 우분투 amd 부팅 secure boot"><h4>AMD 드라이버 설치 뒤 부팅이 안 됨</h4><p><span class="tg why">왜?</span><span>Secure Boot가 켜져 있어서 그렇습니다.</span></p><p><span class="tg how">해결</span><span>복구 모드로 들어가 Secure Boot를 끕니다. 순서는 KB를 그대로 따릅니다. 지금은 <b>AMD GPU 지원이 끝났으므로</b> NVIDIA나 Intel GPU를 씁니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/system-boot-error-after-amdopencl-drivers-installation.html">KB ↗</a></span></div>
+  </div></details>
+</section>
+
+<!-- 3 -->
+<section aria-labelledby="s3">
+  <div class="step"><span class="n">3</span><h2 id="s3">연결과 실행 문제 · 케이블부터 차례로 봅니다</h2></div>
+  <h3 class="sub">Studio에서 카메라가 안 보일 때</h3>
+  <p class="say">카메라 쪽에서 PC 쪽으로, <b>눈으로 볼 수 있는 것부터</b> 확인합니다.</p>
+  <div class="panel wfig"><svg class="w" viewBox="0 6 640 146" role="img" aria-label="카메라에서 PC까지 확인하는 순서: 1 카메라와 PC의 링크 LED와 케이블, 2 카메라가 비추는 IP 주소, 3 PC의 IP 주소, 4 Zivid Studio에서 다시 찾기."><g transform="translate(24 44) scale(0.2)"><use href="#zkbtop" width="515" height="379"/></g><path d="M128 82 C210 82 210 82 286 82 H420" class="s-mu" stroke-width="5" fill="none"/><rect x="420" y="26" width="190" height="104" rx="8" class="f-bg s-mu" stroke-width="3"/><path d="M400 142 H630" class="s-mu" stroke-width="6" stroke-linecap="round"/><circle cx="136" cy="82" r="6" fill="#2fb36d"/><circle cx="412" cy="82" r="6" fill="#2fb36d"/><g font-size="14" font-weight="700"><circle cx="274" cy="58" r="13" class="f-ac"/><text x="274" y="63" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1</text><text x="274" y="112" text-anchor="middle" class="f-fg">링크 LED · 케이블</text><circle cx="75" cy="26" r="13" class="f-ac"/><text x="75" y="31" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2</text><text x="75" y="142" text-anchor="middle" class="f-fg">카메라가 비추는 IP</text><circle cx="444" cy="56" r="13" class="f-ac"/><text x="444" y="61" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3</text><text x="466" y="61" class="f-fg">PC의 IP 주소</text><circle cx="444" cy="96" r="13" class="f-ac"/><text x="444" y="101" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4</text><text x="466" y="101" class="f-fg">Studio에서 다시 찾기</text></g></svg><svg class="m" viewBox="0 0 320 250" role="img" aria-label="카메라에서 PC까지 확인하는 순서: 1 링크 LED와 케이블, 2 카메라가 비추는 IP, 3 PC의 IP 주소, 4 Studio에서 다시 찾기."><g transform="translate(14 14) scale(0.17)"><use href="#zkbtop" width="515" height="379"/></g><path d="M58 78 V142" class="s-mu" stroke-width="5"/><circle cx="58" cy="84" r="6" fill="#2fb36d"/><circle cx="58" cy="138" r="6" fill="#2fb36d"/><rect x="14" y="146" width="292" height="80" rx="8" class="f-bg s-mu" stroke-width="3"/><path d="M4 238 H316" class="s-mu" stroke-width="6" stroke-linecap="round"/><g font-size="15" font-weight="700"><circle cx="128" cy="46" r="13" class="f-ac"/><text x="128" y="51" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2</text><text x="150" y="51" class="f-fg">카메라가 비추는 IP</text><circle cx="128" cy="111" r="13" class="f-ac"/><text x="128" y="116" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1</text><text x="150" y="116" class="f-fg">링크 LED · 케이블</text><circle cx="40" cy="170" r="13" class="f-ac"/><text x="40" y="175" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3</text><text x="62" y="175" class="f-fg">PC의 IP 주소</text><circle cx="40" cy="204" r="13" class="f-ac"/><text x="40" y="209" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">4</text><text x="62" y="209" class="f-fg">Studio에서 다시 찾기</text></g></svg></div>
+  <ol class="ol fix" id="c-zivid-studio-no-camera-found" data-k="no cameras found 카메라 안 보임 연결 안 됨 studio 찾을 수 없음" data-t="Studio에서 카메라가 안 보임">
+    <li><div><b>링크 LED와 케이블</b> <span>· 카메라 뒷면과 PC(또는 스위치) 쪽 링크 LED를 봅니다. 하나라도 꺼져 있으면 케이블이나 포트를 바꿉니다.</span></div></li>
+    <li><div><b>카메라가 비추는 IP</b> <span>· 카메라를 껐다 켜면 약 60초 동안 IP 주소와 연결 상태를 프로젝터로 비춥니다.</span></div></li>
+    <li><div><b>PC의 IP 주소</b> <span>· 카메라와 같은 대역인지 확인합니다. 기본 카메라 주소는 172.28.60.5입니다. 맞추는 방법은 <a href="02-install-and-first-capture.html">2번 교재</a>에 있습니다.</span></div></li>
+    <li><div><b>Studio에서 다시 찾기</b> <span>· <b>…</b> 메뉴의 <b>Scan for connected cameras</b>를 누르거나 Studio를 다시 켭니다.</span></div></li>
+    <li><div><b>그래도 없으면</b> <span>· <code>Cameras.yml</code> 파일이 있으면 지웁니다. 이 파일은 연결할 수 있는 카메라를 제한합니다. 마지막으로 공장 초기화를 합니다. <a href="https://support.zivid.com/en/latest/camera/support/zivid-studio-no-camera-found.html">KB ↗</a></span></div></li>
+  </ol>
+  <p class="warn"><b>리셋 버튼은 5–10초만 누릅니다.</b> 전원 커넥터 아래 버튼을 종이 클립으로 누르고, Power LED가 초록색이 되면 뗍니다. IP가 172.28.60.5로 돌아갑니다. 10초를 넘기면 펌웨어까지 처음 상태로 돌아가 업데이트가 필요할 수 있습니다. <a href="https://support.zivid.com/en/latest/camera/support/zivid-two-unknown-ip-configuration.html">KB ↗</a></p>
+  <h3 class="sub">연결이 끊기거나 IP를 모를 때</h3>
+  <div class="fixes">
+    <div class="fix" id="c-camera-disconnects-or-restarts-during-operation" data-k="disconnect restart 재시작 끊김 케이블"><h4>쓰던 카메라가 끊겼다 붙었다 함</h4><p><span class="tg why">왜?</span><span>케이블, 커넥터, 포트가 살짝 상했을 때 가장 많이 생깁니다. 평소에는 되다가 건드리면 끊깁니다.</span></p><p><span class="tg how">해결</span><span>헬스 체크로 링크 속도를 봅니다(<a href="06-camera-health.html">6번 교재</a>). 스위치를 빼고 <b>카메라와 PC를 바로 연결</b>해 보고, 의심되는 케이블을 바꿉니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/camera-disconnects-or-restarts-during-operation.html">KB ↗</a></span></div>
+    <div class="fix" id="c-zivid-two-unknown-ip-configuration" data-k="ip 주소 dhcp 리셋 공장 초기화 reset"><h4>카메라의 IP 주소를 모름</h4><p><span class="tg why">왜?</span><span>누군가 기본 주소(172.28.60.5)를 바꿨거나, 카메라는 DHCP인데 PC는 고정 IP입니다.</span></p><p><span class="tg how">해결</span><span>카메라를 껐다 켜서 <b>비춰 주는 IP</b>를 읽거나, <code>ZividListCameras</code>를 실행합니다(SDK&nbsp;2.11부터 네트워크의 모든 카메라를 찾습니다).</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/zivid-two-unknown-ip-configuration.html">KB ↗</a></span></div>
+    <div class="fix" id="c-timed-out-waiting-for-network-config" data-k="방화벽 firewall ufw 우분투 failed to fetch or apply network configuration"><h4>Ubuntu에서 네트워크 설정을 못 읽음</h4><p><span class="tg why">왜?</span><span>방화벽이 카메라가 보내는 멀티캐스트 패킷을 막고 있을 수 있습니다.</span></p><p><span class="tg how">해결</span><span><code>sudo ufw status verbose</code>로 확인하고, 카메라가 꽂힌 랜 포트만 허용합니다.<br><code>sudo ufw allow in on &lt;인터페이스 이름&gt;</code></span></p><p class="err">Timed out waiting for NetworkConfig · Timed out waiting for CommandResponse</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/timed-out-waiting-for-network-config.html">KB ↗</a></span></div>
+    <div class="fix" id="c-reset-button-failure" data-k="reset button 공장 초기화 e-24"><h4>리셋 버튼을 눌러도 IP가 그대로임</h4><p><span class="tg why">왜?</span><span>Zivid 2에만 있는 문제입니다. LED는 리셋된 것처럼 보이지만 설정이 남습니다.</span></p><p><span class="tg how">해결</span><span><code>ZividListCameras</code>로 지금 IP를 찾은 뒤, <code>ZividNetworkCameraConfigurator set-config</code>로 기본값을 다시 넣습니다. 전체 명령은 KB에 있습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/reset-button-failure.html">KB ↗</a></span></div>
+  </div>
+  <h3 class="sub">파일, 코드, 메모리 오류</h3>
+  <div class="fixes">
+    <div class="fix" id="c-failed-to-load-frame-from-file" data-k="zdf 열기 파일"><h4>ZDF 파일이 안 열림</h4><p><span class="tg why">왜?</span><span>SDK 2.6부터 .zdf 형식이 바뀌었습니다. 새 파일을 SDK 2.5 이하로 열고 있습니다.</span></p><p><span class="tg how">해결</span><span>SDK를 2.6 이상으로 올립니다. 올릴 수 없으면 쓰는 버전으로 다시 찍습니다.</span></p><p class="err">Failed to load frame from file: &lt;Path/to/file.zdf&gt;</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/failed-to-load-frame-from-file.html">KB ↗</a></span></div>
+    <div class="fix" id="c-failed-to-open-file-while-debugging-sample" data-k="debug 디버그 샘플"><h4>Visual Studio로 샘플을 돌리면 ZDF를 못 찾음</h4><p><span class="tg why">왜?</span><span>샘플은 실행 파일 옆에서 .zdf를 찾는데, Visual Studio는 프로젝트 폴더에서 실행합니다.</span></p><p><span class="tg how">해결</span><span>프로젝트 속성의 <b>Working Directory</b>를 <code>${TargetDir}</code>로 바꿉니다.</span></p><p class="err">Failed to load frame from file: Zivid3D.zdf</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/failed-to-open-file-while-debugging-sample.html">KB ↗</a></span></div>
+    <div class="fix" id="c-os-error-win-error" data-k="python 파이썬 버전"><h4>import zivid에서 “WinError 127”</h4><p><span class="tg why">왜?</span><span>SDK와 <span class="nw">zivid-python</span>의 버전이 맞지 않습니다.</span></p><p><span class="tg how">해결</span><span>Studio의 <b>Help › About Zivid Studio</b>에서 SDK 버전을 보고, <code>pip install zivid==&lt;SDK 버전&gt;</code>으로 맞춥니다.</span></p><p class="err">OSError: [WinError 127] The specified procedure could not be found</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/os-error-win-error.html">KB ↗</a></span></div>
+    <div class="fix" id="c-failed-to-detect-calibration-board" data-k="캘리브레이션 보드 체커보드 aruco 인필드 핸드아이 checkerboard"><h4>보정판을 못 찾음</h4><p><span class="tg why">왜?</span><span>보정판의 <b>ArUco 마커가 가려졌거나</b> 화면 밖에 있습니다. 예전 9×6 회색·흰색 체커보드는 SDK 2.14부터 지원하지 않습니다.</span></p><p><span class="tg how">해결</span><span>캡처를 Studio에서 열어 체커보드와 마커가 모두 보이는지 확인하고, Zivid 보정판으로 다시 찍습니다.</span></p><p class="err">Failed to detect calibration board</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/failed-to-detect-calibration-board.html">KB ↗</a></span></div>
+    <div class="fix" id="c-halcon-and-genicam-installation-issue" data-k="halcon genicam telicam 할콘"><h4>HALCON에서 카메라를 못 씀</h4><p><span class="tg why">왜?</span><span>남아 있는 TeliCamSDK나 빠진 환경 변수가 원인일 수 있습니다(KB의 해결 순서로 짐작한 것).</span></p><p><span class="tg how">해결</span><span>TeliCamSDK를 지우고 재부팅합니다. Zivid를 설치할 때 <b>GenICam GenTL Producer</b>와 <b>Camera drivers</b>를 선택하고, <code>GENICAM_GENTL64_PATH</code>를 확인합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/halcon-and-genicam-installation-issue.html">KB ↗</a></span></div>
+    <div class="fix" id="c-zivid-application-memory-leak" data-k="failed to enqueue kernel memory leak 메모리 누수 멈춤"><h4>여러 번 찍으면 메모리가 부족해짐</h4><p><span class="tg why">왜?</span><span>SDK 2.6 이하에서 <code>Application</code>을 반복해서 만들면 메모리가 샙니다.</span></p><p><span class="tg how">해결</span><span>SDK를 2.7 이상으로 올리고, <code>Application</code>은 <b>반복문 밖에서 한 번만</b> 만듭니다.</span></p><p class="err">Your OpenCL device (GPU or CPU) does not have enough resources to execute the current task.</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/zivid-application-memory-leak.html">KB ↗</a></span></div>
+    <div class="fix" id="c-dotnet-memory-leak" data-k=".net memory leak 메모리 누수 csharp"><h4>C#에서 GPU 메모리가 계속 늘어남</h4><p><span class="tg why">왜?</span><span>가비지 컬렉터는 GPU 메모리를 얼마나 쓰는지 모릅니다. 그래서 프레임이 제때 지워지지 않습니다.</span></p><p><span class="tg how">해결</span><span>캡처를 <code>using</code> 블록으로 감싸거나, 다 쓴 뒤 <code>frame.Dispose()</code>를 부릅니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/dotnet-memory-leak.html">KB ↗</a></span></div>
+  </div>
+  <h3 class="sub">캡처나 연결이 느릴 때</h3>
+  <p class="say">먼저 <b>어디에서 시간이 걸리는지</b> 봅니다. 캡처한 프레임의 정보(Frame Info)에 시간이 나뉘어 나옵니다.</p>
+  <div class="tbl er"><table>
+    <thead><tr><th scope="col">Frame Info에서</th><th scope="col">뜻</th><th scope="col">해결</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Throttling Time이 0보다 큼</th><td>프로젝터가 뜨거워지지 않게 카메라가 쉬었습니다</td><td>프로젝터 밝기, 노출 시간, 촬영 횟수를 줄입니다</td></tr>
+      <tr><th scope="row">Transfer Time이 김</th><td>네트워크가 느리거나, 카메라가 앞 캡처를 아직 보내고 있습니다</td><td>Throttling Time부터 확인하고, 랜 카드와 케이블을 봅니다</td></tr>
+      <tr><th scope="row">Capture Time이 Acquisition Time보다 훨씬 김</th><td>GPU 계산이 오래 걸립니다(Kernel Compute Time)</td><td>더 빠른 GPU를 쓰거나 처리 설정을 가볍게 합니다</td></tr>
+    </tbody></table></div>
+  <p class="note">출처는 <a href="https://support.zivid.com/en/latest/camera/support/faq.html">KB FAQ</a>입니다. 시간 항목의 뜻은 <a href="03-capture-settings.html">3번 교재</a>에 있습니다.</p>
+  <div class="fixes">
+    <div class="fix" id="c-unstable-capture-time-windows" data-k="slow unstable capture time 캡처 시간 들쭉날쭉 e-16"><h4>쉬었다 찍으면 느림 (Windows + NVIDIA)</h4><p><span class="tg why">왜?</span><span>GPU가 쉬는 동안 절전 기능이 속도를 낮춥니다.</span></p><p><span class="tg how">해결</span><span><code>nvidia-smi</code>로 GPU와 메모리 클럭을 고정합니다. 명령은 KB에 있습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unstable-capture-time-windows.html">KB ↗</a></span></div>
+    <div class="fix" id="c-long-connection-time" data-k="connection time 연결 시간 느림 캐시 docker"><h4>프로그램을 켜고 첫 연결만 오래 걸림</h4><p><span class="tg why">왜?</span><span>처음 한 번은 이 PC의 GPU에 맞게 계산 프로그램(커널)을 만듭니다.</span></p><p><span class="tg how">해결</span><span>프로그램을 켜 둔 채로 씁니다. 다시 켤 때마다 느리면, 만든 커널이 저장(캐시)되도록 GPU 드라이버를 업데이트합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/long-connection-time.html">KB ↗</a></span></div>
+    <div class="fix" id="c-issues-with-usb-based-ethernet-adapters" data-k="usb ethernet timeout 타임아웃 어댑터"><h4>연결이 가끔 끊기고 속도가 들쭉날쭉함</h4><p><span class="tg why">왜?</span><span>USB 랜 어댑터처럼 10G보다 느린 연결을 쓰고 있습니다.</span></p><p><span class="tg how">해결</span><span>SDK 2.10.1 이상을 쓰고, <b>PCIe 10G 랜 카드</b>(KB 권장)나 Thunderbolt 3 어댑터로 바꿉니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/issues-with-usb-based-ethernet-adapters.html">KB ↗</a></span></div>
+  </div>
+  <details class="more"><summary>오래된 SDK나 AMD에서만 생기는 문제 2가지</summary><div class="fixes">
+    <div class="fix" id="c-opengl-issues" data-k="opengl ubuntu"><h4>Studio 화면에 OpenGL 오류</h4><p><span class="tg why">왜?</span><span>Ubuntu 20.04, Linux 커널 5.8, Intel GPU, SDK 2.6 이하가 겹칠 때 생깁니다.</span></p><p><span class="tg how">해결</span><span>SDK를 2.7 이상으로 올리거나, Linux 커널을 5.4로 내립니다.</span></p><p class="err">OpenGL error: GL_INVALID_OPERATION</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/opengl-issues.html">KB ↗</a></span></div>
+    <div class="fix" id="c-failed-to-execute-pipeline" data-k="amd halide hdr"><h4>HDR 캡처에서 “Failed to execute pipeline”</h4><p><span class="tg why">왜?</span><span>AMD GPU·CPU와 Zivid 2로, 픽셀을 줄인(subsample) HDR을 찍을 때 생깁니다.</span></p><p><span class="tg how">해결</span><span>NVIDIA나 Intel GPU를 씁니다. 당장 바꿀 수 없으면 한 번만 찍거나(HDR 끄기), <code>Sampling::Pixel</code>을 <code>all</code>로 바꿉니다.</span></p><p class="err">A Halide error occurred: Failed to execute pipeline</p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/failed-to-execute-pipeline.html">KB ↗</a></span></div>
+  </div></details>
+</section>
+
+<span class="part">측정 결과</span>
+
+<!-- 4 -->
+<section aria-labelledby="s4">
+  <div class="step"><span class="n">4</span><h2 id="s4">화질 문제 · 비슷한 그림을 찾습니다</h2></div>
+  <p class="say">먼저 <b>포인트 클라우드(3D)가 이상한지, 컬러 이미지(2D)가 이상한지</b> 나눠 봅니다. 설정을 바꿀 때는 한 번에 하나씩 바꾸고 다시 찍어 비교합니다.</p>
+  <h3 class="sub">포인트 클라우드가 이상할 때</h3>
+  <div class="fixes">
+    <div class="fix" id="c-dealing-with-ripples" data-k="ripple wavy 물결 무늬 ripples"><svg viewBox="0 0 200 92" role="img" aria-label="평평해야 할 면이 물결 모양으로 나온 단면"><path d="M12 34 q6 -9 12 0 t12 0 q6 -9 12 0 t12 0 q6 -9 12 0 t12 0 q6 -9 12 0 t12 0 q6 -9 12 0 t12 0 q6 -9 12 0 t12 0 q6 -9 12 0 t12 0" class="s-ac" stroke-width="3.5" fill="none"/><path d="M12 70 H180" class="s-mu" stroke-width="3" stroke-dasharray="6 5"/><text x="188" y="60" text-anchor="end" class="f-mu" font-size="12">실제 면</text></svg><h4>평평한 면이 물결처럼 나옴</h4><p><span class="tg why">왜?</span><span>조명 깜빡임, 반짝이는 벽에 여러 번 튄 빛, 또는 예전 SDK 때문입니다.</span></p><p><span class="tg how">해결</span><span>Zivid 3는 <b>SDK 2.19 이상</b>으로 올립니다. 조명 때문이면 끄거나 가리고, 50/60&nbsp;Hz Preset을 씁니다. 빛 반사 때문이면 Stripe · Sage · Omni 엔진을 쓰고 Noise 필터의 Suppression을 켭니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/dealing-with-ripples.html">KB ↗</a></span></div>
+    <div class="fix" id="c-contrast-distortion-artifact" data-k="contrast distortion 체커보드 왜곡"><svg viewBox="0 0 200 92" role="img" aria-label="검정과 흰색 경계에서만 표면이 휘어진 모습"><rect x="12" y="56" width="88" height="22" fill="#22292f"/><rect x="100" y="56" width="88" height="22" fill="#eef2f4" stroke="#8d989e"/><path d="M12 38 H78 C90 38 92 20 100 32 C108 48 112 38 124 38 H188" class="s-ac" stroke-width="3.5" fill="none"/><circle cx="100" cy="34" r="20" class="s-wm" stroke-width="2" fill="none" stroke-dasharray="4 4"/></svg><h4>검정과 흰색 경계에서 표면이 휨</h4><p><span class="tg why">왜?</span><span>밝기가 갑자기 바뀌는 곳에서 생기는 대비 왜곡(contrast distortion)입니다.</span></p><p><span class="tg how">해결</span><span>물체를 돌려 놓고, <b>조리개를 조여(f값을 크게)</b> 초점부터 맞춥니다. 그다음 Contrast Distortion 필터를 켭니다. Zivid 3는 조리개가 고정입니다.</span></p><span class="more">필터 설명은 <a href="03-capture-settings.html">3번 교재</a> · <a href="https://support.zivid.com/en/latest/camera/support/contrast-distortion-artifact.html">KB ↗</a></span></div>
+    <div class="fix" id="c-how-to-deal-with-wing-artifacts-on-3d-edges" data-k="wing artifact 튀는 점 엣지 모서리 over-smoothed"><svg viewBox="0 0 200 92" role="img" aria-label="상자 모서리에서 옆 허공으로 뻗어 나간 포인트"><path d="M50 74 V36 H150 V74" class="s-mu" stroke-width="2" fill="none" stroke-dasharray="5 4"/><circle cx="54" cy="36" r="2.6" class="f-ac"/><circle cx="62" cy="36" r="2.6" class="f-ac"/><circle cx="70" cy="36" r="2.6" class="f-ac"/><circle cx="78" cy="36" r="2.6" class="f-ac"/><circle cx="86" cy="36" r="2.6" class="f-ac"/><circle cx="94" cy="36" r="2.6" class="f-ac"/><circle cx="102" cy="36" r="2.6" class="f-ac"/><circle cx="110" cy="36" r="2.6" class="f-ac"/><circle cx="118" cy="36" r="2.6" class="f-ac"/><circle cx="126" cy="36" r="2.6" class="f-ac"/><circle cx="134" cy="36" r="2.6" class="f-ac"/><circle cx="142" cy="36" r="2.6" class="f-ac"/><circle cx="150" cy="36" r="2.6" class="f-ac"/><circle cx="44" cy="38" r="2.6" class="f-wm"/><circle cx="156" cy="38" r="2.6" class="f-wm"/><circle cx="37" cy="42" r="2.6" class="f-wm"/><circle cx="163" cy="42" r="2.6" class="f-wm"/><circle cx="30" cy="46" r="2.6" class="f-wm"/><circle cx="170" cy="46" r="2.6" class="f-wm"/><circle cx="23" cy="50" r="2.6" class="f-wm"/><circle cx="177" cy="50" r="2.6" class="f-wm"/></svg><h4>모서리에서 포인트가 날개처럼 뻗음</h4><p><span class="tg why">왜?</span><span>Noise 필터의 Suppression이 흔한 원인입니다.</span></p><p><span class="tg how">해결</span><span><b>Suppression을 끄고</b> 조리개를 조입니다. 그래도 남으면 Cluster 필터를 더 강하게 합니다. 모서리 포인트가 조금 줄어들 수 있습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/how-to-deal-with-wing-artifacts-on-3d-edges.html">KB ↗</a></span></div>
+    <div class="fix" id="c-thin-and-pointy-objects" data-k="thin pointy 케이블 핀 얇은"><svg viewBox="0 0 200 92" role="img" aria-label="세로로 놓인 가는 막대가 일부만 찍힌 모습"><path d="M70 12 V68" class="s-mu" stroke-width="6" stroke-linecap="round"/><text x="70" y="86" text-anchor="middle" class="f-mu" font-size="10">실제</text><g class="f-ac"><circle cx="136" cy="16" r="2.6"/><circle cx="136" cy="24" r="2.6"/><circle cx="136" cy="66" r="2.6"/></g><path d="M136 30 V60" class="s-wm" stroke-width="2" stroke-dasharray="4 4"/><text x="136" y="86" text-anchor="middle" class="f-mu" font-size="10">찍힌 결과</text><path d="M90 46 H114 M107 40 L115 46 L107 52" class="s-mu" stroke-width="2.5" fill="none"/></svg><h4>가늘거나 뾰족한 물체가 사라짐</h4><p><span class="tg why">왜?</span><span>Reflection 필터의 Global 모드가 가는 물체까지 지웁니다. 컬러 이미지에서 세로로 놓였을 때 생깁니다.</span></p><p><span class="tg how">해결</span><span>Reflection 필터를 <b>Local 모드</b>로 바꿉니다. 반사되는 물체가 없으면 필터를 끕니다. 물체가 가로로 보이게 돌려도 됩니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/thin-and-pointy-objects.html">KB ↗</a></span></div>
+    <div class="fix" id="c-missing-normals-on-steep-surfaces" data-k="normals nan 노멀 법선"><h4>가파른 면에서 법선만 비어 있음</h4><p><span class="tg why">왜?</span><span>Zivid 3를 SDK 2.18 이하로 쓸 때 생깁니다. 위치(XYZ) 값은 정상입니다.</span></p><p><span class="tg how">해결</span><span><b>SDK 2.19 이상</b>으로 올립니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/missing-normals-on-steep-surfaces.html">KB ↗</a></span></div>
+    <div class="fix" id="c-same-cameras-settings-scene-different-point-clouds" data-k="카메라 두 대 교체 설정 복사"><h4>같은 모델, 같은 설정인데 결과가 다름</h4><p><span class="tg why">왜?</span><span>조리개 부품의 오차 때문에 카메라마다 들어오는 빛이 조금씩 다릅니다. f값이 클수록 차이가 커집니다.</span></p><p><span class="tg how">해결</span><span>카메라마다 조리개 값을 조금씩 조정합니다. HDR이면 한 장씩 맞춥니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/same-cameras-settings-scene-different-point-clouds.html">KB ↗</a></span></div>
+  </div>
+  <h3 class="sub">컬러 이미지가 이상할 때</h3>
+  <div class="fixes">
+    <div class="fix" id="c-blurry-images" data-k="blur 초점 focus"><svg viewBox="0 0 200 92" role="img" aria-label="선명한 글자와 흐린 글자"><defs><filter id="bl10"><feGaussianBlur stdDeviation="3"/></filter></defs><text x="56" y="62" text-anchor="middle" class="f-fg" font-size="44" font-weight="700">A</text><text x="144" y="62" text-anchor="middle" class="f-fg" font-size="44" font-weight="700" filter="url(#bl10)">A</text></svg><h4>이미지가 흐림</h4><p><span class="tg why">왜?</span><span>초점이 맞는 거리를 벗어났거나, 너무 밝아서 빛이 옆 픽셀로 번졌습니다.</span></p><p><span class="tg how">해결</span><span><b>권장 작업 거리</b> 안에 두고, 장면 전체가 초점 범위에 드는지 봅니다. 너무 밝으면 노출 시간을 줄이거나 조리개를 조입니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/blurry-images.html">KB ↗</a></span></div>
+    <div class="fix" id="c-how-to-deal-with-blooming-bright-spots-in-the-point-cloud" data-k="blooming 반사 과노출 포화"><svg viewBox="0 0 200 92" role="img" aria-label="반사된 빛이 주변까지 하얗게 번진 모습"><defs><radialGradient id="gl10"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect x="20" y="10" width="160" height="72" rx="6" fill="#4a5a61"/><rect x="60" y="28" width="80" height="38" rx="19" fill="#8d9aa1"/><circle cx="112" cy="42" r="34" fill="url(#gl10)"/></svg><h4>반사된 곳이 하얗게 번짐</h4><p><span class="tg why">왜?</span><span>프로젝터 빛이 반사되어 센서가 감당할 수 있는 밝기를 넘었습니다(blooming). 포인트 클라우드도 그 자리가 빕니다.</span></p><p><span class="tg how">해결</span><span>2D 설정(<code>Settings::Color</code>)을 따로 만들어 어둡게 찍습니다. 포인트 클라우드가 비면 HDR을 쓰고, 카메라를 살짝 기울이거나 배경을 어두운 무광으로 바꿉니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/how-to-deal-with-blooming-bright-spots-in-the-point-cloud.html">KB ↗</a></span></div>
+    <div class="fix" id="c-rainbow-pattern-blur" data-k="rainbow 움직임 motion blur"><svg viewBox="0 0 200 92" role="img" aria-label="움직인 물체 가장자리에 무지개색 줄이 생긴 모습"><g transform="translate(70 22)"><rect x="0" width="60" height="48" rx="4" fill="#8d9aa1"/><rect x="60" width="6" height="48" fill="#e2563b"/><rect x="66" width="6" height="48" fill="#2fb36d"/><rect x="72" width="6" height="48" fill="#3c8ce8"/></g><path d="M34 46 H58 M50 39 L59 46 L50 53" class="s-mu" stroke-width="3" fill="none"/></svg><h4>움직인 곳에 무지개색 줄이 생김</h4><p><span class="tg why">왜?</span><span>2D를 찍는 동안 물체나 카메라가 움직였습니다.</span></p><p><span class="tg how">해결</span><span><b>멈춘 뒤에</b> 찍습니다. 멈출 수 없으면 노출 시간을 줄이거나, 2D를 흑백(grayscale)으로 찍습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/rainbow-pattern-blur.html">KB ↗</a></span></div>
+    <div class="fix" id="c-how-to-deal-with-color-inconsistency-random-green-and-pink-tint" data-k="tint 색 초록 분홍 깜빡임 flicker"><svg viewBox="0 0 200 92" role="img" aria-label="같은 장면을 세 번 찍었는데 색감이 매번 다른 모습"><rect x="14" y="18" width="52" height="54" rx="6" fill="#cfd6da"/><circle cx="40" cy="45" r="13" fill="#8d9aa1"/><rect x="74" y="18" width="52" height="54" rx="6" fill="#c3dfc4"/><circle cx="100" cy="45" r="13" fill="#7fa283"/><rect x="134" y="18" width="52" height="54" rx="6" fill="#ecc6d6"/><circle cx="160" cy="45" r="13" fill="#ad8295"/></svg><h4>찍을 때마다 색감이 바뀜</h4><p><span class="tg why">왜?</span><span>강한 주변 조명이 전원 주파수에 맞춰 깜빡입니다.</span></p><p><span class="tg how">해결</span><span>Studio의 <b>Measure scene lighting conditions</b>로 50&nbsp;Hz인지 60&nbsp;Hz인지 재고, 그에 맞는 Preset을 씁니다. 직접 맞추면 노출은 10,000&nbsp;µs(50&nbsp;Hz)나 8,333&nbsp;µs(60&nbsp;Hz)의 배수입니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/how-to-deal-with-color-inconsistency-random-green-and-pink-tint.html">KB ↗</a></span></div>
+  </div>
+  <details class="more"><summary>색과 밝기, 2D 인식 문제 5가지 더 보기</summary><div class="fixes">
+    <div class="fix" id="c-how-to-deal-with-color-inconsistency-from-hdr" data-k="hdr tone mapping 색 변화"><h4>물건을 더 놓으면 다른 물건의 색이 바뀜</h4><p><span class="tg why">왜?</span><span>HDR의 색은 장면 전체를 보고 정해집니다(tone mapping).</span></p><p><span class="tg how">해결</span><span>2D 설정을 따로 만듭니다(<code>Settings::Color</code>, SDK 2.14부터). 너무 어두우면 Gamma를 조정합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/how-to-deal-with-color-inconsistency-from-hdr.html">KB ↗</a></span></div>
+    <div class="fix" id="c-how-to-deal-with-color-inconsistency-from-changing-ambient-light" data-k="ambient light 주변광 color balance 햇빛"><h4>시간대에 따라 색이 천천히 달라짐</h4><p><span class="tg why">왜?</span><span>주변 조명의 밝기나 색온도가 바뀝니다.</span></p><p><span class="tg how">해결</span><span>Zivid 3와 2+ MR130 · MR60 · LR110은 색 균형을 자동으로 맞춥니다. 다른 모델은 흰 종이를 찍어 Color Balance를 맞춥니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/how-to-deal-with-color-inconsistency-from-changing-ambient-light.html">KB ↗</a></span></div>
+    <div class="fix" id="c-color-inconsistency-after-sdk-update" data-k="sdk update srgb"><h4>SDK를 올린 뒤 이미지 색이 달라짐</h4><p><span class="tg why">왜?</span><span>SDK 2.11부터 Studio가 sRGB로 보여 줍니다. 정상입니다. Zivid 2는 2.8에서 색 균형 계산도 바뀌었습니다.</span></p><p><span class="tg how">해결</span><span>sRGB 변화는 그대로 둡니다. Zivid 2의 색이 어색하면 Color Balance 값을 다시 맞춥니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/color-inconsistency-after-sdk-update.html">KB ↗</a></span></div>
+    <div class="fix" id="c-2d-brightness-variation" data-k="brightness projector e-37 밝기"><h4>프로젝터를 껐는데 2D 밝기가 흔들림</h4><p><span class="tg why">왜?</span><span>SDK 2.17.2에서 프로젝터의 온도 유지 기능이 2D 캡처에 끼어듭니다.</span></p><p><span class="tg how">해결</span><span><b>SDK 2.18 이상</b>으로 올립니다. 올릴 수 없으면 2.17.1을 씁니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/2d-brightness-variation.html">KB ↗</a></span></div>
+    <div class="fix" id="c-poor-2d-edge-detection" data-k="edge detection barcode 바코드 template matching"><h4>바코드나 2D 매칭이 잘 안 됨</h4><p><span class="tg why">왜?</span><span>Zivid 2는 센서가 2.3&nbsp;MP입니다. Zivid 2와 2+ M130 · M60 · L110은 가는 선에 초록·분홍 점이 섞이기도 합니다.</span></p><p><span class="tg how">해결</span><span>KB의 해결책은 5&nbsp;MP 센서와 새 색 처리 방식을 쓰는 <b>2+ MR130 · MR60 · LR110</b>으로 바꾸는 것입니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/poor-2d-edge-detection.html">KB ↗</a></span></div>
+  </div></details>
+  <p class="note">그림은 증상을 알아보기 쉽게 그린 개념도입니다. 반짝이거나 어둡거나 투명한 물체의 설정은 <a href="03-capture-settings.html">3번 교재</a>의 재질별 출발점을 봅니다.</p>
+</section>
+
+<!-- 5 -->
+<section aria-labelledby="s5">
+  <div class="step"><span class="n">5</span><h2 id="s5">핸드-아이 캘리브레이션 문제 · 잔차와 터치 테스트로 나눕니다</h2></div>
+  <p class="say"><span class="sl"><b>변환 행렬 → 잔차 → 프로젝션 → 터치 테스트</b> 순서로 확인합니다.</span><span class="sl">행렬은 카메라까지의 거리를 자로 잰 값과 비슷한지, 잔차(residual)는 작은지 봅니다. KB는 작은 로봇이라면 이동 1&nbsp;mm 미만, <span class="nw">회전 1° 미만</span>을 기대합니다.</span></p>
+  <p class="warn"><b>앞의 세 가지가 나쁘면 터치 테스트를 하지 않습니다.</b> 로봇이 전혀 다른 곳으로 움직여 부딪힐 수 있습니다. 프로젝션은 결과가 틀려도 그럴듯해 보일 때가 있으니, 그것 하나만 믿지 않습니다.</p>
+  <div class="gh"><svg viewBox="0 0 140 100" aria-hidden="true"><rect x="14" y="10" width="112" height="62" rx="8" class="f-sf s-mu" stroke-width="3"/><text x="70" y="36" text-anchor="middle" class="f-wm" font-size="17" font-weight="700">0.458 m</text><text x="70" y="59" text-anchor="middle" class="f-ac" font-size="17" font-weight="700">458 mm</text><path d="M34 86 H106" class="s-mu" stroke-width="5" stroke-linecap="round"/></svg><div><h3 id="he-a">입력한 값이 잘못됨</h3><p>행렬이 실제 거리와 <b>전혀 다르고</b> 잔차도 아주 큽니다. 다시 찍지 않고 <b>값만 고쳐 다시 계산</b>합니다.</p></div></div>
+  <div class="fixes">
+    <div class="fix" id="c-bad-hand-eye-calibration-unsafe-touch-test-m-mm" data-k="미터 밀리미터 단위 ros touch test hand-eye 핸드아이"><h4>로봇 위치를 m로 넣음</h4><p><span class="tg why">왜?</span><span>Zivid는 mm를 씁니다. ROS는 기본이 m라서 특히 자주 생깁니다.</span></p><p><span class="tg how">해결</span><span>이동량에 <b>1000을 곱해</b> mm로 바꾸고 다시 계산합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/bad-hand-eye-calibration-unsafe-touch-test-m-mm.html">KB ↗</a></span></div>
+    <div class="fix" id="c-bad-hand-eye-calibration-unsafe-touch-test-wrong-rotation-convention" data-k="오일러 euler rotation 회전 hand-eye 핸드아이"><h4>회전 표기 순서가 다름</h4><p><span class="tg why">왜?</span><span>로봇이 준 회전 값을 다른 규칙으로 읽어 행렬로 바꿨습니다.</span></p><p><span class="tg how">해결</span><span>로봇 제조사의 회전 규칙을 확인해 다시 변환합니다(<a href="05-point-cloud-and-coordinates.html">5번 교재</a>).</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/bad-hand-eye-calibration-unsafe-touch-test-wrong-rotation-convention.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-manual-pose-typos" data-k="typo 오타 hand-eye 핸드아이"><h4>자세를 옮겨 적다가 오타</h4><p><span class="tg why">왜?</span><span>로봇 화면의 값을 손으로 옮기다 한 자리가 틀렸습니다.</span></p><p><span class="tg how">해결</span><span>자세 값을 하나씩 대조합니다. 틀린 값을 고치고 다시 계산합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-manual-pose-typos.html">KB ↗</a></span></div>
+    <div class="fix" id="c-bad-hand-eye-calibration-unsafe-touch-test-wrong-hand-eye-configuration" data-k="configuration 설정 hand-eye 핸드아이"><h4>Eye-in-Hand와 Eye-to-Hand를 바꿔 선택</h4><p><span class="tg why">왜?</span><span>카메라가 로봇에 달렸는지, 밖에 고정됐는지를 반대로 알려 줬습니다.</span></p><p><span class="tg how">해결</span><span>실제 설치에 맞는 방식으로 다시 계산합니다(<a href="07-hand-eye-calibration.html">7번 교재</a>).</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/bad-hand-eye-calibration-unsafe-touch-test-wrong-hand-eye-configuration.html">KB ↗</a></span></div>
+  </div>
+  <div class="gh"><svg viewBox="0 0 140 100" aria-hidden="true"><g opacity=".3" transform="rotate(-10 72 54)"><g transform="translate(46 34)"><rect width="52" height="40" rx="2" fill="#26292c"/><g fill="#eceeea"><rect x="6" y="5" width="10" height="10"/><rect x="6" y="25" width="10" height="10"/><rect x="16" y="15" width="10" height="10"/><rect x="26" y="5" width="10" height="10"/><rect x="26" y="25" width="10" height="10"/><rect x="36" y="15" width="10" height="10"/></g></g></g><g transform="translate(46 34)"><rect width="52" height="40" rx="2" fill="#26292c"/><g fill="#eceeea"><rect x="6" y="5" width="10" height="10"/><rect x="6" y="25" width="10" height="10"/><rect x="16" y="15" width="10" height="10"/><rect x="26" y="5" width="10" height="10"/><rect x="26" y="25" width="10" height="10"/><rect x="36" y="15" width="10" height="10"/></g></g><path d="M30 40 q-8 12 0 24 M20 36 q-11 16 0 32 M114 40 q8 12 0 24 M124 36 q11 16 0 32" class="s-wm" stroke-width="3" fill="none" stroke-linecap="round"/></svg><div><h3 id="he-b">찍은 데이터가 좋지 않음</h3><p>찍는 동안 무언가 움직였거나 자세가 부족합니다. 원인을 없애고 <b>다시 찍습니다</b>.</p></div></div>
+  <div class="fixes">
+    <div class="fix" id="c-bad-hand-eye-calibration-unsafe-touch-test-board-moved" data-k="board moved 보드 hand-eye 핸드아이"><h4>찍는 동안 보정판이나 고정 카메라가 움직임</h4><p><span class="tg why">왜?</span><span>핸드-아이는 고정한 것이 끝까지 그대로라고 보고 계산합니다.</span></p><p><span class="tg how">해결</span><span>단단히 고정하고 처음부터 다시 찍습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/bad-hand-eye-calibration-unsafe-touch-test-board-moved.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-sagging-on-arm-mount" data-k="mount sagging 마운트 브래킷 hand-eye 핸드아이"><h4>로봇에 단 카메라의 마운트가 헐겁거나 휨</h4><p><span class="tg why">왜?</span><span>얇거나 3D 프린터로 만든 브래킷, 풀린 나사가 원인입니다.</span></p><p><span class="tg how">해결</span><span>단단한 금속 브래킷을 쓰고 나사를 모두 조인 뒤 다시 찍습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-sagging-on-arm-mount.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-vibrating-calibration-board" data-k="vibration 진동 hand-eye 핸드아이"><h4>로봇에 단 보정판이 흔들림</h4><p><span class="tg why">왜?</span><span>로봇이 급하게 멈추고 바로 찍으면 보정판이 아직 떨고 있습니다.</span></p><p><span class="tg how">해결</span><span>가속을 낮추고, <b>멈춘 뒤 잠시 기다렸다가</b> 찍습니다. 보정판 마운트도 단단하게 바꿉니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-vibrating-calibration-board.html">KB ↗</a></span></div>
+    <div class="fix" id="c-bad-hand-eye-calibration-unsafe-touch-test-only-translations" data-k="translation 이동 자세 hand-eye 핸드아이"><h4>회전 없이 이동만 하며 찍음</h4><p><span class="tg why">왜?</span><span>각도가 바뀌지 않으면 카메라의 방향을 하나로 정할 수 없습니다.</span></p><p><span class="tg how">해결</span><span>이동과 <b>회전을 섞은 자세</b>로 다시 찍습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/bad-hand-eye-calibration-unsafe-touch-test-only-translations.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-far-distance" data-k="distance 거리 hand-eye 핸드아이"><h4>보정판이 너무 멀리 있음</h4><p><span class="tg why">왜?</span><span>카메라는 권장 작업 거리 안에서 치수가 가장 정확합니다.</span></p><p><span class="tg how">해결</span><span><b>권장 작업 거리 안</b>에서 다시 찍습니다. 거리는 모델마다 다릅니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-far-distance.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-multi-marker-aruco-rotation-nan" data-k="aruco nan rotation residual hand-eye 핸드아이"><h4>ArUco 마커로 했더니 회전 잔차만 NaN이거나 아주 큼</h4><p><span class="tg why">왜?</span><span>거의 같은 자세가 섞였거나, 나사나 브래킷이 마커를 가렸습니다.</span></p><p><span class="tg how">해결</span><span><b>겹치는 자세를 빼고</b> 다시 계산합니다. 최소 6개, 가능하면 <span class="nw">10–20개</span>가 남아야 하고, 모자라면 다시 찍습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-multi-marker-aruco-rotation-nan.html">KB ↗</a></span></div>
+  </div>
+  <div class="gh"><svg viewBox="0 0 140 100" aria-hidden="true"><path d="M52 8 V34" class="rk" style="stroke-width:20;stroke-linecap:butt"/><path d="M45 36 H59 L52 70 Z" class="f-mu"/><circle cx="92" cy="78" r="13" class="s-ac" stroke-width="3" fill="none"/><circle cx="92" cy="78" r="3.5" class="f-ac"/><path d="M56 73 L76 77" class="s-wm" stroke-width="3" stroke-dasharray="4 4"/><path d="M14 95 H126" class="s-ln" stroke-width="3"/></svg><div><h3 id="he-c">카메라나 로봇 자체가 틀어짐</h3><p>행렬은 그럴듯한데 <b>툴 끝이 목표를 빗나갑니다</b>. 잔차는 작을 때도, 클 때도 있습니다.</p></div></div>
+  <div class="fixes">
+    <div class="fix" id="c-touch-test-bad-tcp" data-k="tcp tool center point 툴 hand-eye 핸드아이 터치 테스트"><h4>툴 끝 위치(TCP)가 틀림</h4><p><span class="tg why">왜?</span><span>핸드-아이는 카메라와 로봇의 관계만 구합니다. 툴 끝이 어디인지는 로봇이 따로 압니다.</span></p><p><span class="tg how">해결</span><span>로봇을 티칭 모드로 두고 툴 끝을 뾰족한 기준점에 맞춘 뒤 <b>회전만</b> 시켜 봅니다. 끝이 움직이면 TCP를 다시 잡습니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/touch-test-bad-tcp.html">KB ↗</a></span></div>
+    <div class="fix" id="c-touch-test-after-mild-crash" data-k="collision 충돌 hand-eye 핸드아이"><h4>가벼운 충돌 뒤부터 어긋남</h4><p><span class="tg why">왜?</span><span>눈에 안 보여도 관절이나 툴이 조금 밀렸을 수 있습니다.</span></p><p><span class="tg how">해결</span><span>웜업, 인필드 보정, 핸드-아이 캘리브레이션, 터치 테스트 순서로 다시 합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/touch-test-after-mild-crash.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-no-infield" data-k="infield trueness 치수 hand-eye 핸드아이"><h4>인필드 보정을 안 함</h4><p><span class="tg why">왜?</span><span>카메라가 재는 치수가 틀어져 있습니다. 툴이 위아래(Z)로 어긋날 때가 많습니다.</span></p><p><span class="tg how">해결</span><span>인필드 보정부터 하고 핸드-아이를 다시 합니다(<a href="06-camera-health.html">6번 교재</a>).</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-no-infield.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-bad-robot-zeroing" data-k="zeroing mastering 원점 hand-eye 핸드아이"><h4>로봇의 영점(마스터링)이 틀어짐</h4><p><span class="tg why">왜?</span><span>충돌, 엔코더 배터리 방전, 관절 부품 교체 뒤에 생깁니다. "Mastering required" 같은 메시지가 뜨기도 합니다.</span></p><p><span class="tg how">해결</span><span>로봇을 다시 마스터링하고 핸드-아이를 다시 합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-bad-robot-zeroing.html">KB ↗</a></span></div>
+    <div class="fix" id="c-unsatisfactory-hand-eye-calibration-results-bad-robot-calibration" data-k="dh parameters robot calibration hand-eye 핸드아이"><h4>로봇 고유의 치수 대신 카탈로그 값을 씀</h4><p><span class="tg why">왜?</span><span>관절 각도로 자세를 직접 계산할 때, 그 로봇의 실제 DH 파라미터를 쓰지 않았습니다.</span></p><p><span class="tg how">해결</span><span>로봇 컨트롤러에 들어 있는 DH 파라미터를 씁니다. 캘리브레이션한 적이 없는 로봇이면 먼저 합니다.</span></p><span class="more"><a href="https://support.zivid.com/en/latest/camera/support/unsatisfactory-hand-eye-calibration-results-bad-robot-calibration.html">KB ↗</a></span></div>
+  </div>
+  <p class="note"><span class="sl">세 묶음은 KB의 사례 15개를 이 교재가 나눈 것입니다. 잔차의 크기만으로 원인이 하나로 정해지지는 않습니다.</span><span class="sl">KB의 "Meters instead of Millimeters" 문서에는 1000으로 나눈다고 적혀 있지만, m를 mm로 바꾸려면 곱해야 합니다.</span><span class="sl">무언가 움직인 사례에서 KB는 "같은 데이터셋으로 다시" 계산하라고 적었습니다. 움직인 데이터로는 결과가 좋아질 수 없으므로, 이 교재는 새로 찍는 것으로 풀어 썼습니다.</span><span class="sl">SDK 2.19부터 잔차 계산 방식이 바뀌었습니다. 이전 버전에서 나온 잔차와 비교하지 않습니다.</span></p>
+</section>
+
+<span class="part">카메라 충격</span>
+
+<!-- 6 -->
+<section aria-labelledby="s6">
+  <div class="step"><span class="n">6</span><h2 id="s6">떨어뜨리거나 부딪혔을 때 · 계속 쓰기 전에 확인합니다</h2></div>
+  <p class="say">강한 충격은 렌즈나 프로젝터를 상하게 하거나 <b>안쪽 광학 부품을 밀어낼 수 있습니다</b>. 겉이 멀쩡해도 아래 순서로 확인합니다.</p>
+  <ol class="ol fix" id="c-camera-dropped-or-impacted" data-k="dropped impacted 떨어뜨림 충격 충돌 낙하 파손" data-t="카메라를 떨어뜨리거나 부딪힘">
+    <li><div><b>겉모습 확인</b> <span>· 커버 유리와 하우징의 금, 휘어진 커넥터, 풀린 마운트 나사를 봅니다. 살짝 흔들어 달그락거리는지도 듣습니다. <b>유리나 렌즈가 상했거나 안에서 소리가 나면</b> 여기서 멈추고 바로 문의합니다(8단계).</span></div></li>
+    <li><div><b>웜업과 인필드 검증</b> <span>· 카메라를 데운 뒤 보정판으로 치수가 맞는지 봅니다(<a href="06-camera-health.html">6번 교재</a>). 결과에 따라 아래 표처럼 나뉩니다.</span></div></li>
+    <li><div><b>예전 캡처와 비교</b> <span>· 충격 전에 같은 장면을 같은 설정으로 찍은 .zdf가 있으면 Studio에서 나란히 봅니다. SNR, 비어 있는 곳, 평평한 면, 초점을 비교합니다. SNR이나 채워진 정도가 갑자기 크게 떨어졌으면 내부 손상일 수 있습니다.</span></div></li>
+    <li><div><b>핸드-아이 확인</b> <span>· 카메라는 괜찮고 마운트나 로봇만 밀렸다면 핸드-아이가 틀어졌을 가능성이 높습니다(5단계).</span></div></li>
+    <li><div><b>그래도 나쁘면 문의</b> <span>· 카메라 여섯 면과 마운트 사진, 시리얼 번호, 인필드 검증 결과를 함께 보냅니다(8단계). <a href="https://support.zivid.com/en/latest/camera/support/camera-dropped-or-impacted.html">KB ↗</a></span></div></li>
+  </ol>
+  <h3 class="sub">인필드 검증 결과에 따라 할 일</h3>
+  <div class="tbl er"><table>
+    <thead><tr><th scope="col">결과</th><th scope="col">뜻</th><th scope="col">할 일</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">오차가 데이터시트 허용 범위 안</th><td>카메라는 괜찮을 가능성이 높습니다</td><td>핸드-아이를 확인합니다. 마운트가 움직였다면 특히 필요합니다</td></tr>
+      <tr><th scope="row">오차가 크지만, 보정하면 범위 안</th><td>다시 쓸 수 있습니다</td><td>핸드-아이를 확인하고 씁니다</td></tr>
+      <tr><th scope="row">보정이 안 되거나, 보정해도 결과가 나쁨</th><td>내부 손상일 수 있습니다</td><td>예전 캡처와 비교하고 문의합니다</td></tr>
+    </tbody></table></div>
+</section>
+
+<span class="part">지원팀 문의</span>
+
+<!-- 7 -->
+<section aria-labelledby="s7">
+  <div class="step"><span class="n">7</span><h2 id="s7">FAQ와 알려진 문제 확인 · 문의하기 전에 한 번</h2></div>
+  <p class="say">내 잘못이 아니라 <b>제품에 이미 알려진 문제</b>일 수도 있습니다. KB에는 그 목록(Erratas)이 모델별로 있고, 피하는 방법과 고쳐진 SDK 버전이 적혀 있습니다.</p>
+  <div class="pair">
+    <div class="card"><span class="pill">FAQ</span><p>고장이 아니라 <b>궁금할 때</b> 봅니다. 예: 케이블은 무엇을 쓰나, 보호 유리 너머로 찍어도 되나, 팬의 먼지는 어떻게 터나.</p><p><a href="https://support.zivid.com/en/latest/camera/support/faq.html">KB FAQ ↗</a></p></div>
+    <div class="card"><span class="pill w">Erratas</span><p>설정을 바꿔도 <b>같은 문제가 반복될 때</b> 봅니다. "Fixed in"이 내 SDK보다 높으면 SDK를 올리면 됩니다.</p><p><a href="https://support.zivid.com/en/latest/camera/support/erratas.html">모델별 목록 ↗</a> · <a href="https://support.zivid.com/en/latest/camera/support/errata/zivid-complete-errata.html">전체 목록 ↗</a></p></div>
+  </div>
+  <h3 class="sub">아직 고쳐지지 않은 문제 (2026-12-24 기준)</h3>
+  <div class="tbl er"><table>
+    <thead><tr><th scope="col">증상</th><th scope="col">카메라</th><th scope="col">피하는 방법</th></tr></thead>
+    <tbody>
+      <tr id="c-e-39" data-k="mtu 네트워크 응답 멈춤 이더넷 프레임 jumbo" data-t="카메라가 네트워크에서 응답을 멈춤"><th scope="row">카메라가 네트워크에서 응답을 멈춤<br><small>E-39</small></th><td><span class="nw">Zivid 2,</span> <span class="nw">2+, 3</span></td><td>1526바이트보다 큰 이더넷 프레임을 받으면 멈춥니다. PC를 포함해 같은 서브넷의 모든 랜 포트를 <b>MTU 1500</b>으로 맞춥니다</td></tr>
+      <tr id="c-e-40" data-k="splash screen boot loop 재부팅 시작 화면" data-t="시작 화면 이미지를 바꾼 뒤 계속 재부팅됨"><th scope="row">시작 화면 이미지를 바꾼 뒤 계속 재부팅됨<br><small>E-40</small></th><td><span class="nw">Zivid 2,</span> <span class="nw">2+, 3</span></td><td>뒷면 리셋 버튼으로 공장 초기화를 합니다</td></tr>
+      <tr id="c-e-38" data-k="intel gpu hang 캡처 멈춤" data-t="Intel GPU에서 캡처가 멈춤"><th scope="row">Intel GPU에서 캡처가 멈춤<br><small>E-38</small></th><td><span class="nw">Zivid 2,</span> <span class="nw">2+, 3</span></td><td>Intel Compute Runtime을 26.40.40196.8 이상으로 올립니다</td></tr>
+      <tr id="c-e-15" data-k="windows 느림 버퍼 slow" data-t="Windows에서 가끔 1초 넘게 더 걸림"><th scope="row">Windows에서 가끔 1초 넘게 더 걸림<br><small>E-15</small></th><td><span class="nw">Zivid 2,</span> <span class="nw">2+, 3</span></td><td>랜 드라이버의 Receive Buffers와 Transmit Buffers를 늘립니다(<a href="02-install-and-first-capture.html">2번 교재</a>)</td></tr>
+      <tr id="c-e-16" data-k="windows linux 느림 slow" data-t="Windows가 Linux보다 느림"><th scope="row">Windows가 Linux보다 느림<br><small>E-16</small></th><td><span class="nw">Zivid 2,</span> <span class="nw">2+, 3</span></td><td>GPU 클럭을 고정합니다(NVIDIA만, 3단계)</td></tr>
+      <tr id="c-e-35" data-k="tint 색 sampling interval" data-t="색감이 가끔 바뀜 (Zivid 3 XL250)"><th scope="row">색감이 가끔 바뀜<br><small>E-35</small></th><td>Zivid 3 XL250</td><td>Sampling Interval 대신 노출 시간으로 조명 깜빡임을 맞춥니다</td></tr>
+      <tr id="c-e-24" data-k="reset button" data-t="리셋 버튼이 안 들을 수 있음 (Zivid 2)"><th scope="row">리셋 버튼이 안 들을 수 있음<br><small>E-24</small></th><td>Zivid 2</td><td>IP를 찾아 명령으로 되돌립니다(3단계)</td></tr>
+    </tbody></table></div>
+  <p class="note">모델별 목록에 있는 것만 옮겼습니다. 같은 모델도 리비전(Rev)에 따라 해당하지 않을 수 있습니다. 목록은 바뀌므로 문의하기 전에 KB에서 다시 확인합니다.</p>
+</section>
+
+<!-- 8 -->
+<section aria-labelledby="s8">
+  <div class="step"><span class="n">8</span><h2 id="s8">지원팀에 문의하기 · 세 가지를 모아 메일로</h2></div>
+  <p class="say">지원팀이 <b>같은 문제를 똑같이 다시 볼 수 있게</b> 보내면 해결이 빨라집니다.</p>
+  <div class="panel wfig"><svg class="w" viewBox="0 20 640 142" role="img" aria-label="재현 방법, 진단을 켠 ZDF 파일, Support Bundle 세 가지를 모아 메일로 보낸다."><g font-size="14.5" font-weight="700"><rect x="14" y="30" width="126" height="100" rx="10" class="f-bg s-mu" stroke-width="1.5"/><path d="M36 56 H118 M36 72 H118 M36 88 H90" class="s-mu" stroke-width="4" stroke-linecap="round"/><text x="77" y="154" text-anchor="middle" class="f-fg">재현 방법</text><rect x="164" y="30" width="126" height="100" rx="10" class="f-bg s-ac" stroke-width="1.5"/><circle cx="192" cy="50" r="2.8" class="f-ac"/><circle cx="192" cy="60" r="2.8" class="f-ac"/><circle cx="192" cy="70" r="2.8" class="f-ac"/><circle cx="192" cy="80" r="2.8" class="f-ac"/><circle cx="202" cy="50" r="2.8" class="f-ac"/><circle cx="202" cy="60" r="2.8" class="f-ac"/><circle cx="202" cy="70" r="2.8" class="f-ac"/><circle cx="202" cy="80" r="2.8" class="f-ac"/><circle cx="212" cy="50" r="2.8" class="f-ac"/><circle cx="212" cy="60" r="2.8" class="f-ac"/><circle cx="212" cy="70" r="2.8" class="f-ac"/><circle cx="212" cy="80" r="2.8" class="f-ac"/><circle cx="222" cy="50" r="2.8" class="f-ac"/><circle cx="222" cy="60" r="2.8" class="f-ac"/><circle cx="222" cy="70" r="2.8" class="f-ac"/><circle cx="222" cy="80" r="2.8" class="f-ac"/><circle cx="232" cy="50" r="2.8" class="f-ac"/><circle cx="232" cy="60" r="2.8" class="f-ac"/><circle cx="232" cy="70" r="2.8" class="f-ac"/><circle cx="232" cy="80" r="2.8" class="f-ac"/><circle cx="242" cy="50" r="2.8" class="f-ac"/><circle cx="242" cy="60" r="2.8" class="f-ac"/><circle cx="242" cy="70" r="2.8" class="f-ac"/><circle cx="242" cy="80" r="2.8" class="f-ac"/><circle cx="252" cy="50" r="2.8" class="f-ac"/><circle cx="252" cy="60" r="2.8" class="f-ac"/><circle cx="252" cy="70" r="2.8" class="f-ac"/><circle cx="252" cy="80" r="2.8" class="f-ac"/><circle cx="262" cy="50" r="2.8" class="f-ac"/><circle cx="262" cy="60" r="2.8" class="f-ac"/><circle cx="262" cy="70" r="2.8" class="f-ac"/><circle cx="262" cy="80" r="2.8" class="f-ac"/><text x="227" y="114" text-anchor="middle" class="f-ac">.zdf</text><text x="227" y="154" text-anchor="middle" class="f-fg">문제가 보이는 캡처</text><rect x="314" y="30" width="126" height="100" rx="10" class="f-bg s-wm" stroke-width="1.5"/><rect x="342" y="52" width="70" height="46" rx="5" class="f-wms s-wm" stroke-width="2"/><path d="M342 66 H412 M377 52 V66" class="s-wm" stroke-width="2"/><text x="377" y="118" text-anchor="middle" class="f-wm" font-size="12.5">로그 · 카메라 정보</text><text x="377" y="154" text-anchor="middle" class="f-fg">Support Bundle</text></g><path d="M452 80 H490 M480 72 L491 80 L480 88" class="s-ac" stroke-width="3.5" fill="none"/><rect x="506" y="40" width="120" height="80" rx="8" class="f-acs s-ac" stroke-width="2.5"/><path d="M508 44 L566 88 L624 44" class="s-ac" stroke-width="2.5" fill="none"/><text x="566" y="154" text-anchor="middle" class="f-fg" font-size="14.5" font-weight="700">Zivid 지원팀</text></svg><svg class="m" viewBox="0 0 320 250" role="img" aria-label="재현 방법, 진단을 켠 ZDF 파일, Support Bundle 세 가지를 모아 메일로 보낸다."><g font-size="13.5" font-weight="700"><rect x="6" y="8" width="96" height="78" rx="9" class="f-bg s-mu" stroke-width="1.5"/><path d="M24 30 H84 M24 44 H84 M24 58 H64" class="s-mu" stroke-width="4" stroke-linecap="round"/><text x="54" y="107" text-anchor="middle" class="f-fg">재현 방법</text><rect x="112" y="8" width="96" height="78" rx="9" class="f-bg s-ac" stroke-width="1.5"/><circle cx="135" cy="24" r="2.6" class="f-ac"/><circle cx="135" cy="34" r="2.6" class="f-ac"/><circle cx="135" cy="44" r="2.6" class="f-ac"/><circle cx="145" cy="24" r="2.6" class="f-ac"/><circle cx="145" cy="34" r="2.6" class="f-ac"/><circle cx="145" cy="44" r="2.6" class="f-ac"/><circle cx="155" cy="24" r="2.6" class="f-ac"/><circle cx="155" cy="34" r="2.6" class="f-ac"/><circle cx="155" cy="44" r="2.6" class="f-ac"/><circle cx="165" cy="24" r="2.6" class="f-ac"/><circle cx="165" cy="34" r="2.6" class="f-ac"/><circle cx="165" cy="44" r="2.6" class="f-ac"/><circle cx="175" cy="24" r="2.6" class="f-ac"/><circle cx="175" cy="34" r="2.6" class="f-ac"/><circle cx="175" cy="44" r="2.6" class="f-ac"/><circle cx="185" cy="24" r="2.6" class="f-ac"/><circle cx="185" cy="34" r="2.6" class="f-ac"/><circle cx="185" cy="44" r="2.6" class="f-ac"/><text x="160" y="72" text-anchor="middle" class="f-ac">.zdf</text><text x="160" y="107" text-anchor="middle" class="f-fg">문제 캡처</text><rect x="218" y="8" width="96" height="78" rx="9" class="f-bg s-wm" stroke-width="1.5"/><rect x="238" y="28" width="56" height="38" rx="5" class="f-wms s-wm" stroke-width="2"/><path d="M238 40 H294 M266 28 V40" class="s-wm" stroke-width="2"/><text x="266" y="107" text-anchor="middle" class="f-fg" font-size="12.5">Support Bundle</text></g><path d="M160 120 V148 M152 139 L160 149 L168 139" class="s-ac" stroke-width="3.5" fill="none"/><rect x="110" y="158" width="100" height="62" rx="8" class="f-acs s-ac" stroke-width="2.5"/><path d="M112 162 L160 196 L208 162" class="s-ac" stroke-width="2.5" fill="none"/><text x="160" y="241" text-anchor="middle" class="f-fg" font-size="14" font-weight="700">Zivid 지원팀</text></svg></div>
+  <div class="cards">
+    <div class="card"><span class="pill">재현 방법</span><p>무엇을 했더니 문제가 생겼는지 순서대로 씁니다. 코드 문제라면 <b>그 부분만 따로 돌아가는 짧은 코드</b>를 함께 보냅니다. 언제부터인지, 매번 그런지도 적으면 좋습니다.</p></div>
+    <div class="card"><span class="pill">문제가 보이는 캡처 (.zdf)</span><p>화질 문제일 때 필요합니다. 찍기 전에 <b>Diagnostics</b>를 켭니다. Studio에서는 Acquisition Settings 맨 아래에 있습니다. 캡처 시간과 파일 크기가 늘어나므로 끝나면 다시 끕니다.</p></div>
+    <div class="card"><span class="pill w">Support Bundle</span><p>로그, 운영체제 버전, 카메라 정보와 헬스 체크 결과, 고른 .zdf를 <b>파일 하나(.tar.zst)</b>로 묶어 줍니다. Studio에 있습니다(SDK&nbsp;2.19).</p></div>
+  </div>
+  <h3 class="sub">Studio에서 Support Bundle 만들기</h3>
+  <ol class="ol">
+    <li><div><b>Help › Create Support Bundle</b><span>을 엽니다.</span></div></li>
+    <li><div><b>Log History</b> <span>· 막대를 움직여 <b>문제가 생긴 시각</b>이 들어가게 합니다.</span></div></li>
+    <li><div><b>Cameras</b> <span>· 문제가 난 카메라의 <b>Connect</b>를 누릅니다. 연결된 카메라만 헬스 체크가 들어갑니다.</span></div></li>
+    <li><div><b>Frames</b> <span>· <b>Include current frame</b>을 고르거나, 저장해 둔 .zdf를 추가합니다.</span></div></li>
+    <li><div><b>Save To › Create Bundle</b> <span>· 저장할 폴더를 정하고 만듭니다. 메일 첨부 용량을 넘지 않는지 봅니다.</span></div></li>
+  </ol>
+  <p class="note">번들에는 찍은 장면과 로그가 들어갑니다. 밖으로 보내도 되는 내용인지 보내기 전에 확인하세요.</p>
+  <details class="more"><summary>Support Bundle을 만들 수 없을 때 · 직접 모으기</summary>
+    <div class="tbl er"><table>
+      <thead><tr><th scope="col">보낼 것</th><th scope="col">찾는 곳</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">로그 파일</th><td>문제가 생긴 직후의 파일 두세 개<br>Windows <code>%LOCALAPPDATA%\Zivid\API\Log</code><br>Ubuntu <code>$XDG_CACHE_HOME/Zivid/API/Log</code><br>(변수가 없으면 <code>$HOME/.cache/Zivid/API/Log</code>)</td></tr>
+        <tr><th scope="row">시스템 정보</th><td>Studio의 Help › About Zivid Studio › System Info › <b>Copy to Clipboard</b></td></tr>
+        <tr><th scope="row">운영체제 버전</th><td>Windows는 설정 › 시스템 › 정보의 "Windows 사양"을 복사</td></tr>
+      </tbody></table></div>
+  </details>
+  <details class="more"><summary>코드로 찍고 있다면 · Diagnostics를 켜고 저장하기 (Python)</summary>
+<pre class="code" style="margin-top:12px"><span class="c"># 지금 쓰는 설정(settings)과 연결된 카메라(camera)를 그대로 씁니다</span>
+settings.<b>diagnostics.enabled = True</b>
+frame = camera.capture_2d_3d(settings)
+frame.save("problem.zdf")
+settings.diagnostics.enabled = False   <span class="c"># 끝나면 끄기</span>
+
+<span class="c"># 메일에 적을 버전</span>
+print(zivid.__version__, zivid.SDKVersion.full)</pre>
+    <p>공식 샘플 <code>create_file_camera_from_zdf_with_diagnostics.py</code>의 함수로 쓴 예이고, 실제 카메라로 돌려 보지는 않았습니다. <code>settings</code>에 컬러 설정이 없으면 <code>capture_3d</code>를 씁니다. C++은 <code>Zivid::Settings::Diagnostics</code>, C#은 <code>Settings.Diagnostics</code>입니다.</p>
+  </details>
+  <h3 class="sub">보내는 곳과 메일 틀</h3>
+  <p class="say">받는 사람: <a class="mailto" href="mailto:customersuccess@zivid.com">customersuccess@zivid.com</a></p>
+<pre class="code" style="white-space:pre-wrap;word-break:keep-all">제목: [Zivid 2+ MR130] 캡처 중 연결이 끊김
+
+1. 증상: 무엇이, 언제부터, 얼마나 자주
+2. 오류 메시지: 화면에 나온 문구 그대로
+3. 재현 방법: 1) … 2) … 3) …
+4. 환경: SDK 버전 / 운영체제 / GPU / 카메라 모델과 시리얼 번호
+5. 이미 해 본 것: 예) 케이블 교체, SDK 업데이트
+6. 첨부: Support Bundle, 진단을 켠 .zdf, 재현 코드</pre>
+  <p class="note">메일 틀은 KB가 부탁하는 항목을 이 교재가 정리한 예시입니다. 제목의 모델과 증상은 내 것으로 바꿉니다.</p>
+</section>
+
+<span class="part">정리</span>
+
+<!-- 마무리 -->
+<section aria-labelledby="wrapup">
+  <div class="step"><h2 id="wrapup">마무리 · 다섯 가지 다시 보기</h2></div>
+  <p class="say">맨 앞 목차의 다섯 묶음을 한 줄씩 다시 정리합니다.</p>
+  <ol class="steps">
+    <li><span class="k" aria-hidden="true">✓</span><div><b>증상 찾기</b> <span>· 그림 다섯 칸이나 오류 문구 검색으로 어느 칸의 문제인지 먼저 정합니다. (<a href="#s1">1단계</a>)</span></div></li>
+    <li><span class="k" aria-hidden="true">✓</span><div><b>PC와 연결</b> <span>· 설치 오류는 GPU와 SDK 종류, 드라이버를 봅니다. 연결 문제는 링크 LED, 케이블, IP 순서로 봅니다. (<a href="#s2">2</a>–<a href="#s3">3단계</a>)</span></div></li>
+    <li><span class="k" aria-hidden="true">✓</span><div><b>측정 결과</b> <span>· 화질은 3D와 2D를 나눠 비슷한 그림을 찾습니다. 핸드-아이는 잔차가 나쁘면 터치 테스트를 하지 않고 원인부터 찾습니다. (<a href="#s4">4</a>–<a href="#s5">5단계</a>)</span></div></li>
+    <li><span class="k" aria-hidden="true">✓</span><div><b>카메라 충격</b> <span>· 겉모습, 인필드 검증, 예전 캡처, 핸드-아이 순서로 확인합니다. 유리가 깨졌거나 안에서 소리가 나면 바로 문의합니다. (<a href="#s6">6단계</a>)</span></div></li>
+    <li><span class="k" aria-hidden="true">✓</span><div><b>지원팀 문의</b> <span>· 알려진 문제인지 확인하고, 재현 방법과 .zdf, Support Bundle을 메일로 보냅니다. (<a href="#s7">7</a>–<a href="#s8">8단계</a>)</span></div></li>
+  </ol>
+</section>
+
+<section aria-labelledby="q">
+  <h2 id="q">확인 문제 · 끝나면 할&nbsp;수&nbsp;있어야 해요</h2>
+  <div class="quiz">
+    <details><summary>Studio에 카메라가 안 보입니다. 무엇부터 볼까요?</summary><p>카메라와 PC 양쪽의 링크 LED입니다. 하나라도 꺼져 있으면 케이블이나 포트를 바꿉니다. 그다음 카메라가 비추는 IP와 PC의 IP를 맞춥니다.</p></details>
+    <details><summary>핸드-아이 행렬이 실제 거리와 전혀 다르고 잔차도 아주 큽니다. 터치 테스트를 해 볼까요?</summary><p>하지 않습니다. 로봇이 엉뚱한 곳으로 가서 위험합니다. 단위(m와 mm), 회전 표기, 옮겨 적은 자세, Eye-in-Hand와 Eye-to-Hand 선택부터 확인합니다.</p></details>
+    <details><summary>잔차도 프로젝션도 좋은데 터치 테스트만 빗나갑니다. 무엇을 의심할까요?</summary><p>툴 끝 위치(TCP)입니다. 툴 끝을 기준점에 맞추고 회전만 시켰을 때 끝이 움직이면 TCP가 틀린 것입니다. 인필드 보정을 했는지와 로봇 영점도 확인합니다.</p></details>
+    <details><summary>카메라를 떨어뜨렸는데 겉은 멀쩡합니다. 바로 써도 될까요?</summary><p>아닙니다. 웜업 뒤 인필드 검증으로 치수가 맞는지 보고, 핸드-아이도 확인합니다.</p></details>
+    <details><summary>지원팀에 화질 문제를 물을 때 보낼 세 가지는?</summary><p>재현 방법, Diagnostics를 켜고 찍은 .zdf, Support Bundle입니다.</p></details>
+  </div>
+</section>
+
+<footer class="nav">
+  <a href="09-application-tutorials.html">← 9 · 응용 튜토리얼</a>
+  <a href="index.html">교육 과정 · 심화 10 / 10</a>
+  <span>마지막 교재입니다</span>
+</footer>
+<p class="note"><span class="sl">출처(2026-12-24 확인): KB <a href="https://support.zivid.com/en/latest/camera/support/troubleshooting.html">Troubleshooting</a>과 하위 페이지 54개 · <a href="https://support.zivid.com/en/latest/camera/support/faq.html">FAQ</a> · <a href="https://support.zivid.com/en/latest/camera/support/erratas.html">Erratas</a> · <a href="https://support.zivid.com/en/latest/camera/support/contact-us.html">Contact Us</a> · <a href="https://support.zivid.com/en/latest/camera/academy/camera/support-bundle.html">Support Bundle</a> · <a href="https://support.zivid.com/en/latest/camera/reference-articles/settings/diagnostics.html">Diagnostics</a>, <span class="nw">zivid-python-samples</span>(SDK&nbsp;2.19).</span><span class="sl">해결 방법은 카드마다 KB 문서를 짧게 옮긴 것입니다. 명령과 예외는 카드의 KB 링크에서 확인하세요. 그림은 개념도입니다.</span></p>
+
+</div>
+
+<script>
+(function () {
+  var all = function (q) { return [].slice.call(document.querySelectorAll(q)); };
+  /* 접힌 묶음 안의 카드로 갈 때 먼저 펼친다 */
+  function reveal(id) { var e = id && document.getElementById(id); while (e) { if (e.tagName === 'DETAILS') e.open = true; e = e.parentElement; } }
+  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)); if (id) { reveal(id); var e = document.getElementById(id); if (e) e.scrollIntoView(); } }
+  window.addEventListener('hashchange', fromHash); fromHash();
+
+  var box = document.getElementById('find'), q = document.getElementById('fq'), hits = document.getElementById('hits');
+  var norm = function (s) { return s.toLowerCase().replace(/[-\s"'“”]+/g, ''); };
+  var items = all('.fix[id],tr[id]').map(function (e) {
+    var sec = e.closest('section').querySelector('h2'), h = e.querySelector('h4');
+    return { id: e.id, t: e.getAttribute('data-t') || h.textContent, s: sec.id.slice(1) + '단계', x: norm(e.textContent + ' ' + e.getAttribute('data-k')), h: norm((e.getAttribute('data-t') || h.textContent) + ' ' + e.getAttribute('data-k') + ' ' + ((e.querySelector('.err') || {}).textContent || '')) };
+  });
+  function run() {
+    hits.textContent = '';
+    var w = q.value.trim().split(/\s+/).map(norm).filter(Boolean);
+    if (!w.length) return;
+    var r = items.filter(function (i) { return w.every(function (k) { return i.x.indexOf(k) >= 0; }); });
+    r.sort(function (a, b) { var f = function (i) { return w.every(function (k) { return i.h.indexOf(k) >= 0; }) ? 0 : 1; }; return f(a) - f(b); });
+    r.slice(0, 8).forEach(function (i) {
+      var li = document.createElement('li'), a = document.createElement('a'), b = document.createElement('span'), s = document.createElement('small');
+      a.href = '#' + i.id; b.textContent = i.t; s.textContent = i.s; a.appendChild(b); a.appendChild(s); li.appendChild(a); hits.appendChild(li);
+      a.addEventListener('click', function () { reveal(i.id); });
+    });
+    if (!r.length) { var n = document.createElement('li'); n.className = 'note'; n.textContent = '찾지 못했습니다. 낱말 하나만 넣거나, 위 그림에서 칸을 찾아 보세요.'; hits.appendChild(n); }
+    else if (r.length > 8) { var m = document.createElement('li'); m.className = 'note'; m.textContent = '이 밖에 ' + (r.length - 8) + '개가 더 있습니다. 낱말을 더 넣어 보세요.'; hits.appendChild(m); }
+  }
+  q.addEventListener('input', run); box.hidden = false;
+})();
+</script>
+
+</body></html>

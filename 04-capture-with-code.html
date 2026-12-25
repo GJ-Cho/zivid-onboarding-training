@@ -575,7 +575,7 @@ Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
       <div class="fix"><h4>거리가 1000배 이상해요</h4><p><span class="tg why">왜?</span><span>XYZ 단위는 mm예요</span></p><p><span class="tg how">이렇게!</span><span>로봇이 m를 쓰면 1000으로 나눠요</span></p></div>
       <div class="fix"><h4>평균이 <code>nan</code>으로 나와요</h4><p><span class="tg why">왜?</span><span>못 찍은 곳은 빈 값(NaN)이에요</span></p><p><span class="tg how">이렇게!</span><span>빈 값을 빼고 계산해요</span></p></div>
       <div class="fix"><h4>다른 카메라에선 결과가 나빠요</h4><p><span class="tg why">왜?</span><span>카메라마다 좋은 설정이 달라요</span></p><p><span class="tg how">이렇게!</span><span>카메라별 .yml 설정을 써요</span></p></div>
-      <div class="fix"><h4>그래도 안 풀리면</h4><p><span class="tg why">왜?</span><span>Zivid 지원팀이 직접 봐야 하는 문제예요</span></p><p><span class="tg how">이렇게!</span><span>Studio <b>Help</b> › <b style="white-space:nowrap">Create Support Bundle</b>로 로그 · 프레임 · 카메라 정보를 한 파일로 모아 지원팀에 보내요 (SDK&nbsp;2.19)</span></p></div>
+      <div class="fix"><h4>그래도 안 풀리면</h4><p><span class="tg why">왜?</span><span>Zivid 지원팀이 직접 봐야 하는 문제예요</span></p><p><span class="tg how">이렇게!</span><span>먼저 <b>Diagnostics를 켜고</b> 문제를 다시 찍어 .zdf로 저장해요. SDK&nbsp;2.19 이상이면 Studio <b>Help</b> › <b style="white-space:nowrap">Create Support Bundle</b>로 로그 · 프레임 · 카메라 정보를 한 파일로 모아 보내고, 그보다 낮으면 .zdf와 <b>로그 파일</b>을 직접 보내요 (<a href="10-troubleshooting.html">10번 교재</a> 1단계)</span></p></div>
   </div>
   <p class="note">카드 아래 작은 글씨는 실제로 보이는 에러 메시지입니다. 내용은 KB Troubleshooting과 zivid-python-samples README를 바탕으로 했습니다.</p>
 </section>

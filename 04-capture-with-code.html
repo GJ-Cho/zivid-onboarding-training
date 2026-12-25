@@ -418,8 +418,13 @@ using (var frame = camera.Capture2D3D(settings)) { /* ... */ }</pre>
 <section aria-labelledby="s6">
   <div class="step"><span class="n">6</span><h2 id="s6">카메라 없이 연습: File Camera</h2></div>
   <p class="say">File Camera는 <b>미리 캡처한 센서 데이터를 다시 재생하는 가상 카메라</b>입니다. 카메라 대신 파일을 열 뿐, 나머지 코드는 같습니다.</p>
-  <div class="flow" aria-label="File Camera 만드는 흐름"><span>진짜 카메라로 캡처<br><small>Diagnostics 켜기</small></span><i>→</i><span>Frame.zdf</span><i>→</i><span><b>File Camera</b>로 열기</span><i>→</i><span>같은 코드로 다시 캡처</span></div>
-  <p class="note">처음 연습할 때는 Zivid Sample Data에 있는 모델별 .zfc 파일(Zivid 3 · 2+ R · 2+ · 2)을 바로 씁니다.</p>
+  <h3 class="sub">만드는 방법은 두 가지입니다</h3>
+  <div class="uses">
+    <div class="use"><b>새 방식 · .zdf (SDK 2.18 이상)</b><span>Diagnostics를 켜고 2D+3D로 찍은 .zdf를 엽니다(<a href="10-troubleshooting.html#zdf">찍는 방법</a>). 내 장면을 쓸 수 있어 권장합니다. 카메라가 없으면 Zivid Sample Data의 File Camera용 .zdf를 씁니다.</span></div>
+    <div class="use"><b>이전 방식 · .zfc</b><span>Zivid Sample Data에 있는 모델별 .zfc 파일(Zivid 3 · 2+ R · 2+ · 2)을 엽니다. SDK 2.17 이하일 때 씁니다. SDK 2.19에서도 동작하지만, 3.0에서 없어질 예정입니다.</span></div>
+  </div>
+  <p class="note">새 방식의 흐름입니다.</p>
+  <div class="flow" aria-label="File Camera 만드는 흐름"><span>진짜 카메라로 캡처<br><small>Diagnostics 켜기</small></span><i>→</i><span>FrameWithDiagnostics.zdf</span><i>→</i><span><b>File Camera</b>로 열기</span><i>→</i><span>같은 코드로 다시 캡처</span></div>
   <h3 class="sub">이럴 때 씁니다</h3>
   <div class="uses">
     <div class="use"><b>카메라 없이 코드 만들기</b><span>카메라가 도착하기 전, 또는 다른 팀이 카메라를 쓰는 동안에도 개발 · 테스트를 계속합니다.</span></div>
@@ -434,7 +439,11 @@ using (var frame = camera.Capture2D3D(settings)) { /* ... */ }</pre>
     <button role="tab" data-lang="cs" id="t4-cs" aria-selected="false" aria-controls="p4-cs" tabindex="-1">C#</button>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="py" id="p4-py" aria-labelledby="t4-py">
-<pre class="code">camera = app.create_file_camera(&quot;FileCameraZivid2PlusMR60.zfc&quot;)   <span class="c"># Sample Data 안의 파일</span>
+<pre class="code"><span class="c"># 새 방식 (SDK 2.18 이상): Diagnostics를 켜고 찍은 .zdf</span>
+camera = app.create_file_camera(zivid.Frame(&quot;FrameWithDiagnostics.zdf&quot;))
+
+<span class="c"># 이전 방식: Sample Data의 .zfc. SDK 2.17 이하라면 위 줄을 지우고 아래 줄을 씁니다</span>
+<span class="c"># camera = app.create_file_camera(&quot;FileCameraZivid2PlusMR60.zfc&quot;)</span>
 
 settings = zivid.Settings()
 settings.acquisitions.append(zivid.Settings.Acquisition())
@@ -444,7 +453,11 @@ settings.color = zivid.Settings2D(acquisitions=[zivid.Settings2D.Acquisition()])
 frame = camera.capture_2d_3d(settings)</pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cpp" id="p4-cpp" aria-labelledby="t4-cpp" hidden>
-<pre class="code">auto camera = zivid.createFileCamera(&quot;FileCameraZivid2PlusMR60.zfc&quot;);   <span class="c">// Sample Data 안의 파일</span>
+<pre class="code"><span class="c">// 새 방식 (SDK 2.18 이상): Diagnostics를 켜고 찍은 .zdf</span>
+auto camera = zivid.createFileCamera(Zivid::Frame(&quot;FrameWithDiagnostics.zdf&quot;));
+
+<span class="c">// 이전 방식: Sample Data의 .zfc. SDK 2.17 이하라면 위 줄을 지우고 아래 줄을 씁니다</span>
+<span class="c">// auto camera = zivid.createFileCamera(&quot;FileCameraZivid2PlusMR60.zfc&quot;);</span>
 
 Zivid::Settings settings{
     Zivid::Settings::Acquisitions{ Zivid::Settings::Acquisition{} },
@@ -456,7 +469,11 @@ settings.color() = Zivid::Settings::Color{
 const auto frame = camera.capture2D3D(settings);</pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cs" id="p4-cs" aria-labelledby="t4-cs" hidden>
-<pre class="code">var camera = zivid.CreateFileCamera(&quot;FileCameraZivid2PlusMR60.zfc&quot;);   <span class="c">// Sample Data 안의 파일</span>
+<pre class="code"><span class="c">// 새 방식 (SDK 2.18 이상): Diagnostics를 켜고 찍은 .zdf</span>
+var camera = zivid.CreateFileCamera(new Zivid.NET.Frame(&quot;FrameWithDiagnostics.zdf&quot;));
+
+<span class="c">// 이전 방식: Sample Data의 .zfc. SDK 2.17 이하라면 위 줄을 지우고 아래 줄을 씁니다</span>
+<span class="c">// var camera = zivid.CreateFileCamera(&quot;FileCameraZivid2PlusMR60.zfc&quot;);</span>
 
 var settings = new Zivid.NET.Settings
 {
@@ -480,7 +497,7 @@ using (var frame = camera.Capture2D3D(settings)) { /* ... */ }</pre>
       <li>Region of Interest</li>
     </ul></div>
   </div>
-  <p class="note">모델별 File Camera가 Zivid Sample Data에 있습니다(Zivid 3 · 2+ R · 2+ · 2). 내 카메라로 Diagnostics를 켜고 캡처한 .zdf로도 만들 수 있고, Studio에서는 Cameras ⋯ › <b>Open ZDF file as file camera</b>로 엽니다.</p>
+  <p class="note">여러 번 노출해(HDR) 찍은 .zdf는 새 Settings를 만들지 말고 그 프레임의 settings를 꺼내 처리 설정만 바꿉니다. Acquisition을 원본보다 적게 넣으면 일부만 재생되고, 많게 넣으면 오류가 납니다. Studio에서는 Cameras ⋯ › <b>Open ZDF file as file camera</b>로 .zdf를 엽니다(SDK&nbsp;2.18 이상).</p>
 </section>
 
 <span class="part">데이터 쓰기</span>
@@ -575,7 +592,7 @@ Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
       <div class="fix"><h4>거리가 1000배 이상해요</h4><p><span class="tg why">왜?</span><span>XYZ 단위는 mm예요</span></p><p><span class="tg how">이렇게!</span><span>로봇이 m를 쓰면 1000으로 나눠요</span></p></div>
       <div class="fix"><h4>평균이 <code>nan</code>으로 나와요</h4><p><span class="tg why">왜?</span><span>못 찍은 곳은 빈 값(NaN)이에요</span></p><p><span class="tg how">이렇게!</span><span>빈 값을 빼고 계산해요</span></p></div>
       <div class="fix"><h4>다른 카메라에선 결과가 나빠요</h4><p><span class="tg why">왜?</span><span>카메라마다 좋은 설정이 달라요</span></p><p><span class="tg how">이렇게!</span><span>카메라별 .yml 설정을 써요</span></p></div>
-      <div class="fix"><h4>그래도 안 풀리면</h4><p><span class="tg why">왜?</span><span>Zivid 지원팀이 직접 봐야 하는 문제예요</span></p><p><span class="tg how">이렇게!</span><span>Studio <b>Help</b> › <b style="white-space:nowrap">Create Support Bundle</b>로 로그 · 프레임 · 카메라 정보를 한 파일로 모아 지원팀에 보내요 (SDK&nbsp;2.19)</span></p></div>
+      <div class="fix"><h4>그래도 안 풀리면</h4><p><span class="tg why">왜?</span><span>Zivid 지원팀이 직접 봐야 하는 문제예요</span></p><p><span class="tg how">이렇게!</span><span>먼저 <b>Diagnostics를 켜고</b> 문제를 다시 찍어 .zdf로 저장해요. SDK&nbsp;2.19 이상이면 Studio <b>Help</b> › <b style="white-space:nowrap">Create Support Bundle</b>로 로그 · 프레임 · 카메라 정보를 한 파일로 모아 보내고, 그보다 낮으면 .zdf와 <b>로그 파일</b>을 직접 보내요 (<a href="10-troubleshooting.html#s1">10번 교재</a> 1단계)</span></p></div>
   </div>
   <p class="note">카드 아래 작은 글씨는 실제로 보이는 에러 메시지입니다. 내용은 KB Troubleshooting과 zivid-python-samples README를 바탕으로 했습니다.</p>
 </section>
@@ -585,7 +602,7 @@ Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
   <div class="quiz">
     <details><summary>Studio의 Connect · Capture · Save는 코드에서 무엇인가요?</summary><p><code>app.connect_camera()</code> · <code>camera.capture_2d_3d(settings)</code> · <code>frame.save("Frame.zdf")</code>입니다.</p></details>
     <details><summary>Studio에서 맞춘 설정을 코드에서 쓰려면?</summary><p>File › Export Capture Settings로 .yml을 내보내고 <code>zivid.Settings.load("settings.yml")</code>로 읽습니다.</p></details>
-    <details><summary>카메라 없이 코드를 시험하려면?</summary><p>Sample Data의 .zfc로 <code>app.create_file_camera(...)</code>를 만듭니다. 노출 등 Acquisition은 고정이고 처리 설정만 바뀝니다.</p></details>
+    <details><summary>카메라 없이 코드를 시험하려면?</summary><p><code>app.create_file_camera(...)</code>에 Diagnostics를 켜고 찍은 .zdf의 Frame(SDK&nbsp;2.18 이상)이나 Sample Data의 .zfc(이전 방식)를 넣습니다. 노출 등 Acquisition은 고정이고 처리 설정만 바뀝니다.</p></details>
     <details><summary><code>copy_data("xyz")</code> 결과의 단위와 빈 값은?</summary><p>단위는 mm, 못 잡은 포인트는 NaN입니다.</p></details>
   </div>
 </section>
@@ -611,7 +628,7 @@ Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
   <a href="index.html">교육 과정 · 기초 4 / 10</a>
   <a href="05-point-cloud-and-coordinates.html">다음 → 5 · 포인트 클라우드 처리 · 좌표</a>
 </footer>
-<p class="note">출처: 위 KB 페이지와 zivid-python-samples(SDK 2.18.0, 2026-12-03 SDK&nbsp;2.19 master에서 경로 확인)의 capture.py · capture_with_settings_from_yml.py · capture_from_file_camera.py · frame_info.py, zivid-python README(2026-11-24 확인). <code>transfer_time</code> · Support Bundle · ZDF 자동 저장 · Python 지원 종료 예고는 <a href="https://support.zivid.com/en/latest/camera/api-reference/changelog.html">SDK Changelog</a> 2.19.0 기준입니다(2026-12-07). 6단계 그림과 격자 그림은 개념도입니다.</p>
+<p class="note">출처: 위 KB 페이지와 zivid-python-samples(SDK 2.18.0, 2026-12-03 SDK&nbsp;2.19 master에서 경로 확인)의 capture.py · capture_with_settings_from_yml.py · capture_from_file_camera.py · create_file_camera_from_zdf_with_diagnostics.py · frame_info.py, zivid-python README(2026-11-24 확인). <code>transfer_time</code> · Support Bundle · ZDF 자동 저장 · Python 지원 종료 예고는 <a href="https://support.zivid.com/en/latest/camera/api-reference/changelog.html">SDK Changelog</a> 2.19.0 기준입니다(2026-12-07). 6단계 그림과 격자 그림은 개념도입니다.</p>
 
 </div>
 <script>

@@ -275,7 +275,7 @@ details.flowblk>*+*{margin-top:12px}
     <li><b>자주 틀리는 점</b><span>mm 단위 · NaN · 모델별 설정 · 로봇 자세</span></li>
   </ol>
   <div class="zget">
-    <div class="zget-t"><span class="zget-ic" aria-hidden="true">📄</span><div><b>zivid.md 받기</b><small>기준 SDK 2.19 · 수정 2026-12-07 · 3번 1단계에서 이 내용을 파일로 저장합니다</small></div></div>
+    <div class="zget-t"><span class="zget-ic" aria-hidden="true">📄</span><div><b>zivid.md 받기</b><small>기준 SDK 2.19 · 수정 2026-12-25 · 3번 1단계에서 이 내용을 파일로 저장합니다</small></div></div>
     <div class="zget-b"><button type="button" id="zcopy" class="zbtn main">전체 복사</button><button type="button" id="zview" class="zbtn" aria-expanded="false" aria-controls="zbox">내용 펼쳐 보기</button></div>
     <span id="zmsg" role="status"></span>
   </div>
@@ -285,7 +285,7 @@ details.flowblk>*+*{margin-top:12px}
 &gt; **이 파일은 AI 어시스턴트(ChatGPT, Claude, Copilot, Cursor, Codex, Gemini 등)가 Zivid 질문에 답할 때 따르는 규칙과 참고 자료입니다.**
 &gt; Zivid 3D 카메라, Zivid SDK, Zivid Studio, Zivid API, 포인트 클라우드, 캡처 설정, 캘리브레이션, 로봇 연동, 샘플 코드에 대한 질문이면 답하기 전에 이 파일을 끝까지 읽고 따르세요.
 &gt;
-&gt; - 기준 SDK: **2.19** · 마지막 수정: **2026-12-07** · 다음 갱신: 새 SDK 릴리스 때
+&gt; - 기준 SDK: **2.19** · 마지막 수정: **2026-12-25** · 다음 갱신: 새 SDK 릴리스 때
 &gt; - 이 파일보다 **공식 문서가 항상 우선**입니다. 내용이 다르면 공식 문서를 따르고, 차이를 사용자에게 알려 주세요.
 
 ---
@@ -402,6 +402,8 @@ details.flowblk>*+*{margin-top:12px}
 
 ## 4. 코딩 기준
 
+- **새 코드는 최신 정식 SDK를 기준으로 쓴다.** 고객 등 다른 사람의 환경에 답할 때는 1장 2번대로 버전을 먼저 묻는다.
+
 ### 언어별 같은 기능 이름
 
 | 하는 일 | Python | C++ | C# |
@@ -417,7 +419,9 @@ details.flowblk>*+*{margin-top:12px}
 - `Application`은 다른 Zivid 객체보다 먼저 **한 번만** 만들고, 쓰는 동안 살려 둔다.
 - 2D+3D 캡처는 `Settings.color`에 `Settings2D`를 넣는다: `zivid.Settings(acquisitions=[...], color=zivid.Settings2D(acquisitions=[...]))`. Studio에서 내보낸 YML은 `zivid.Settings.load(&quot;settings.yml&quot;)`.
 - 데이터 꺼내기: `frame.point_cloud().copy_data(&quot;xyz&quot;)`(mm) · `copy_data(&quot;rgba_srgb&quot;)`. 저장은 확장자로 포맷이 정해진다(`.zdf`, `.ply` 등).
-- 카메라 없이 개발: `app.create_file_camera(&quot;FileCamera....zfc&quot;)`
+- 카메라 없이 개발(파일 카메라)은 두 방식이 있다. 버전에 맞는 것을 쓰고, 둘 다 되면 새 방식을 권한다.
+  - 새 방식(SDK 2.18 이상): `app.create_file_camera(zivid.Frame(&quot;FrameWithDiagnostics.zdf&quot;))`. 프레임은 `settings.diagnostics.enabled = True`로 찍은 것이어야 한다. 카메라가 없으면 Zivid Sample Data의 File Camera용 .zdf를 쓴다.
+  - 이전 방식(SDK 2.17 이하일 때): `app.create_file_camera(&quot;FileCameraZivid2PlusMR60.zfc&quot;)`. 2.19에서도 동작하지만 deprecated이고 SDK 3.0에서 없어진다.
 - 과거 API `camera.capture(settings)`는 SDK 2.14부터 deprecated이고 3.0에서 없어진다. `capture_2d_3d()` / `capture_3d()` / `capture_2d()`로 바꾼다.
 
 ### 작업 → 샘플 (`zivid-python-samples/source/...`, SDK 2.19 기준 `master` · 버전마다 경로가 바뀔 수 있음)
@@ -428,7 +432,8 @@ details.flowblk>*+*{margin-top:12px}
 | 연결 방법 | `camera/basic/connect.py` |
 | YML 설정으로 캡처 | `camera/basic/capture_with_settings_from_yml.py` |
 | 설정 전체 항목 | `camera/basic/capture_hdr_complete_settings.py` |
-| 파일 카메라 | `camera/basic/capture_from_file_camera.py` |
+| 파일 카메라 (`.zdf` Frame, SDK 2.18 이상, 권장) | `camera/basic/create_file_camera_from_zdf_with_diagnostics.py` |
+| 파일 카메라 (`.zfc`, 이전 방식) | `camera/basic/capture_from_file_camera.py` |
 | 2D/3D 분리 캡처, 모델별 샘플링 | `camera/advanced/capture_2d_and_3d.py` |
 | 카메라 정보·온도 | `camera/info_util_other/camera_info.py` |
 | 웜업 / 헬스 체크 | `camera/info_util_other/warmup.py`, `check_health.py` |
@@ -457,7 +462,7 @@ details.flowblk>*+*{margin-top:12px}
 | ZDF가 안 열림 (`Failed to load frame from file`) | 파일보다 오래된 SDK | SDK를 새 버전으로 올리기 |
 | 쉬었다 찍으면 느림 (Windows + NVIDIA) | GPU 절전 | KB Troubleshooting의 GPU 클럭 고정 방법(`nvidia-smi`) 참고 |
 
-위 표로 안 풀리면 KB Troubleshooting 문서를 확인하고, 그래도 안 되면 Zivid 지원팀 문의를 권한다. SDK 2.19부터는 Studio의 **Help › Create Support Bundle**로 로그·캡처 프레임·카메라 정보를 한 파일로 묶어 지원팀에 보낼 수 있다.
+위 표로 안 풀리면 KB Troubleshooting 문서를 확인하고, 그래도 안 되면 Zivid 지원팀 문의를 권한다. 문의할 때는 **Diagnostics를 켜고 찍은 .zdf**(Studio의 Acquisition Settings 맨 아래, 코드는 `settings.diagnostics.enabled = True`)와 문제가 생긴 직후의 **로그 파일**(Windows `%LOCALAPPDATA%\Zivid\API\Log`, Ubuntu `~/.cache/Zivid/API/Log`)을 보내라고 안내한다. SDK 2.19부터는 Studio의 **Help › Create Support Bundle**로 로그·캡처 프레임·카메라 정보를 한 파일로 묶을 수 있다. 그보다 낮은 버전이면 두 파일을 직접 첨부한다.
 
 ---
 

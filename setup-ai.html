@@ -420,8 +420,8 @@ details.flowblk>*+*{margin-top:12px}
 - 2D+3D 캡처는 `Settings.color`에 `Settings2D`를 넣는다: `zivid.Settings(acquisitions=[...], color=zivid.Settings2D(acquisitions=[...]))`. Studio에서 내보낸 YML은 `zivid.Settings.load(&quot;settings.yml&quot;)`.
 - 데이터 꺼내기: `frame.point_cloud().copy_data(&quot;xyz&quot;)`(mm) · `copy_data(&quot;rgba_srgb&quot;)`. 저장은 확장자로 포맷이 정해진다(`.zdf`, `.ply` 등).
 - 카메라 없이 개발(파일 카메라)은 두 방식이 있다. 버전에 맞는 것을 쓰고, 둘 다 되면 새 방식을 권한다.
-  - 새 방식(SDK 2.18 이상): `app.create_file_camera(zivid.Frame(&quot;FrameWithDiagnostics.zdf&quot;))`. 프레임은 `settings.diagnostics.enabled = True`로 찍은 것이어야 한다.
-  - 이전 방식(SDK 2.17 이하이거나, 찍어 둔 .zdf 없이 Sample Data로 연습할 때): `app.create_file_camera(&quot;FileCameraZivid2PlusMR60.zfc&quot;)`. 2.19에서도 동작하지만 deprecated이고 SDK 3.0에서 없어진다.
+  - 새 방식(SDK 2.18 이상): `app.create_file_camera(zivid.Frame(&quot;FrameWithDiagnostics.zdf&quot;))`. 프레임은 `settings.diagnostics.enabled = True`로 찍은 것이어야 한다. 카메라가 없으면 Zivid Sample Data의 File Camera용 .zdf를 쓴다.
+  - 이전 방식(SDK 2.17 이하일 때): `app.create_file_camera(&quot;FileCameraZivid2PlusMR60.zfc&quot;)`. 2.19에서도 동작하지만 deprecated이고 SDK 3.0에서 없어진다.
 - 과거 API `camera.capture(settings)`는 SDK 2.14부터 deprecated이고 3.0에서 없어진다. `capture_2d_3d()` / `capture_3d()` / `capture_2d()`로 바꾼다.
 
 ### 작업 → 샘플 (`zivid-python-samples/source/...`, SDK 2.19 기준 `master` · 버전마다 경로가 바뀔 수 있음)

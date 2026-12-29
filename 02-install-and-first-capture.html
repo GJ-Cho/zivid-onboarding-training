@@ -295,7 +295,7 @@ sudo apt install ./*.deb</pre>
     <text x="545" y="230" text-anchor="middle" class="f-mu" font-size="12">같은 서브넷, 카메라 끝자리만 다르게 (<tspan class="f-ac" font-weight="700">5</tspan> · <tspan class="f-wm" font-weight="700">6</tspan>)</text>
   </svg>
   </div>
-  <div class="card"><span class="pill">카메라 IP 바꾸기</span><p>Studio: Cameras › All Cameras › 카메라의 <b>Configure</b> › manual 모드 › IP · 서브넷 마스크 입력 › <b>Apply</b>. 명령 줄은 <code>ZividNetworkCameraConfigurator</code>를 씁니다(한 번에 한 대). DHCP(자동 IP)도 지원합니다.</p></div>
+  <div class="card"><span class="pill">카메라 IP 바꾸기</span><p>Studio: Cameras › All Cameras › 카메라의 <b>Configure</b> › manual 모드 › IP · 서브넷 마스크 입력 › <b>Apply</b>. 명령 줄은 <code>ZividNetworkCameraConfigurator</code>를 씁니다(한 번에 한 대). DHCP(자동 IP)도 지원합니다.</p><p>카메라 이름(hostname)의 기본값은 <code>zivid-시리얼번호</code>입니다. 명령 줄에서 바꿀 수 있고, SDK&nbsp;2.19부터는 코드(<code>NetworkConfiguration</code>의 <code>hostname</code>)로도 바꿉니다.</p></div>
 </section>
 
 <span class="part">첫 캡처</span>
@@ -381,6 +381,7 @@ sudo apt install ./*.deb</pre>
     <div class="card"><span class="pill">다른 프로그램으로</span><p>PLY · XYZ · PCD는 다른 3D 소프트웨어에서 엽니다. 색상 이미지는 PNG · BMP · JPG로도 저장할 수 있습니다.</p></div>
     <div class="card"><span class="pill">설정 .yml</span><p>Studio에서 맞춘 설정을 파일로 내보내면, <b>4 · 코드로 캡처</b>에서 그대로 불러 씁니다.</p></div>
     <div class="card"><span class="pill">자동 저장</span><p>SDK&nbsp;2.19부터 Preferences에서 켜면 캡처가 .zdf로 자동 저장됩니다. 폴더와 파일 이름을 정하면 capture001.zdf처럼 번호가 붙고, 다시 시작해도 번호가 이어집니다.</p></div>
+    <div class="card"><span class="pill">실험 기능 켜기</span><p>SDK&nbsp;2.19 Studio의 <b style="white-space:nowrap">Hand-Eye Calibration</b> 창과 <b>Warmup</b> 패널은 처음에는 메뉴에 없습니다. <b>File</b> › <b>Preferences</b>에서 <b>Enable Experimental Features</b>를 켜고 <b>OK</b>를 누른 뒤 Studio를 다시 시작하면 <b>Tools</b> 메뉴에 나옵니다(<a href="https://support.zivid.com/en/latest/camera/getting-started/studio-guide/toolbar/file.html">KB</a>).</p></div>
   </div>
 </section>
 

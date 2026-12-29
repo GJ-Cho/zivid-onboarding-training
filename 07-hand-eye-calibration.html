@@ -464,7 +464,7 @@ h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:4
   <div class="step"><span class="n">5</span><h2 id="s5">계산과 잔차 · 숫자 읽기</h2></div>
   <p class="say"><span class="sl">모은 쌍으로 변환 행렬(4 × 4)을 계산합니다.</span><span class="sl">함께 나오는 <b>잔차(residual)</b>는 각 캡처가 나머지 캡처들과 얼마나 잘 맞는지를 보여 줍니다.</span><span class="sl">데이터끼리 얼마나 일관된지를 보는 숫자이고, 실제 정확도를 재는 숫자는 아닙니다.</span></p>
   <div class="cards">
-    <div class="card"><span class="pill">잔차 읽는 법 (KB)</span><p><span class="sl">이 숫자면 합격이라는 <b>정해진 기준은 없습니다</b>.</span><span class="sl">한 데이터셋 안에서 캡처끼리 비교해, 이동(translation)이나 point RMSE가 <b>혼자 튀는 캡처</b>를 살펴보고 다시 찍습니다.</span><span class="sl">SDK&nbsp;2.19부터 각 자세를 나머지 자세와 비교해 계산해서 값이 예전보다 큽니다. 이전 버전의 숫자와 비교하지 마세요<wbr>(KB&nbsp;<a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-residuals.html"><span style="white-space:nowrap">Hand-Eye</span> Calibration Residuals</a>).</span></p></div>
+    <div class="card"><span class="pill">잔차 읽는 법 (KB)</span><p><span class="sl">이 숫자면 합격이라는 <b>정해진 기준은 없습니다</b>.</span><span class="sl">한 데이터셋 안에서 캡처끼리 비교해, 이동(translation)이나 point RMSE가 <b>혼자 튀는 캡처</b>를 살펴보고 다시 찍습니다. 이동 잔차는 작아도 특징점 하나하나는 어긋날 수 있어서, SDK&nbsp;2.19 이상이면 point RMSE를 먼저 봅니다.</span><span class="sl">SDK&nbsp;2.19부터 각 자세를 나머지 자세와 비교해 계산해서 값이 예전보다 큽니다. 이전 버전의 숫자와 비교하지 마세요<wbr>(KB&nbsp;<a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-residuals.html"><span style="white-space:nowrap">Hand-Eye</span> Calibration Residuals</a>).</span></p></div>
     <div class="card"><span class="pill w">주의</span><p><span class="sl">잔차가 좋다고 변환 행렬이 정확하다는 보장은 없습니다(KB).</span><span class="sl">그래서 아래 6번처럼 따로 확인합니다.</span></p></div>
   </div>
   <details class="adv"><summary><span class="pill">심화</span> 계산 원리 · AX = XB</summary>
@@ -483,7 +483,7 @@ h3 .sm{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:4
   </ol>
   <div class="cards">
     <div class="card"><span class="pill">다른 확인 방법</span><p><span class="sl"><b>스티칭 확인</b>: 여러 자세의 포인트 클라우드를 로봇 기준으로 옮겨 잘 겹치는지 봅니다.</span><span class="sl">샘플은 <code>verify_hand_eye_with_visualization.py</code>입니다.</span><span class="sl"><b>프로젝션 확인</b>도 있지만 KB는 "비판적으로 보라"고 합니다.</span><span class="sl">Zivid Studio의 <span style="white-space:nowrap">Hand-Eye</span> 창에서도 프로젝션 · 스티칭 · 터치로 확인할&nbsp;수&nbsp;있습니다.</span></p></div>
-    <div class="card"><span class="pill">도구</span><p><span class="sl"><b>추천: Zivid Studio.</b> 코딩 없이 안내를 따라 자세 쌍 캡처 → 계산 → 진단 → 확인까지 할&nbsp;수&nbsp;있습니다.</span></p><ul><li>메뉴: <b>Tools</b> → <b style="white-space:nowrap">Hand-Eye Calibration…</b> (SDK&nbsp;2.19에서는 실험 기능이라 Preferences의 Enable Experimental Features를 켜야 보일&nbsp;수&nbsp;있음)</li><li>UR 로봇은 자세를 실시간으로 받고 로봇도 움직입니다. 다른 로봇은 자세를 직접 입력합니다.</li><li>그 밖에 RoboDK와 쓰는 <span style="white-space:nowrap">Hand-Eye</span> GUI, 코드 샘플도 있습니다<wbr>(KB&nbsp;<a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-tools.html"><span style="white-space:nowrap">Hand-Eye</span> Calibration&nbsp;Tools</a>).</li></ul></div>
+    <div class="card"><span class="pill">도구</span><p><span class="sl"><b>추천: Zivid Studio.</b> 코딩 없이 안내를 따라 자세 쌍 캡처 → 계산 → 진단 → 확인까지 할&nbsp;수&nbsp;있습니다.</span></p><ul><li>메뉴: <b>Tools</b> → <b style="white-space:nowrap">Hand-Eye Calibration…</b> (SDK&nbsp;2.19부터 있는 실험 기능. File › Preferences에서 Enable Experimental Features를 켜고 Studio를 다시 시작해야 나옴)</li><li>UR 로봇은 자세를 실시간으로 받고 로봇도 움직입니다. 다른 로봇은 자세를 직접 입력합니다.</li><li>그 밖에 RoboDK와 쓰는 <span style="white-space:nowrap">Hand-Eye</span> GUI, 코드 샘플도 있습니다<wbr>(KB&nbsp;<a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-tools.html"><span style="white-space:nowrap">Hand-Eye</span> Calibration&nbsp;Tools</a>).</li></ul></div>
   </div>
 </section>
 
@@ -602,6 +602,7 @@ pointCloud.<b>Transform</b>(transformBaseToCamera);</pre>
     <div class="card"><span class="pill w">기준점</span><p><span class="sl">로봇 자세가 플랜지 기준인지 TCP 기준인지 맞춥니다.</span><span class="sl">TCP와 플랜지의 차이는 로봇 쪽에서 처리합니다(KB).</span></p></div>
     <div class="card"><span class="pill w">곱하는 순서</span><p><span class="sl">H<sub>베이스←플랜지</sub> · H<sub>플랜지←카메라</sub> 순서를 지킵니다. 행렬은 순서를 바꾸면(A·B ≠ B·A) 결과가 달라집니다.</span><span class="sl">거꾸로(베이스 기준 → 카메라 기준) 갈 때는 역행렬을 씁니다.</span></p></div>
     <div class="card"><span class="pill w">다시 할 때</span><p>카메라를 떼었다 다시 달았거나, 로봇의 캘리브레이션이 틀어졌으면 <span style="white-space:nowrap">핸드-아이를</span> 다시 합니다(KB).</p></div>
+    <div class="card"><span class="pill w">4축 로봇처럼 못 기울이는 로봇</span><p><span class="sl">회전 방향을 충분히 바꿀 수 없어, 보통 방법으로는 Z 이동 값이 크게 틀릴 수 있습니다.</span><span class="sl"><b><span style="white-space:nowrap">Low-DOF</span> 캘리브레이션</b>(실험 기능)을 씁니다. 보드나 마커가 놓인 위치를 함께 넣는 방법으로, 카메라가 로봇에 있으면 로봇 베이스 기준, 카메라가 고정이면 플랜지 기준 위치입니다.</span><span class="sl">API는 SDK&nbsp;2.14부터, Studio는 2.19부터 <span style="white-space:nowrap">Hand-Eye</span> 창의 <b>Low-DOF</b>에서 씁니다(<a href="https://support.zivid.com/en/latest/camera/academy/applications/hand-eye/hand-eye-calibration-low-dof.html">KB</a>).</span></p></div>
   </div>
 </section>
 

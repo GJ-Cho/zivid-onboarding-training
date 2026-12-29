@@ -248,7 +248,7 @@ pip install -r requirements.txt</pre>
   <div class="lpanel" role="tabpanel" data-lang="cpp" id="p1-cpp" aria-labelledby="t1-cpp" hidden>
 <ol class="ol">
     <li><div><b>샘플 받기</b> <span>· zivid-cpp-samples</span></div></li>
-    <li><div><b>Windows</b> <span>· CMake로 구성 → Visual Studio에서 빌드 · 실행</span></div></li>
+    <li><div><b>Windows</b> <span>· CMake로 구성 → Visual Studio에서 빌드 · 실행 · Visual Studio 2019와 C++17은 SDK&nbsp;2.19에서 지원 종료 예고가 있습니다. 지금은 쓸 수 있고, 앞으로는 C++20이 필요합니다</span></div></li>
     <li><div><b>Ubuntu</b> <span>· 아래 명령으로 빌드</span></div></li>
   </ol>
 <pre class="code">git clone https://github.com/zivid/zivid-cpp-samples
@@ -266,7 +266,7 @@ cmake --build .</pre>
     <li><div><b>외부 패키지는 자동</b> <span>· MathNet.Numerics 등은 빌드할 때 NuGet으로 설치</span></div></li>
   </ol>
 <pre class="code">git clone https://github.com/zivid/zivid-csharp-samples</pre>
-  <p class="note">Zivid.NET 라이브러리는 설치한 Zivid SDK에 들어 있습니다. 처음이면 KB "Build C# Samples using Visual Studio"를 따라 합니다.</p>
+  <p class="note">Zivid.NET 라이브러리는 설치한 Zivid SDK에 들어 있습니다. 처음이면 KB "Build C# Samples using Visual Studio"를 따라 합니다. .NET Framework는 SDK&nbsp;2.19에서 지원 종료 예고가 있습니다. 지금은 쓸 수 있고, 앞으로 나올 SDK에서 더 새 .NET 버전을 지원할 예정입니다.</p>
   </div>
 </section>
 
@@ -541,7 +541,7 @@ snr = point_cloud.copy_data(&quot;snr&quot;)
 metrics = frame.info.metrics             <span class="c"># 3번 9절의 캡처 시간을 코드로</span>
 print(metrics.acquisition_time.total_seconds() * 1000, &quot;ms&quot;)
 print(metrics.capture_time.total_seconds() * 1000, &quot;ms&quot;)
-print(metrics.transfer_time)              <span class="c"># 전송 시간 (SDK 2.19+)</span></pre>
+print(metrics.transfer_time)              <span class="c"># 전송 시간 (SDK 2.19+, 파일 카메라는 None)</span></pre>
   </div>
   <div class="lpanel" role="tabpanel" data-lang="cpp" id="p5-cpp" aria-labelledby="t5-cpp" hidden>
 <pre class="code">const auto pointCloud = frame.pointCloud();
@@ -563,6 +563,10 @@ Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
   </div>
 
   <p class="note">그림의 함수 이름은 Python 기준입니다. 캡처 시간 코드는 공식 샘플 <code>frame_info</code>(.py · .cpp · .cs), 포인트 복사는 <code>ReadIterateZDF</code>(.cpp · .cs) 기준입니다. 포인트 클라우드를 다루는 방법(변환 · 다운샘플 · 좌표)은 5번에서 이어집니다.</p>
+  <p class="note"><b>심화 · 요즘 추가된 Python 기능</b><br>
+    · <b>GPU 데이터를 바로 쓰기</b>(SDK&nbsp;2.18부터, NVIDIA용 CUDA SDK만): <code>DeviceArray</code>를 CPU로 복사하지 않고 PyTorch · CuPy에 넘길 수 있습니다. <a href="https://support.zivid.com/en/latest/camera/academy/camera/gpu-access-tutorial.html">KB</a> · <a href="https://github.com/zivid/zivid-python-samples/blob/master/source/applications/advanced/cuda/capture_and_segment_image_with_pytorch_on_cuda.py">PyTorch 샘플</a><br>
+    · <b>GPU 메모리 확인</b>(SDK&nbsp;2.19부터): <code>compute_device.memory_info</code>로 남은 양과 전체 양을 봅니다. OpenCL에서는 값이 없습니다.<br>
+    · <b>바코드 방향</b>(SDK&nbsp;2.19부터, 실험 기능): 바코드를 읽은 결과의 <code>orientation()</code>이 이미지에서 코드가 향한 방향을 알려 줍니다. <a href="https://support.zivid.com/en/latest/camera/academy/applications/barcode-detection.html">KB</a> · <a href="https://github.com/zivid/zivid-python-samples/blob/master/source/camera/advanced/barcode/barcode_detector_and_decoder.py">샘플</a></p>
 </section>
 
 <!-- 8. 막혔을 때 -->
@@ -628,7 +632,7 @@ Console.WriteLine(metrics.CaptureTime.Milliseconds + &quot; ms&quot;);</pre>
   <a href="index.html">교육 과정 · 기초 4 / 10</a>
   <a href="05-point-cloud-and-coordinates.html">다음 → 5 · 포인트 클라우드 처리 · 좌표</a>
 </footer>
-<p class="note">출처: 위 KB 페이지와 zivid-python-samples(SDK 2.18.0, 2026-12-03 SDK&nbsp;2.19 master에서 경로 확인)의 capture.py · capture_with_settings_from_yml.py · capture_from_file_camera.py · create_file_camera_from_zdf_with_diagnostics.py · frame_info.py, zivid-python README(2026-11-24 확인). <code>transfer_time</code> · Support Bundle · ZDF 자동 저장 · Python 지원 종료 예고는 <a href="https://support.zivid.com/en/latest/camera/api-reference/changelog.html">SDK Changelog</a> 2.19.0 기준입니다(2026-12-07). 6단계 그림과 격자 그림은 개념도입니다.</p>
+<p class="note">출처: 위 KB 페이지와 zivid-python-samples(SDK 2.18.0, 2026-12-03 SDK&nbsp;2.19 master에서 경로 확인)의 capture.py · capture_with_settings_from_yml.py · capture_from_file_camera.py · create_file_camera_from_zdf_with_diagnostics.py · frame_info.py, zivid-python README(2026-11-24 확인). <code>transfer_time</code> · Support Bundle · ZDF 자동 저장 · Python · C++17 · Visual Studio 2019 · .NET Framework 지원 종료 예고 · 심화 항목은 <a href="https://support.zivid.com/en/latest/camera/api-reference/changelog.html">SDK Changelog</a> 2.19.0 기준입니다(2026-12-07). 6단계 그림과 격자 그림은 개념도입니다.</p>
 
 </div>
 <script>

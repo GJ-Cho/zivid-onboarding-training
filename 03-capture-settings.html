@@ -313,7 +313,7 @@ details.more .tbl{margin-top:10px}
       <li><b>Color Balance</b> · R · G · B 각각 1.0–8.0 배</li>
       <li><b>Gamma</b> · 낮추면 밝게, 올리면 어둡게</li>
       <li><b>Color Mode</b> · Automatic(기본) · ToneMapping(HDR을 8-bit로 맞춤)</li>
-      <li><b>HighlightSuppression</b> · 실험 기능(SDK&nbsp;2.19). 프로젝터 빛이 그대로 반사된 하이라이트를 줄여 구조 · 디테일을 살림(색 정보는 줄어듦) · 2+ R · Zivid 3만 · 기본 꺼짐 · 그레이스케일 샘플링과 함께 못 씀</li>
+      <li><b>HighlightSuppression</b> · 실험 기능(SDK&nbsp;2.19). 프로젝터 빛이 그대로 반사된 하이라이트를 줄여 구조 · 디테일을 살림(색 정보는 줄어듦) · 2+ R · Zivid 3만 · 기본 꺼짐 · 그레이스케일 샘플링과 함께 못 씀 · 처리가 한 단계 늘어 2D 캡처가 길어질 수 있음</li>
     </ul></div>
 </section>
 
@@ -705,11 +705,11 @@ details.more .tbl{margin-top:10px}
         <li><b>Acquisition Time</b> · 캡처 함수가 돌아올 때까지</li>
         <li><b>Capture Time</b> · 포인트 클라우드가 GPU에 준비될 때까지</li>
         <li><b>Throttling Time</b> · 열 보호로 쉰 시간</li>
-        <li><b>Transfer Time</b> · 캡처 명령을 보낸 뒤 카메라가 데이터를 다 보낼 때까지(SDK&nbsp;2.19+)</li>
+        <li><b>Transfer Time</b> · 캡처 명령을 보낸 뒤 카메라가 보낸 데이터가 PC에 다 도착할 때까지(SDK&nbsp;2.19+). 노출 시간도 들어 있어, 네트워크 속도를 비교할 때는 같은 설정으로 찍음</li>
       </ul></div>
     </div>
   </div>
-  <p class="note">Transfer Time은 SDK&nbsp;2.19에 추가되어 위 화면에는 없습니다. SDK&nbsp;2.19 Studio에서는 한 줄이 더 보입니다(프레임이 값을 알려 줄 때). (SDK 2.19 Changelog)</p>
+  <p class="note">Transfer Time은 SDK&nbsp;2.19에 추가되어 위 화면에는 없습니다. SDK&nbsp;2.19 Studio에서는 한 줄이 더 보입니다. 파일 카메라로 찍었거나 2.19보다 낮은 SDK로 저장한 파일에는 값이 없습니다. (SDK 2.19 Changelog)</p>
   <p class="note">설정을 바꿀 때마다 품질(SNR 맵)과 시간(Information)을 같이 봅니다. 4번 "코드로 캡처하기"에서는 같은 값을 코드로 읽습니다.</p>
 </section>
 

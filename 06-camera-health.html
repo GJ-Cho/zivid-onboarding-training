@@ -536,10 +536,10 @@ h2 .ver{font-family:var(--f-body);font-size:13px;font-weight:700;color:var(--day
   <div class="step"><span class="n">6</span><h2 id="s6">Zivid Studio로 하기 · 처음이라면 이 방법</h2></div>
   <p class="say"><span class="sl">인필드를 처음 해 본다면 Zivid Studio를 권합니다(KB).</span><span class="sl">검증과 보정이 같은 화면에서 이어집니다.</span></p>
   <ol class="ol">
-    <li><div><b>웜업</b> <span>· 현장과 같은 설정 · 간격으로 10분 캡처합니다. Studio <b>Tools</b> › <b style="white-space:nowrap">Warmup</b> 패널은 안정된 온도까지 데우며 진행 상황을 보여 주고, 온도와 트루니스를 시간에 따라 그래프로 그립니다. SDK&nbsp;2.19에서는 실험 기능이라 Preferences에서 Enable Experimental Features를 켜야 보일&nbsp;수&nbsp;있습니다(KB Studio Toolbar · SDK&nbsp;2.19 Changelog).</span></div></li>
+    <li><div><b>웜업</b> <span>· 현장과 같은 설정 · 간격으로 10분 캡처합니다. Studio <b>Tools</b> › <b style="white-space:nowrap">Warmup</b> 패널은 안정된 온도까지 데우며 진행 상황을 보여 주고, 온도와 트루니스를 시간에 따라 그래프로 그립니다. 온도 변화가 멈추면 스스로 끝나고, 트루니스는 보드가 화면에 보일 때만 잽니다. SDK&nbsp;2.19부터 있는 실험 기능이라, File › Preferences에서 Enable Experimental Features를 켜고 Studio를 다시 시작해야 메뉴에 나옵니다(<a href="https://support.zivid.com/en/latest/camera/getting-started/studio-guide/toolbar/tools/warmup.html">KB</a>).</span></div></li>
     <li><div><b>열기 · Tools › Infield Correction</b> <span>· 카메라를 연결한 상태에서 엽니다. 화면 오른쪽의 캡처 설정 패널이 인필드 패널로 바뀝니다.</span></div></li>
     <li><div><b>검증 · <span class="nw">Capture &amp; Measure</span></b> <span>· <span class="nw">Live Scene View</span>를 보며 보드를 가장 가까운 거리에, 카메라와 평행하게, 보드 전체가 보이게 놓고 누릅니다. <span class="nw">Camera Metrics</span>의 <b>Current trueness error</b>가 보드 위치에서 측정한 오차입니다.</span></div></li>
-    <li><div><b>보정 데이터 모으기</b> <span>· 보드를 여러 거리, 시야의 여러 위치로 옮기며 <span class="nw">Capture &amp; Measure</span>를 반복합니다(5번 보드 놓는 법).</span></div></li>
+    <li><div><b>보정 데이터 모으기</b> <span>· 보드를 여러 거리, 시야의 여러 위치로 옮기며 <span class="nw">Capture &amp; Measure</span>를 반복합니다(5번 보드 놓는 법). SDK&nbsp;2.19부터 실험 기능을 켜면 <b>Captures</b> 목록에서 잘못 찍은 캡처의 체크를 풀어 뺄 수 있습니다.</span></div></li>
     <li><div><b>예상 결과 보기 · Expected Post-Correction Metrics</b> <span>· "지금 보정을 적용하면" 얻을 결과입니다. 화면 대부분에서의 <b>예상 최대 오차</b>와, 그 값이 맞는 거리 범위인 <b>Optimized workspace</b>가 나옵니다. 이 범위가 내 작업 거리를 덮는지 봅니다.</span></div></li>
     <li><div><b>저장 · <span class="nw">Save Correction to Camera</span></b> <span>· 예상 결과가 만족스러우면 누릅니다. 보정값이 카메라에 저장되고, 이후 모든 캡처에 적용됩니다.</span></div></li>
     <li><div><b>확인 · <span class="nw">Restart Tool</span></b> <span>· 저장한 뒤 다시 측정해서 보정이 잘 됐는지 확인합니다. 끝내려면 Close.</span></div></li>
